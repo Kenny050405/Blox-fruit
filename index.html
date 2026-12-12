@@ -1,4 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Blox Seas: Grand Lineage — 2.5D Action-RPG</title>
+<style>
+  :root {
+    --bg-abyss: #050b16;
+    --bg-panel: rgba(10, 19, 36, 0.94);
+    --bg-card: rgba(18, 33, 60, 0.88);
+    --border-gold: #f5b942;
+    --border-cyan: #38bdf8;
+    --pirate-red: #ef4444;
+    --marine-blue: #3b82f6;
+    --mythic-grad: linear-gradient(135deg, #ff3b6b, #f59e0b, #a855f7);
+    --legend-grad: linear-gradient(135deg, #ec4899, #8b5cf6);
+    --rare-grad: linear-gradient(135deg, #0ea5e9, #2563eb);
+    --uncommon-grad: linear-gradient(135deg, #10b981, #059669);
+    --common-grad: linear-gradient(135deg, #64748b, #475569);
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --font-ui: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg-abyss); color: var(--text-main);
+    font-family: var(--font-ui);
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  #gameCanvas { position: fixed; inset: 0; z-index: 1; }
+  #bootCanvas { position: fixed; inset: 0; z-index: 900; }
+
+  /* UTILITY & SCROLLBARS */
+  .hidden { display: none !important; }
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: rgba(5, 11, 22, 0.6); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-gold); }
+
+  /* BUTTONS & BADGES */
+  .btn {
+    padding: 9px 16px; border: 1px solid rgba(255,255,255,0.18); border-radius: 8px;
+    background: linear-gradient(180deg, #1e3a5f, #11223a); color: #fff;
+    font-weight: 700; font-size: 13px; cursor: pointer; transition: transform 0.1s, filter 0.15s, border-color 0.15s;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.15); border-color: var(--border-gold); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-gold { background: linear-gradient(180deg, #f59e0b, #b45309); border-color: #fde68a; color: #fff; }
+  .btn-green { background: linear-gradient(180deg, #10b981, #047857); border-color: #6ee7b7; }
+  .btn-red { background: linear-gradient(180deg, #ef4444, #991b1b); border-color: #fca5a5; }
+  .btn-blue { background: linear-gradient(180deg, #3b82f6, #1d4ed8); border-color: #93c5fd; }
+  .btn-purple { background: linear-gradient(180deg, #a855f7, #6b21a8); border-color: #e9d5ff; }
+  .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 6px; }
+
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 10px;
+    font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .rarity-Common { background: var(--common-grad); }
+  .rarity-Uncommon { background: var(--uncommon-grad); }
+  .rarity-Rare { background: var(--rare-grad); }
+  .rarity-Legendary { background: var(--legend-grad); }
+  .rarity-Mythical { background: var(--mythic-grad); box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
+
+  /* BOOT / LOADING SCREEN */
+  #loadingScreen {
+    position: fixed; inset: 0; z-index: 950;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, rgba(12, 28, 56, 0.72), rgba(4, 9, 18, 0.92));
+    padding: 20px;
+  }
+  .boot-card {
+    width: min(680px, 95vw); background: rgba(9, 18, 34, 0.92);
+    border: 2px solid var(--border-gold); border-radius: 18px;
+    padding: 26px 28px; box-shadow: 0 24px 70px rgba(0,0,0,0.85), 0 0 35px rgba(245,185,66,0.2);
+    text-align: center;
+  }
+  .game-logo {
+    font-size: clamp(26px, 5vw, 42px); font-weight: 900; letter-spacing: 1.5px;
+    background: linear-gradient(90deg, #fde047, #f59e0b, #38bdf8, #a855f7);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 10px rgba(245,158,11,0.35));
+  }
+  .boot-sub { color: var(--border-cyan); font-size: 13px; font-weight: 700; letter-spacing: 2px; margin-bottom: 18px; }
+  .emblem-ring {
+    width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%;
+    border: 4px dashed var(--border-gold);
+    background: radial-gradient(circle at 35% 35%, #c084fc, #6b21a8 65%, #3b0764);
+    box-shadow: 0 0 28px rgba(168,85,247,0.75);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; animation: spinEmblem 6s linear infinite;
+  }
+  @keyframes spinEmblem { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.07); } 100% { transform: rotate(360deg) scale(1); } }
+  .progress-wrap {
+    width: 100%; height: 18px; background: #09111e; border-radius: 10px;
+    border: 1px solid #334155; overflow: hidden; margin: 12px 0 8px; position: relative;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #f59e0b, #10b981);
+    transition: width 0.12s ease-out;
+  }
+  .progress-text { font-size: 12px; color: var(--text-dim); font-weight: 700; margin-bottom: 16px; }
+  .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  .slot-box {
+    background: var(--bg-card); border: 2px solid #283b5b; border-radius: 12px;
+    padding: 12px 10px; cursor: pointer; transition: 0.15s; text-align: left;
+  }
+  .slot-box:hover { border-color: var(--border-cyan); transform: translateY(-2px); }
+  .slot-box.selected { border-color: var(--border-gold); box-shadow: 0 0 18px rgba(245,185,66,0.3); }
+  .boot-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin-top: 14px; }
+
+  /* STORY & FACTION OVERLAYS */
+  .overlay-modal {
+    position: fixed; inset: 0; z-index: 960;
+    background: rgba(3, 8, 18, 0.9); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .story-box {
+    width: min(740px, 95vw); background: linear-gradient(180deg, #0d1a30, #070f1d);
+    border: 2px solid var(--border-gold); border-radius: 16px; padding: 26px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.9);
+  }
+  .story-art {
+    height: 150px; border-radius: 12px; margin: 14px 0;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 46px; position: relative; overflow: hidden;
+  }
+  .story-text { font-size: 15px; line-height: 1.65; color: #e2e8f0; min-height: 92px; margin-bottom: 18px; }
+  .faction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+  .faction-card {
+    border-radius: 14px; padding: 20px; border: 2px solid transparent; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .faction-card:hover { transform: translateY(-4px); }
+  .faction-pirate {
+    background: linear-gradient(160deg, rgba(127, 29, 29, 0.85), rgba(30, 12, 18, 0.95));
+    border-color: var(--pirate-red); box-shadow: 0 10px 30px rgba(239, 68, 68, 0.25);
+  }
+  .faction-marine {
+    background: linear-gradient(160deg, rgba(30, 58, 138, 0.85), rgba(10, 20, 42, 0.95));
+    border-color: var(--marine-blue); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.25);
+  }
+  .faction-card ul { margin: 12px 0 16px 18px; font-size: 13px; line-height: 1.6; color: #e2e8f0; }
+
+  /* IN-GAME HUD */
+  #hud { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+  #hud > * { pointer-events: auto; }
+  .hud-top-left {
+    position: absolute; top: 10px; left: 10px; width: 325px;
+    background: rgba(8, 16, 30, 0.86); border: 1px solid rgba(245, 185, 66, 0.45);
+    border-radius: 12px; padding: 10px 12px; backdrop-filter: blur(5px);
+  }
+  .bar-row { margin-bottom: 6px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; margin-bottom: 2px; }
+  .bar-track { height: 12px; background: #0f172a; border-radius: 6px; overflow: hidden; border: 1px solid #1e293b; }
+  .bar-hp { height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); transition: width 0.1s; }
+  .bar-en { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width 0.1s; }
+  .bar-xp { height: 100%; background: linear-gradient(90deg, #d97706, #facc15); transition: width 0.15s; }
+  .bar-fury { height: 100%; background: linear-gradient(90deg, #dc2626, #f97316); transition: width 0.1s; }
+
+  .currency-strip {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 11px; font-weight: 800;
+  }
+  .curr-pill {
+    padding: 3px 7px; border-radius: 6px; background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .hud-top-center {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    pointer-events: none;
+  }
+  .location-banner {
+    background: rgba(8, 16, 30, 0.85); border: 1px solid var(--border-cyan);
+    border-radius: 20px; padding: 5px 16px; font-size: 13px; font-weight: 800;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5); text-align: center; pointer-events: auto;
+  }
+  .boss-bar-wrap {
+    width: min(440px, 85vw); background: rgba(15, 10, 20, 0.92);
+    border: 2px solid #ef4444; border-radius: 10px; padding: 6px 10px;
+    box-shadow: 0 0 20px rgba(239,68,68,0.4);
+  }
+  .boss-hp-fill { height: 12px; background: linear-gradient(90deg, #991b1b, #ef4444, #f97316); border-radius: 5px; transition: width 0.1s; }
+
+  .hud-top-right {
+    position: absolute; top: 10px; right: 10px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+  #minimapCanvas {
+    width: 148px; height: 148px; border-radius: 12px;
+    border: 2px solid var(--border-gold); background: #041022;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.65);
+  }
+  .quick-nav {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 256px;
+  }
+  .nav-btn {
+    padding: 6px 4px; font-size: 11px; font-weight: 800; border-radius: 7px;
+    background: rgba(12, 24, 46, 0.9); border: 1px solid #334155; color: #f8fafc;
+    cursor: pointer; text-align: center; transition: 0.12s;
+  }
+  .nav-btn:hover { border-color: var(--border-gold); background: #1e3a5f; }
+
+  /* QUEST & COMBO WIDGETS */
+  .hud-quest-box {
+    position: absolute; left: 10px; top: 205px; width: 265px;
+    background: rgba(8, 16, 30, 0.84); border-left: 4px solid var(--border-gold);
+    border-radius: 8px; padding: 9px 11px; font-size: 12px;
+  }
+  .combo-box {
+    position: absolute; right: 18px; top: 295px; text-align: right; pointer-events: none;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+  }
+  .combo-hits { font-size: 32px; font-weight: 900; color: #facc15; font-style: italic; }
+  .combo-dmg { font-size: 15px; font-weight: 800; color: #38bdf8; }
+
+  /* BOTTOM HOTBAR & SKILL DECK */
+  .hud-bottom {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    width: min(820px, 98vw);
+  }
+  .skill-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+  .skill-slot {
+    min-width: 56px; height: 48px; padding: 4px 6px; border-radius: 9px;
+    background: rgba(10, 20, 38, 0.92); border: 1.5px solid #3b82f6;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; cursor: pointer; overflow: hidden;
+  }
+  .skill-slot.locked { opacity: 0.4; border-color: #334155; }
+  .skill-slot .key { font-size: 11px; font-weight: 900; color: var(--border-gold); }
+  .skill-slot .sname { font-size: 9px; font-weight: 700; color: #e2e8f0; white-space: nowrap; max-width: 64px; overflow: hidden; text-overflow: ellipsis; }
+  .skill-cd-overlay {
+    position: absolute; inset: 0; background: rgba(2, 6, 23, 0.78);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: #f87171;
+  }
+  .hotbar { display: flex; gap: 6px; }
+  .hot-slot {
+    width: 112px; height: 46px; border-radius: 10px;
+    background: rgba(12, 24, 46, 0.92); border: 2px solid #334155;
+    padding: 4px 8px; cursor: pointer; display: flex; flex-direction: column; justify-content: center;
+    transition: 0.1s;
+  }
+  .hot-slot.active { border-color: var(--border-gold); background: rgba(30, 58, 95, 0.95); transform: translateY(-3px); }
+  .hot-slot .hnum { font-size: 10px; color: var(--border-cyan); font-weight: 800; }
+  .hot-slot .hname { font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* MODAL PANEL SYSTEM */
+  #modalBackdrop {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(3, 8, 18, 0.78); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .panel-window {
+    width: min(980px, 96vw); max-height: 88vh;
+    background: var(--bg-panel); border: 2px solid var(--border-gold);
+    border-radius: 16px; display: flex; flex-direction: column;
+    box-shadow: 0 25px 75px rgba(0,0,0,0.9); overflow: hidden;
+  }
+  .panel-header {
+    padding: 13px 18px; background: rgba(15, 29, 54, 0.95);
+    border-bottom: 1px solid rgba(245, 185, 66, 0.35);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .panel-title { font-size: 18px; font-weight: 900; color: var(--border-gold); }
+  .panel-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 11px; }
+  .item-card {
+    background: var(--bg-card); border: 1px solid #2b4166; border-radius: 11px;
+    padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+  }
+  .item-card.equipped { border-color: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, 0.25); }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tab-btn {
+    padding: 6px 12px; border-radius: 7px; background: #12233f;
+    border: 1px solid #2b4166; color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--border-gold); color: #09111e; border-color: #fef08a; }
+
+  /* FISHING MINIGAME & TOASTS */
+  #fishingWidget {
+    position: fixed; bottom: 135px; left: 50%; transform: translateX(-50%); z-index: 200;
+    width: 340px; background: rgba(8, 20, 38, 0.95); border: 2px solid var(--border-cyan);
+    border-radius: 12px; padding: 12px; text-align: center;
+  }
+  .fish-track {
+    width: 100%; height: 22px; background: #091322; border-radius: 11px;
+    border: 1px solid #334155; position: relative; overflow: hidden; margin: 8px 0;
+  }
+  .fish-zone { position: absolute; top: 0; bottom: 0; background: rgba(16, 185, 129, 0.45); border-left: 2px solid #34d399; border-right: 2px solid #34d399; }
+  .fish-marker { position: absolute; top: 0; bottom: 0; width: 6px; background: #facc15; box-shadow: 0 0 8px #facc15; }
+
+  #toastContainer {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 800;
+    display: flex; flex-direction: column; gap: 6px; pointer-events: none; align-items: center;
+  }
+  .toast {
+    padding: 8px 16px; border-radius: 9px; background: rgba(10, 20, 38, 0.95);
+    border: 1.5px solid var(--border-gold); font-size: 13px; font-weight: 800;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.75); animation: toastIn 0.2s ease-out;
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* MOBILE TOUCH CONTROLS */
+  #mobileControls {
+    position: fixed; inset: 0; z-index: 150; pointer-events: none;
+  }
+  .touch-stick {
+    position: absolute; bottom: 26px; left: 26px; width: 120px; height: 120px;
+    border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.22);
+    pointer-events: auto; touch-action: none;
+  }
+  .touch-knob {
+    position: absolute; left: 38px; top: 38px; width: 44px; height: 44px;
+    border-radius: 50%; background: rgba(245, 185, 66, 0.65);
+  }
+  .touch-actions {
+    position: absolute; bottom: 24px; right: 20px; display: grid;
+    grid-template-columns: repeat(3, 52px); gap: 8px; pointer-events: auto;
+  }
+  .touch-btn {
+    width: 52px; height: 52px; border-radius: 50%; background: rgba(15, 29, 54, 0.85);
+    border: 2px solid var(--border-cyan); color: #fff; font-weight: 900; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bootCanvas"></canvas>
+<canvas id="gameCanvas"></canvas>
+
+<!-- 1. ANIMATED LOADING SCREEN WITH 3 SAVE SLOTS & FAST MODE TOGGLE -->
+<div id="loadingScreen">
+  <div class="boot-card">
+    <div class="emblem-ring">🍇</div>
+    <div class="game-logo">BLOX SEAS: GRAND LINEAGE</div>
+    <div class="boot-sub">2.5D TOP-DOWN ACTION-RPG • LEVEL 3,000 EDITION</div>
+    <div class="progress-wrap"><div class="progress-fill" id="bootProgressFill"></div></div>
+    <div class="progress-text" id="bootProgressText">Initializing Procedural Ocean &amp; 37 Islands... 0%</div>
+
+    <div style="font-size:12px;font-weight:800;color:#fde047;margin-top:6px;">SELECT SAVE SLOT (3 INDEPENDENT LINEAGES)</div>
+    <div class="slot-grid" id="saveSlotGrid"></div>
+
+    <div class="boot-controls">
+      <button class="btn" id="bootFastModeBtn" onclick="BootUI.toggleFastMode()">⚡ Fast Mode: OFF</button>
+      <button class="btn btn-gold" id="bootPlayBtn" disabled onclick="BootUI.launchSelectedSlot()">▶ Enter Grand Lineage</button>
+      <button class="btn btn-blue" onclick="BootUI.openImportDialog()">📥 Import Save (BF2D / JSON)</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. MANDATORY 3-CHAPTER STORY CHRONICLE ("ALL PLAYERS MUST READ") -->
+<div id="storyOverlay" class="overlay-modal hidden">
+  <div class="story-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="badge rarity-Mythical">GRAND LINEAGE CHRONICLE</span>
+      <span id="storyChapterCounter" style="font-weight:900;color:var(--border-gold);">Chapter 1 / 3</span>
+    </div>
+    <h2 id="storyTitle" style="margin-top:10px;color:#fde047;font-size:22px;"></h2>
+    <div class="story-art" id="storyArt"></div>
+    <p class="story-text" id="storyText"></p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button class="btn" id="storyPrevBtn" onclick="StoryUI.prev()">◀ Previous Chapter</button>
+      <div id="storyReadNotice" style="font-size:12px;color:#38bdf8;font-weight:700;">All players must read all 3 chapters to unlock Faction Selection.</div>
+      <button class="btn btn-blue" id="storyNextBtn" onclick="StoryUI.next()">Next Chapter ▶</button>
+      <button class="btn btn-gold hidden" id="storyFinishBtn" onclick="StoryUI.complete()">⚔️ I Have Read the Story — Choose Faction</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. PIRATES VS MARINES FACTION SELECTION -->
+<div id="factionOverlay" class="overlay-modal hidden">
+  <div class="story-box" style="width:min(820px,96vw);">
+    <div style="text-align:center;">
+      <span class="badge rarity-Legendary">CHOOSE YOUR ALLEGIANCE</span>
+      <h2 style="font-size:26px;color:#fde047;margin-top:6px;">Pirates vs. Marines</h2>
+      <p style="font-size:13px;color:var(--text-dim);">Your allegiance shapes your Sea reputation, crew territory warfare, and shipyard privileges.</p>
+    </div>
+    <div class="faction-grid">
+      <div class="faction-card faction-pirate" onclick="FactionUI.select('Pirate')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:22px;color:#fca5a5;">🏴‍☠️ PIRATES</h3>
+          <span class="badge rarity-Mythical">BOUNTY HUNTERS</span>
+        </div>
+        <ul>
+          <li>Create or join <b>Pirate Crews</b> (Custom Name, 4-char Tag, Emblem &amp; Shared Crew Bounty).</li>
+          <li>Plant <b>Island Territory Capture Flags</b> for passive Beli &amp; Fragment tribute.</li>
+          <li>Earn <b>Bounty</b> for up to <b>+20% PvP Damage/Defense</b> &amp; unlock <b>Summon Sea Beast (T)</b> at 10M Bounty.</li>
+          <li>Raid Marine Fortresses and hunt rival pirate crews across all 3 Seas.</li>
+        </ul>
+        <button class="btn btn-red" style="width:100%;">Sail Under the Jolly Roger</button>
+      </div>
+      <div class="faction-card faction-marine" onclick="FactionUI.select('Marine')">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:22px;color:#93c5fd;">⚓ MARINES</h3>
+          <span class="badge rarity-Rare">WORLD JUSTICE</span>
+        </div>
+        <ul>
+          <li><b>Free Starter Boats</b> and <b>50% OFF all Shipyard Boats</b> across every Sea.</li>
+          <li>Unlock the iconic <b>Marine Cap</b> accessory automatically at <b>250,000 Honor</b>.</li>
+          <li>Earn <b>+10% Quest Beli</b> on all island contracts and world bounties.</li>
+          <li>Earn <b>Honor</b> for up to <b>+20% PvP Damage/Defense</b> &amp; <b>Summon Sea Beast (T)</b> at 10M Honor.</li>
+        </ul>
+        <button class="btn btn-blue" style="width:100%;">Enlist in the Navy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. MAIN IN-GAME HUD -->
+<div id="hud" class="hidden">
+  <div class="hud-top-left">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+      <div>
+        <span id="hudPlayerTitle" style="font-size:10px;font-weight:900;color:#c084fc;display:block;">[Novice Explorer]</span>
+        <span id="hudPlayerName" style="font-size:14px;font-weight:900;">Pirate • Lv. 1</span>
+      </div>
+      <div id="hudQuickStatBtns" class="hidden" style="display:flex;gap:3px;">
+        <button class="btn btn-gold btn-sm" onclick="UI.openModal('stats')">+PTS!</button>
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>❤️ HP</span><span id="hudHpText">100 / 100</span></div>
+      <div class="bar-track"><div class="bar-hp" id="hudHpFill" style="width:100%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>⚡ ENERGY</span><span id="hudEnText">100 / 100</span></div>
+      <div class="bar-track"><div class="bar-en" id="hudEnFill" style="width:100%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span id="hudXpLabel">⭐ EXP (Lv. 1 / 3000)</span><span id="hudXpText">0%</span></div>
+      <div class="bar-track"><div class="bar-xp" id="hudXpFill" style="width:0%"></div></div>
+    </div>
+    <div class="bar-row hidden" id="hudFuryRow">
+      <div class="bar-label"><span>🐉 DRAGON FURY</span><span id="hudFuryText">0%</span></div>
+      <div class="bar-track"><div class="bar-fury" id="hudFuryFill" style="width:0%"></div></div>
+    </div>
+    <div class="currency-strip">
+      <span class="curr-pill" style="color:#4ade80;" id="hudBeli">$0</span>
+      <span class="curr-pill" style="color:#c084fc;" id="hudFrags">ƒ 0</span>
+      <span class="curr-pill" style="color:#facc15;" id="hudRobux">R$ 0</span>
+      <span class="curr-pill" style="color:#f87171;" id="hudBounty">☠ 0</span>
+      <span class="curr-pill" style="color:#38bdf8;" id="hudInstinct">👁 8/8</span>
+    </div>
+  </div>
+
+  <div class="hud-top-center">
+    <div class="location-banner" id="hudLocationBanner">First Sea • Starter Island • Safe Zone</div>
+    <div id="hudEventBanner" class="location-banner hidden" style="border-color:#f59e0b;color:#fde047;font-size:12px;"></div>
+    <div id="hudBossBar" class="boss-bar-wrap hidden">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;margin-bottom:4px;">
+        <span id="hudBossName">RAID BOSS</span>
+        <span id="hudBossHpText">100,000 / 100,000</span>
+      </div>
+      <div class="bar-track"><div class="boss-hp-fill" id="hudBossHpFill" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <div class="hud-top-right">
+    <canvas id="minimapCanvas" width="148" height="148"></canvas>
+    <div class="quick-nav">
+      <button class="nav-btn" onclick="UI.openModal('stats')">📊 Stats</button>
+      <button class="nav-btn" onclick="UI.openModal('items')">🎒 Bag</button>
+      <button class="nav-btn" onclick="UI.openModal('fruitShop')">🍇 Stock</button>
+      <button class="nav-btn" onclick="UI.openModal('robuxShop')">💎 R$ Shop</button>
+      <button class="nav-btn" onclick="UI.openModal('quests')">📜 Quests</button>
+      <button class="nav-btn" onclick="UI.openModal('boats')">⛵ Boats</button>
+      <button class="nav-btn" onclick="UI.openModal('races')">🧬 Race V4</button>
+      <button class="nav-btn" onclick="UI.openModal('raids')">🔥 Raids</button>
+      <button class="nav-btn" onclick="UI.openModal('events')">🎉 Events</button>
+      <button class="nav-btn" onclick="UI.openModal('crew')">🏴‍☠️ Crew/PvP</button>
+      <button class="nav-btn" onclick="UI.openModal('cosmetics')">👑 Style</button>
+      <button class="nav-btn" onclick="UI.openModal('settings')">⚙️ Save</button>
+    </div>
+    <div style="display:flex;gap:5px;">
+      <button class="btn btn-sm" id="hudFastModeBtn" onclick="Game.toggleFastMode()">⚡ Fast: OFF</button>
+      <button class="btn btn-sm btn-purple" onclick="StoryUI.openLore()">📖 Lore</button>
+      <button class="btn btn-sm btn-gold" onclick="UI.openModal('codes')">🎁 Codes</button>
+    </div>
+  </div>
+
+  <div class="hud-quest-box" id="hudQuestBox">
+    <div style="font-weight:900;color:var(--border-gold);margin-bottom:3px;" id="hudQuestTitle">No Active Quest</div>
+    <div style="color:#cbd5e1;font-size:11px;" id="hudQuestDesc">Speak to a Quest Giver NPC [E] on any island!</div>
+  </div>
+
+  <div class="combo-box hidden" id="hudComboBox">
+    <div class="combo-hits" id="hudComboHits">0 HIT!</div>
+    <div class="combo-dmg" id="hudComboDmg">0 DMG</div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="skill-bar" id="hudSkillBar"></div>
+    <div class="hotbar" id="hudHotbar"></div>
+  </div>
+</div>
+
+<!-- FISHING MINIGAME WIDGET -->
+<div id="fishingWidget" class="hidden">
+  <div style="font-size:13px;font-weight:900;color:#38bdf8;" id="fishStatusText">🎣 Cast out! Press [SPACE] or Click in the green zone!</div>
+  <div class="fish-track">
+    <div class="fish-zone" id="fishGreenZone" style="left:40%;width:22%;"></div>
+    <div class="fish-marker" id="fishMarker" style="left:0%;"></div>
+  </div>
+  <button class="btn btn-green btn-sm" onclick="FishingSystem.reelClick()">🎣 REEL NOW [SPACE]</button>
+</div>
+
+<!-- MODAL WINDOW -->
+<div id="modalBackdrop" class="hidden" onclick="if(event.target===this) UI.closeModal()">
+  <div class="panel-window">
+    <div class="panel-header">
+      <div class="panel-title" id="modalTitle">Panel</div>
+      <button class="btn btn-red btn-sm" onclick="UI.closeModal()">✕ Close [ESC]</button>
+    </div>
+    <div class="panel-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATIONS -->
+<div id="toastContainer"></div>
+
+<!-- MOBILE TOUCH CONTROLS -->
+<div id="mobileControls" class="hidden">
+  <div class="touch-stick" id="touchStick"><div class="touch-knob" id="touchKnob"></div></div>
+  <div class="touch-actions">
+    <div class="touch-btn" ontouchstart="Input.triggerAction('m1')">ATK</div>
+    <div class="touch-btn" ontouchstart="Input.triggerAction('z')">Z</div>
+    <div class="touch-btn" ontouchstart="Input.triggerAction('x')">X</div>
+    <div class="touch-btn" ontouchstart="Input.triggerAction('c')">C</div>
+    <div class="touch-btn" ontouchstart="Input.triggerAction('v')">V</div>
+    <div class="touch-btn" ontouchstart="Input.triggerAction('f')">F</div>
+    <div class="touch-btn" ontouchstart="Input.triggerAction('space')">JUMP</div>
+    <div class="touch-btn" ontouchstart="Input.triggerAction('r')">STEP</div>
+    <div class="touch-btn" ontouchstart="Input.triggerAction('e')">TALK</div>
+  </div>
+</div>
+
 <script>
+'use strict';
+
+// ============================================================================
+// SECTION 1: SAFE MATH GUARDRAILS & FORMATTING UTILITIES
+// ============================================================================
+const safeDiv = (a, b) => (b === 0 || !Number.isFinite(b) ? 0 : a / b);
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+const dist = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
+const randRange = (min, max) => min + Math.random() * (max - min);
+const randInt = (min, max) => Math.floor(randRange(min, max + 1));
+
+function formatNum(n) {
+  if (!Number.isFinite(n)) return '0';
+  const abs = Math.abs(n);
+  if (abs >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+  if (abs >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+  if (abs >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+  return Math.floor(n).toLocaleString();
+}
+
+function formatDuration(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}h ${m}m ${s}s`;
+}
+
+// ============================================================================
+// SECTION 2: PROCEDURAL WEB AUDIO SYNTHESIZER (ZERO EXTERNAL ASSETS)
+// ============================================================================
+class AudioEngine {
+  static ctx = null;
+  static muted = false;
+  static volume = 0.35;
+
+  static init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+  }
+
+  static tone(freq, type = 'sine', dur = 0.14, gainMult = 1, slideTo = null) {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx) return;
+    try {
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+      gain.gain.setValueAtTime(this.volume * gainMult, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    } catch (_) {}
+  }
+
+  static noise(dur = 0.2, filterFreq = 800, gainMult = 0.6) {
+    if (this.muted) return;
+    this.init();
+    if (!this.ctx) return;
+    try {
+      const now = this.ctx.currentTime;
+      const bufferSize = Math.floor(this.ctx.sampleRate * dur);
+      const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      const src = this.ctx.createBufferSource();
+      src.buffer = buffer;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(filterFreq, now);
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(this.volume * gainMult, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+      src.start(now);
+    } catch (_) {}
+  }
+
+  static play(sfx) {
+    switch (sfx) {
+      case 'slash':
+        this.noise(0.11, 1400, 0.7);
+        this.tone(340, 'triangle', 0.09, 0.5, 120);
+        break;
+      case 'dog_bark':
+        this.tone(240, 'sawtooth', 0.08, 0.85, 520);
+        setTimeout(() => this.tone(460, 'square', 0.11, 0.8, 180), 65);
+        this.noise(0.12, 1800, 0.6);
+        break;
+      case 'hit':
+        this.tone(150, 'square', 0.09, 0.75, 55);
+        break;
+      case 'crit':
+        this.tone(580, 'sawtooth', 0.14, 0.8, 920);
+        this.tone(220, 'square', 0.16, 0.7, 70);
+        break;
+      case 'dodge':
+        this.tone(660, 'sine', 0.15, 0.65, 1180);
+        break;
+      case 'blast':
+        this.noise(0.32, 320, 1.0);
+        this.tone(130, 'sawtooth', 0.28, 0.9, 36);
+        break;
+      case 'flashstep':
+        this.tone(880, 'sine', 0.12, 0.55, 220);
+        break;
+      case 'jump':
+        this.tone(220, 'sine', 0.12, 0.45, 440);
+        break;
+      case 'haki':
+        this.tone(110, 'sawtooth', 0.28, 0.75, 220);
+        break;
+      case 'robux':
+        this.tone(880, 'sine', 0.1, 0.7);
+        setTimeout(() => this.tone(1318.5, 'sine', 0.22, 0.8), 90);
+        break;
+      case 'gacha':
+        [330, 392, 440, 523, 659, 784].forEach((f, i) => {
+          setTimeout(() => this.tone(f, 'triangle', 0.12, 0.65), i * 75);
+        });
+        break;
+      case 'splash':
+        this.noise(0.28, 650, 0.75);
+        break;
+      case 'thunder':
+        this.noise(0.85, 140, 1.1);
+        this.tone(68, 'sawtooth', 0.7, 0.9, 28);
+        break;
+      case 'firework':
+        this.tone(420, 'sine', 0.2, 0.5, 960);
+        setTimeout(() => this.noise(0.45, 1100, 0.95), 200);
+        break;
+      case 'levelup':
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => this.tone(f, 'triangle', 0.18, 0.8), i * 95);
+        });
+        break;
+    }
+  }
+}
+
+// ============================================================================
+// SECTION 3: MANDATORY STORY, GMT-5 STOCK SCHEDULER & SEASONAL EVENTS
+// ============================================================================
+const STORY_CHAPTERS = [
+  {
+    title: 'Chapter I: The Shattering of the Three Seas',
+    artIcon: '🌊⚔️🗺️',
+    artBg: 'linear-gradient(135deg, #0c4a6e, #1e3a8a, #0f172a)',
+    text: 'Long ago, the Ancient Sea Emperors split the world into three vast oceans—First Sea, Second Sea, and Third Sea—sealed behind the trials of the Experienced Captain in Prison and King Red Head at the Colosseum. Every island holds treasures, secret puzzles, and ruthless bosses guarding the path to supremacy.'
+  },
+  {
+    title: 'Chapter II: The Curse of the Devil Fruits',
+    artIcon: '🍇🔥⚡',
+    artBg: 'linear-gradient(135deg, #581c87, #991b1b, #1e1b4b)',
+    text: 'Mysterious Blox Fruits washed ashore beneath island trees and inside the GMT-5 Blox Fruit Dealer’s vault, granting godlike Elemental, Natural, and Beast powers—at the price of the ocean’s wrath against any fruit user who falls beneath deep waves without Shark lineage or elemental traversal.'
+  },
+  {
+    title: 'Chapter III: The Frozen Leviathan & Your Lineage',
+    artIcon: '🐉❄️👑',
+    artBg: 'linear-gradient(135deg, #065f46, #0369a1, #312e81)',
+    text: 'Beyond the monsoon storms of Tiki Outpost lies the Frozen Dimension where the colossal Leviathan slumbers, while Rip_Indra and the Dough King rule the Third Sea. Choose Pirates or Marines, awaken your Race V4 beneath the Full Moon on Mirage Island, and conquer the Level 3,000 cap!'
+  }
+];
+
+class StockScheduler {
+  static getGMT5NowMs() {
+    return Date.now() - 5 * 3600000;
+  }
+
+  static getMsUntilNextReset(isMirage = false) {
+    const period = (isMirage ? 2 : 4) * 3600000;
+    return period - (this.getGMT5NowMs() % period);
+  }
+
+  static getDeterministicStock(fruits, isMirage = false, manualSalt = 0) {
+    const period = (isMirage ? 2 : 4) * 3600000;
+    let seed = (Math.floor(this.getGMT5NowMs() / period) + (isMirage ? 99991 : 0) + manualSalt * 7919) >>> 0;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const weights = isMirage
+      ? { Common: 0.25, Uncommon: 0.20, Rare: 0.15, Legendary: 0.22, Mythical: 0.18 }
+      : { Common: 0.50, Uncommon: 0.28, Rare: 0.15, Legendary: 0.055, Mythical: 0.015 };
+    const slots = isMirage ? 7 : 4;
+    const stock = new Set(['rocket']);
+    for (let s = 0; s < slots; s++) {
+      let roll = rand();
+      let chosenRarity = 'Common';
+      for (const [r, w] of Object.entries(weights)) {
+        if ((roll -= w) <= 0) { chosenRarity = r; break; }
+      }
+      const tier = fruits.filter(f => f.rarity === chosenRarity && !stock.has(f.id));
+      if (tier.length) {
+        stock.add(tier[Math.floor(rand() * tier.length)].id);
+      }
+    }
+    return [...stock];
+  }
+}
+
+class SeasonalEventManager {
+  static EVENT_DEFS = [
+    { id: 'xmas_nye', name: 'Christmas & New Year\'s Eve', icon: '🎄🎆', dates: 'Dec 15 – Jan 5', currency: 'Candies', desc: 'North Pole Island spawns! 20-min Gift Boxes, Santa Zioles Gacha, Candy Cane, Holiday Sleigh & NYE Ball Drop (+200 R$ & 2027 Firework Aura).' },
+    { id: 'halloween', name: 'Halloween: Haunted Harvest', icon: '🎃💀', dates: 'Oct 15 – Nov 5', currency: 'Bones', desc: 'Collect Bones from undead mobs, roll Death King\'s Spooky Gacha for Bear Ears & Hallow Essence, and summon Soul Reaper for Hallow Scythe!' },
+    { id: 'cyber_bf', name: 'Cyber / Crypto & Black Friday Mega-Sale', icon: '🤖💎', dates: 'Nov 25 – Dec 3', currency: 'Cyber Shards', desc: '50% OFF Game Passes, Perm Fruits & Stock! Cyber Gacha (100-roll pity for Arcsteel Magnet & Violet Night Dragon) + Cyber Overlord Boss.' },
+    { id: 'summer', name: 'Summer Festival', icon: '☀️🦈', dates: 'Jun 15 – Aug 15', currency: 'Summer Tokens', desc: 'Earn Summer Tokens from raids & sea events, roll Summer Gacha for Party Shades & Phoenix Sky Dragon skin, and hunt Summer Shark Boss!' },
+    { id: 'valentine', name: 'Valentine\'s Day: Cupid\'s Seas', icon: '💘🌹', dates: 'Feb 7 – Feb 21', currency: 'Hearts', desc: 'Gather Hearts from bosses & chests, unlock Cupid\'s Coat, Heart Shades, Rose Quartz skin, and defeat Cupid Queen!' }
+  ];
+
+  static getActiveEvents(overrides = {}) {
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    const defaults = {
+      xmas_nye: (m === 12 && d >= 15) || (m === 1 && d <= 5),
+      halloween: (m === 10 && d >= 15) || (m === 11 && d <= 5),
+      cyber_bf: (m === 11 && d >= 25) || (m === 12 && d <= 3),
+      summer: (m === 6 && d >= 15) || m === 7 || (m === 8 && d <= 15),
+      valentine: (m === 2 && d >= 7 && d <= 21)
+    };
+    const res = { ...defaults };
+    for (const k of Object.keys(overrides)) {
+      if (overrides[k] !== null && overrides[k] !== undefined) res[k] = Boolean(overrides[k]);
+    }
+    return res;
+  }
+}
+
+// ============================================================================
+// SECTION 4: SCHEMA-DRIVEN GAME DATABASES (ALL CANONICAL CONTENT)
+// ============================================================================
+// 4A. ALL 37 CANONICAL ISLANDS + 4 DYNAMIC EVENT ISLANDS
+// Tuple: [id, name, sea, x, y, r, minLv, maxLv, biome, safeZone, weather, landmark, enemyName, bossName, bossLv]
+const RAW_ISLANDS = [
+  // FIRST SEA (13 Islands)
+  ['starter', 'Starter Island', 1, 0, 0, 560, 1, 15, 'tropical', true, 'clear', 'Docks & Brick Fort', 'Bandit', null, 0],
+  ['jungle', 'Jungle', 1, 1550, -650, 680, 15, 30, 'jungle', false, 'sunbeams', 'Mossy Temple & 5 Puzzle Buttons', 'Monkey', 'Gorilla King', 25],
+  ['pirate_village', 'Pirate Village', 1, -1550, -700, 660, 30, 60, 'cobble', false, 'clear', 'Tavern & Anchored Sloops', 'Pirate', 'Bobby the Clown', 55],
+  ['desert', 'Desert', 1, 2100, 1350, 760, 60, 90, 'desert', false, 'sandstorm', 'Sand Dunes & Ancient Pyramid', 'Desert Bandit', 'Desert Officer', 75],
+  ['frozen_village', 'Frozen Village', 1, -1800, 1450, 700, 90, 120, 'snow', false, 'snow', 'Ice Cave & Ability Teacher', 'Snow Bandit', 'Yeti', 105],
+  ['middle_town', 'Middle Town', 1, 0, -1650, 580, 100, 130, 'town', true, 'clear', 'Fountain Plaza & Market Stalls', 'Town Guard', 'Saber Expert', 200],
+  ['marine_fortress', 'Marine Fortress', 1, -2800, -2200, 820, 120, 150, 'fortress', false, 'clear', 'Bastion Walls & Mounted Cannons', 'Chief Petty Officer', 'Vice Admiral', 130],
+  ['lower_skylands', 'Lower Skylands', 1, 2900, -2100, 680, 150, 190, 'sky', false, 'clouds', '2.5D Cloud Platforms & Beanstalk', 'Sky Bandit', 'Dark Master', 175],
+  ['prison', 'Prison', 1, -300, 2550, 740, 190, 250, 'prison', false, 'clear', 'Iron Cellblocks & Courtyard', 'Prisoner', 'Swan', 240],
+  ['colosseum', 'Colosseum', 1, 2350, -350, 720, 250, 300, 'arena', false, 'clear', 'Stepped Stone Arena Rings', 'Toga Warrior', 'Gladiator', 275],
+  ['magma_village', 'Magma Village', 1, -3300, 400, 760, 300, 375, 'magma', false, 'embers', 'Obsidian Cliffs & Lava Rivers', 'Military Soldier', 'Magma Admiral', 350],
+  ['underwater_city', 'Underwater City', 1, 3600, 2400, 800, 375, 450, 'atlantis', false, 'bubbles', 'Glass Dome & Bioluminescent Coral', 'Fishman Warrior', 'Fishman Lord', 425],
+  ['upper_skylands', 'Upper Skylands', 1, 3900, -3200, 780, 450, 625, 'goldsky', false, 'clouds', 'Golden Temple Pillars', 'God\'s Guard', 'Wysper', 500],
+  ['fountain_city', 'Fountain City', 1, -3900, -3500, 820, 625, 700, 'steampunk', false, 'clear', 'Brass Gears & Arched Aqueducts', 'Galley Pirate', 'Cyborg', 675],
+
+  // SECOND SEA (10 Islands)
+  ['kingdom_of_rose', 'Kingdom of Rose', 2, 0, 0, 960, 700, 850, 'rose', true, 'petals', 'Café, Don Swan Mansion & The Factory', 'Raider', 'Diamond', 750],
+  ['usoaps_island', 'Usoap\'s Island', 2, 1650, -1100, 520, 750, 800, 'jungle', false, 'clear', 'Giant Slingshot Monument', 'Sniper Trainee', 'Usoap Replica', 780],
+  ['green_zone', 'Green Zone', 2, -1950, -950, 780, 850, 950, 'mushroom', false, 'spores', 'Giant Glowing Mushrooms', 'Marine Lieutenant', 'Fajita', 925],
+  ['graveyard', 'Graveyard', 2, 2200, 1200, 760, 950, 1000, 'graveyard', false, 'fog', 'Tombstones & Iron Fences', 'Zombie', 'Vampire', 975],
+  ['snow_mountain', 'Snow Mountain', 2, -2300, 1500, 820, 1000, 1100, 'snow', false, 'blizzard', 'Alpine Peaks & Blizzard Gusts', 'Snow Trooper', 'Awakened Ice Admiral', 1400],
+  ['hot_and_cold', 'Hot and Cold', 2, 0, -2450, 880, 1100, 1250, 'hotcold', false, 'embers', 'Magma Vents, Glacial Spires & Raid Lab', 'Lab Subordinate', 'Smoke Admiral', 1150],
+  ['cursed_ship', 'Cursed Ship', 2, -3200, -2300, 740, 1250, 1350, 'ghostship', false, 'fog', 'Haunted Galleon Deck & Green Lanterns', 'Ship Deckhand', 'Cursed Captain', 1325],
+  ['ice_castle', 'Ice Castle', 2, 3250, -2250, 800, 1350, 1425, 'icecastle', false, 'snow', 'Crystalline Spires & Throne Hall', 'Arctic Warrior', 'Awakened Ice Admiral', 1400],
+  ['forgotten_island', 'Forgotten Island', 2, 3100, 2700, 820, 1425, 1475, 'atlantis', false, 'bubbles', 'Sunken Skull Cavern', 'Sea Soldier', 'Tide Keeper', 1475],
+  ['dark_arena', 'Dark Arena', 2, -2900, 2900, 640, 1000, 1500, 'obsidian', false, 'embers', 'Obsidian Summoning Altar', 'Dark Cultist', 'Darkbeard', 1000],
+
+  // THIRD SEA (13 Islands incl. Sea of Treats sub-islands & Temple of Time)
+  ['port_town', 'Port Town', 3, 0, 0, 820, 1500, 1575, 'port', true, 'clear', 'Cargo Cranes & Harbor Warehouses', 'Pirate Millionaire', 'Stone', 1550],
+  ['hydra_island', 'Hydra Island', 3, 2250, -900, 940, 1575, 1700, 'hydra', false, 'clear', 'Stone Dragon Statues & Dragon Dojo', 'Dragon Crew Warrior', 'Island Empress', 1675],
+  ['great_tree', 'Great Tree', 3, -2150, -1250, 880, 1700, 1775, 'greattree', false, 'sunbeams', 'Colossal Trunk Plateau & Root Bridges', 'Marine Commodore', 'Kilo Admiral', 1750],
+  ['floating_turtle', 'Floating Turtle', 3, -2600, 1850, 1050, 1775, 1975, 'turtle', true, 'petals', 'Shell Terrain, Cherry Blossoms & Mansion', 'Forest Pirate', 'Captain Elephant', 1875],
+  ['castle_on_the_sea', 'Castle on the Sea', 3, 0, -2550, 920, 1900, 2100, 'citadel', true, 'clear', 'White-Gold Citadel & Warp Portals', 'Citadel Sentinel', 'Rip_Indra True Form', 5000],
+  ['haunted_castle', 'Haunted Castle', 3, 2750, 1950, 900, 1975, 2075, 'haunted', false, 'fog', 'Gothic Spires, Gravestones & Soul Wisps', 'Reborn Skeleton', 'Soul Reaper', 2100],
+  ['peanut_island', 'Peanut Island', 3, -3900, -600, 660, 2075, 2150, 'treats', false, 'clear', 'Golden Peanut Cliffs (Sea of Treats)', 'Peanut Scout', 'Peanut President', 2125],
+  ['ice_cream_island', 'Ice Cream Island', 3, -4300, -1800, 680, 2150, 2225, 'treats', false, 'snow', 'Waffle Cones & Sundae Peaks', 'Ice Cream Chef', 'Cake Queen', 2175],
+  ['cake_land', 'Cake Land', 3, -4600, -3100, 820, 2225, 2350, 'treats', false, 'clear', 'Frosting Cliffs & Mirror Dimensional Altar', 'Cookie Crafter', 'Dough King', 2300],
+  ['chocolate_island', 'Chocolate Island', 3, -3600, -2950, 720, 2350, 2450, 'treats', false, 'clear', 'Cocoa Waterfalls & Truffle Towers', 'Cocoa Warrior', 'Sweet Commander', 2400],
+  ['tiki_outpost', 'Tiki Outpost', 3, 3950, -2700, 920, 2450, 3000, 'tiki', false, 'monsoon', 'Monsoon Rain Plaza, Tiki Torches & Boatwright', 'Isle Outlaw', 'Tyrant of the Skies', 2750],
+  ['temple_of_time', 'Temple of Time', 3, -2150, -2450, 640, 2000, 3000, 'celestial', true, 'stars', 'Celestial Clockwork Floor & 7 Race Doors', 'Ancient Guardian', 'Ancient One', 2500],
+  ['submerged_outpost', 'Submerged Outpost', 3, 4300, 2800, 840, 2650, 3000, 'atlantis', false, 'bubbles', 'Abyssal Trench & Leviathan Gate', 'Abyssal Raider', 'Leviathan Herald', 2850],
+
+  // 4 DYNAMIC EVENT ISLANDS
+  ['mirage_island', 'Mirage Island', 0, 5200, 0, 720, 1500, 3000, 'mirage', false, 'fog', 'Fog Silhouette & Glowing Blue Gear', 'Mirage Phantom', 'Advanced Fruit Dealer', 2000],
+  ['prehistoric_island', 'Prehistoric Island', 0, 5200, 2400, 760, 2000, 3000, 'prehistoric', false, 'embers', 'Erupting Volcano Caldera & Dragon Relic', 'Lava Raptor', 'Prehistoric Tyrant', 2600],
+  ['treasure_island', 'Treasure Island', 0, -5200, 1200, 620, 500, 3000, 'treasure', false, 'clear', 'Golden Sand Cove, X-Mounds & Dog Blade Shrine', 'Cursed Buccaneer', 'Goldbeard Spirit', 1800],
+  ['north_pole_island', 'North Pole Island', 0, 0, 5200, 780, 1, 3000, 'xmas', true, 'snow', 'Giant Christmas Tree, Gift Drops & NYE Ball', 'Rogue Elf', 'Frost Krampus', 2200]
+];
+
+const ISLANDS = RAW_ISLANDS.map(([id, name, sea, x, y, r, minLv, maxLv, biome, safeZone, weather, landmark, enemyName, bossName, bossLv]) => ({
+  id, name, sea, x, y, r, minLv, maxLv, biome, safeZone, weather, landmark, enemyName, bossName, bossLv,
+  controlledBy: null, // 'Pirate' | 'Marine' | null
+  captureProgress: 0
+}));
+
+// 4B. ALL 25 BLOX FRUITS WITH EXACT STATS, V2 AWAKENINGS & PASSIVES
+// Tuple: [id, name, rarity, cat, beli, robux, v2Mode, v2Cost, v2Req, passive, moves]
+// Move tuple: [key, name, mas, baseDmg, cd, type, color, desc]
+const RAW_FRUITS = [
+  ['rocket', 'Rocket', 'Common', 'Natural', 5000, 50, null, 0, '', 'Explosive thruster bursts', [
+    ['Z', 'Missile Fist', 1, 42, 4, 'proj', '#f97316', 'Launches a rocket-propelled fist'],
+    ['X', 'Air Strike', 20, 68, 7, 'aoe', '#ef4444', 'Calls down explosive warheads'],
+    ['C', 'Rocket Crash', 50, 95, 10, 'dash', '#fb923c', 'Slams into foes with jet blast'],
+    ['F', 'Blast Off', 35, 25, 6, 'flight', '#facc15', 'High-speed rocket flight']
+  ]],
+  ['blade', 'Blade', 'Common', 'Natural', 30000, 100, null, 0, '', '100% Immune to Sword attacks!', [
+    ['Z', 'Twin Slash', 1, 48, 4, 'proj', '#38bdf8', 'Fires twin razor air-blades'],
+    ['X', 'Blade Tornado', 30, 78, 8, 'aoe', '#0ea5e9', 'Spins into a slicing vortex'],
+    ['C', 'Guillotine Drop', 75, 110, 11, 'juggle', '#7dd3fc', 'Launches enemy skyward and cleaves down'],
+    ['F', 'Helicopter Flight', 40, 20, 5, 'flight', '#bae6fd', 'Spins limbs like rotor blades']
+  ]],
+  ['bomb', 'Bomb', 'Common', 'Natural', 80000, 220, null, 0, '', 'Self-detonation blast resistance', [
+    ['Z', 'Targeted Bomb', 1, 55, 4.5, 'proj', '#f97316', 'Throws a high-yield sticky bomb'],
+    ['X', 'Bomb Grab', 35, 88, 8, 'grab', '#ef4444', 'Grabs target and detonates point-blank'],
+    ['C', 'Land Mines', 70, 120, 11, 'aoe', '#dc2626', 'Scatters proximity mines around caster'],
+    ['V', 'Self Destruct', 120, 185, 16, 'aoe', '#fbbf24', 'Massive nuclear shockwave explosion']
+  ]],
+  ['smoke', 'Smoke', 'Common', 'Elemental', 100000, 250, null, 0, '', 'Logia Reflex immunity (Lv+5)', [
+    ['Z', 'Smoke Slam', 1, 58, 4.5, 'juggle', '#94a3b8', 'Engulfs target in dense smoke and slams'],
+    ['X', 'Smoke Blast', 30, 84, 7.5, 'proj', '#cbd5e1', 'Fires compressed soot cannonballs'],
+    ['C', 'Smoke Liberation', 65, 125, 11, 'aoe', '#64748b', 'Expands choking storm cloud'],
+    ['F', 'Smoke Bomber', 45, 35, 6, 'flight', '#e2e8f0', 'Flies while dropping smoke bombs below']
+  ]],
+  ['flame', 'Flame', 'Uncommon', 'Elemental', 250000, 550, 'raid', 15000, 'Flame Raid V2', 'Logia Reflex + Burn DoT', [
+    ['Z', 'Fire Bullets', 1, 68, 4, 'proj', '#f97316', 'Rapid-fire blazing embers (V2: Hellfire Volley)'],
+    ['X', 'Burning Blast', 35, 102, 7.5, 'beam', '#ef4444', 'Scorching column of fire (V2: Prominence Beam)'],
+    ['C', 'Fire Column', 75, 145, 11, 'juggle', '#fb923c', 'Erupts magma-hot pillar (V2: Flaming Pillar)'],
+    ['V', 'Flame Destroyer', 130, 215, 16, 'aoe', '#fde047', 'Mini sun detonation (V2: Hell\'s Core Sun)'],
+    ['F', 'Fire Flight', 50, 30, 5, 'flight', '#f97316', 'Blazing rocket propulsion']
+  ]],
+  ['ice', 'Ice', 'Uncommon', 'Elemental', 350000, 750, 'raid', 10500, 'Ice Raid V2', 'Logia Reflex + Freeze Ocean Water Walk', [
+    ['Z', 'Ice Spearfishing', 1, 72, 4.5, 'proj', '#38bdf8', 'Hurls glacial lances (V2: Cold Storm)'],
+    ['X', 'Ice Surge', 40, 108, 8, 'aoe', '#0ea5e9', 'Freezes ground spikes forward (V2: Glacial Surge)'],
+    ['C', 'Ice Bird', 80, 148, 11, 'proj', '#7dd3fc', 'Soaring frost phoenix (V2: Frozen Dragon)'],
+    ['V', 'Glacial Epoch', 140, 210, 16, 'aoe', '#e0f2fe', 'Flash-freezes all nearby foes (V2: Absolute Zero)'],
+    ['F', 'Ice Skating', 45, 25, 5, 'flight', '#bae6fd', 'Glides across land and sea']
+  ]],
+  ['dark', 'Dark', 'Uncommon', 'Elemental', 500000, 950, 'raid', 15500, 'Dark Raid V2', 'Logia Reflex + Gravity Pull Stun', [
+    ['Z', 'Dimensional Slash', 1, 76, 4.5, 'proj', '#7e22ce', 'Void rift wave (V2: Abyssal Slash)'],
+    ['X', 'Black Hole', 45, 112, 8.5, 'aoe', '#3b0764', 'Swallows enemies into darkness (V2: Endless Hole)'],
+    ['C', 'Black Spiral', 90, 152, 11.5, 'juggle', '#6b21a8', 'Crushing vortex pull (V2: World of Darkness)'],
+    ['V', 'Dark Bomb', 150, 220, 16, 'aoe', '#a855f7', 'Collapsing singularity (V2: Ghastly Explosion)'],
+    ['F', 'Shadow Step', 55, 20, 5, 'dash', '#581c87', 'Melts through shadows']
+  ]],
+  ['light', 'Light', 'Rare', 'Elemental', 650000, 1100, 'raid', 14500, 'Light Raid V2', 'Logia Reflex + Light Spear M1', [
+    ['Z', 'Light Ray', 1, 82, 4, 'proj', '#fef08a', 'Piercing photon beam (V2: Divine Arrow)'],
+    ['X', 'Barrage of Light', 45, 118, 7.5, 'aoe', '#facc15', 'Rapid laser hail (V2: Hand of Emperor)'],
+    ['C', 'Reflection Kick', 95, 160, 10.5, 'dash', '#fde047', 'Lightspeed teleport kick (V2: Lightspeed Destroyer)'],
+    ['V', 'Sky Beam Judgement', 155, 232, 16, 'aoe', '#fef9c3', 'Orbital laser bombardment (V2: Wrath of God)'],
+    ['F', 'Shining Flight', 50, 35, 5, 'flight', '#fef08a', 'Fastest directional light beam flight']
+  ]],
+  ['magma', 'Magma', 'Rare', 'Elemental', 960000, 1300, 'raid', 14500, 'Magma Raid V2', 'Logia Reflex + Lava Ocean Platforms + Heavy DoT', [
+    ['Z', 'Magma Clap', 1, 90, 4.5, 'aoe', '#ea580c', 'Crushes foes in molten hands (V2: Magma Shower)'],
+    ['X', 'Magma Eruption', 50, 132, 8, 'juggle', '#dc2626', 'Volcanic geyser launch (V2: Volcanic Storm)'],
+    ['C', 'Magma Fist', 100, 175, 11, 'proj', '#f97316', 'Giant hellhound magma punch (V2: Hound Blaze)'],
+    ['V', 'Meteor Volcano', 165, 255, 16.5, 'aoe', '#fbbf24', 'Rains molten boulders (V2: Great Eruption)'],
+    ['F', 'Beast Ride', 60, 40, 5.5, 'flight', '#ea580c', 'Surfs on a magma wave']
+  ]],
+  ['ghost', 'Ghost', 'Rare', 'Natural', 940000, 1275, null, 0, '', 'Resurrection Passive: Revives at 50% HP once per life!', [
+    ['Z', 'Shivering Possession', 1, 84, 4.5, 'proj', '#2dd4bf', 'Spectral chill bolt that slows foes'],
+    ['X', 'Spectral Release', 55, 124, 8, 'aoe', '#14b8a6', 'Banshee wail shockwave'],
+    ['C', 'Cries of the Underworld', 110, 168, 11.5, 'juggle', '#5eead4', 'Summons ghostly hands from beneath'],
+    ['V', 'Ghost Busters', 175, 235, 17, 'aoe', '#99f6e4', 'Summons 3 spectral clones to attack'],
+    ['F', 'Ghostly Flight', 65, 25, 5, 'flight', '#ccfbf1', 'Phases through air effortlessly']
+  ]],
+  ['quake', 'Quake', 'Legendary', 'Natural', 1000000, 1500, 'raid', 13500, 'Quake Raid V2', 'Screen-shattering tectonic shockwaves', [
+    ['Z', 'Quake Punch', 1, 96, 5, 'proj', '#e2e8f0', 'Cracks the air with a shockwave (V2: Fatal Demolisher)'],
+    ['X', 'Quake Erupt', 65, 142, 8.5, 'aoe', '#94a3b8', 'Shatters terrain around caster (V2: Air Crusher)'],
+    ['C', 'Spatial Shockwave', 125, 190, 12, 'beam', '#38bdf8', 'Long-range seismic beam (V2: Spatial Rupture)'],
+    ['V', 'Seaquake', 195, 275, 18, 'aoe', '#0284c7', 'Summons twin mega-tsunamis (V2: Dual Tsunami)']
+  ]],
+  ['buddha', 'Buddha', 'Legendary', 'Beast', 1200000, 1650, 'raid', 14500, 'Buddha Raid V2', 'Colossal Golden Transformation (+50% Def, 2.5x Melee/Sword Range)', [
+    ['Z', 'Transform (Colossus)', 1, 60, 4, 'transform', '#facc15', 'Grows into a giant golden deity (V2: Awakened Colossus)'],
+    ['X', 'Impact', 60, 138, 8, 'aoe', '#fde047', 'Golden palm shockwave (V2: Heavenly Impact)'],
+    ['C', 'Buddha Leap', 120, 180, 11, 'juggle', '#fbbf24', 'Leaps and craters the earth (V2: Light of Annihilation)'],
+    ['V', 'Buddha Explosion', 180, 260, 16.5, 'aoe', '#fef08a', 'Radiant golden supernova (V2: Twilight of the Gods)'],
+    ['F', 'Retribution Dash', 75, 95, 6.5, 'dash', '#f59e0b', 'Golden charge']
+  ]],
+  ['creation', 'Creation', 'Legendary', 'Natural', 1400000, 1750, 'mad_scientist', 13500, 'Mad Scientist Quest (500 Mas + 13,500ƒ + Scrap/Radioactive)', 'Architect Constructs & Barrier Walls', [
+    ['Z', 'Dimensional Cube', 1, 95, 4.5, 'proj', '#22d3ee', 'Launches rotating hard-light cube (V2: Hypercube)'],
+    ['X', 'Architect Barrage', 75, 140, 8, 'aoe', '#06b6d4', 'Drops geometric pillars (V2: Citadel Spire)'],
+    ['C', 'Mirror Prison', 140, 188, 11.5, 'grab', '#67e8f9', 'Traps and crushes target (V2: Kaleidoscope Vault)'],
+    ['V', 'Grand Creation', 220, 272, 17, 'aoe', '#a5f3fc', 'Manifests floating fortress cannon (V2: Genesis Engine)'],
+    ['F', 'Sky Bridge', 80, 30, 5.5, 'flight', '#cffafe', 'Surfs on a hard-light ribbon']
+  ]],
+  ['phoenix', 'Phoenix', 'Legendary', 'Beast', 1800000, 2000, 'raid', 18000, 'Phoenix Raid V2', 'Blue Flames of Regeneration (Heals HP on X/Transform)', [
+    ['Z', 'Cannon', 1, 96, 4.5, 'proj', '#38bdf8', 'Blasts azure fireball (V2: Blue Flame Shot)'],
+    ['X', 'Regeneration Flames', 80, 65, 8, 'heal', '#60a5fa', 'Heals caster & burns nearby foes (V2: Cleansing Flames)'],
+    ['C', 'Fast Kick', 145, 182, 10.5, 'dash', '#0ea5e9', 'Talon dive kick (V2: Flame Talons)'],
+    ['V', 'Full Transformation', 225, 250, 15, 'transform', '#7dd3fc', 'Ascends into Immortal Blue Phoenix (V2: Awakened Phoenix)'],
+    ['F', 'Swift Flight', 85, 40, 5, 'flight', '#bae6fd', 'Soars with healing tailwind']
+  ]],
+  ['portal', 'Portal', 'Legendary', 'Natural', 1900000, 2000, null, 0, '', 'Dimensional Rift Walker (Instant Island Warp on C)', [
+    ['Z', 'Portal Dash', 1, 98, 4.5, 'dash', '#3b82f6', 'Blinks through a rift to slash'],
+    ['X', 'Parallel Escape', 85, 115, 8.5, 'aoe', '#6366f1', 'Brief dimensional invisibility + burst'],
+    ['C', 'World Warp', 150, 165, 12, 'warp', '#8b5cf6', 'Opens Dimensional Rift (or warps islands out of combat)'],
+    ['V', 'Dimensional Rift', 230, 268, 17, 'aoe', '#a855f7', 'Pulls enemies into pocket dimension'],
+    ['F', 'Quantum Leap', 90, 35, 5, 'flight', '#c084fc', 'Rapid portal-hopping flight']
+  ]],
+  ['lightning', 'Lightning (Rumble)', 'Legendary', 'Elemental', 2100000, 2100, 'mad_scientist', 21500, 'Mad Scientist Quest (500 Mas + 21,500ƒ + Angel/Electric Wings & Volt Capsules)', 'Logia Reflex + 3x Rumble Dashes', [
+    ['Z', 'Lightning Dragon', 1, 105, 4.5, 'proj', '#38bdf8', 'Fires serpentine thunderbolt (V2: Sky Dragon)'],
+    ['X', 'Sky Thunder', 90, 155, 8, 'aoe', '#0284c7', 'Calls down multi-strike lightning (V2: Thunderstorm)'],
+    ['C', 'Thunderball Destruction', 165, 205, 11.5, 'aoe', '#7dd3fc', 'Hurls giant storm sphere (V2: Raigo)'],
+    ['V', 'Thunder God', 250, 290, 17, 'aoe', '#e0f2fe', 'Avatar of thunder annihilation (V2: 200M Volt Thor)'],
+    ['F', 'Electric Flash', 95, 45, 4, 'dash', '#bae6fd', 'Instant lightning blink']
+  ]],
+  ['blizzard', 'Blizzard', 'Legendary', 'Elemental', 2400000, 2250, null, 0, '', 'Logia Reflex + Continuous Whiteout AoE Stun', [
+    ['Z', 'Snowflake Shuriken', 1, 106, 4.5, 'proj', '#e0f2fe', 'Fires razor ice crystals'],
+    ['X', 'Ice Hail', 95, 156, 8, 'aoe', '#7dd3fc', 'Pummels area with glacial hailstones'],
+    ['C', 'Howling Wind', 175, 202, 11.5, 'juggle', '#38bdf8', 'Launches foes inside a freezing gale'],
+    ['V', 'Blizzard Domain', 260, 288, 17.5, 'aoe', '#bae6fd', 'Summons a massive raging snowstorm'],
+    ['F', 'Tornado Flight', 100, 55, 5, 'flight', '#f0f9ff', 'Flies inside a damaging snow vortex']
+  ]],
+  ['gravity', 'Gravity', 'Mythical', 'Natural', 2500000, 2300, 'mad_scientist', 19000, 'Mad Scientist Quest (500 Mas + 19,000ƒ + Radioactive, Mystic Droplets, Meteorites & Moonstones)', 'Gravitational Pull & Orbital Bombardment', [
+    ['Z', 'Gravity Push', 1, 112, 4.5, 'proj', '#a855f7', 'Repulsive gravity shockwave (V2: Singularity Blast)'],
+    ['X', 'Gravity Pull', 100, 162, 8.5, 'juggle', '#7e22ce', 'Slams airborne targets into ground (V2: Event Horizon)'],
+    ['C', 'Meteor Pitch', 185, 218, 11.5, 'aoe', '#c084fc', 'Drags a flaming asteroid from orbit (V2: Planetoid)'],
+    ['V', 'Meteor Rain', 275, 305, 17.5, 'aoe', '#e879f9', 'Cataclysmic meteor shower (V2: Celestial Collapse)'],
+    ['F', 'Boulder Flight', 105, 45, 5, 'flight', '#d8b4fe', 'Levitates on a floating meteor']
+  ]],
+  ['dough', 'Dough', 'Mythical', 'Elemental', 2800000, 2400, 'raid', 23500, 'Dough Raid V2 (Mirror Fractal + Red Key)', 'Logia Reflex (when Ken active) + King of Air-Juggle Combos', [
+    ['Z', 'Fried Dough', 1, 116, 4.5, 'proj', '#fde68a', 'Fires superheated mochi cannon (V2: Missile Jab)'],
+    ['X', 'Sticky Dough', 105, 168, 8, 'juggle', '#f59e0b', 'Grapples & slams target (V2: Pastry River)'],
+    ['C', 'Carved Dough', 195, 224, 11, 'dash', '#fbbf24', 'Spikes target into air (V2: Piercing Clothesline)'],
+    ['V', 'Restless Dough Barrage', 285, 315, 17, 'aoe', '#fef3c7', 'Unleashes multi-arm gatling punches (V2: Dough Fist Fusillade)'],
+    ['F', 'Roller Donut', 110, 55, 5, 'flight', '#fcd34d', 'High-speed rolling mochi wheel']
+  ]],
+  ['venom', 'Venom', 'Mythical', 'Natural', 3000000, 2450, null, 0, '', 'Toxic Puddles + Hydra Transformation Fury', [
+    ['Z', 'Poison Daggers', 1, 118, 4.5, 'proj', '#a855f7', 'Fires venomous needles with heavy DoT'],
+    ['X', 'Noxious Shot', 110, 172, 8, 'aoe', '#7e22ce', 'Explodes toxic sludge pool'],
+    ['C', 'Venomous Fog', 200, 225, 11.5, 'aoe', '#9333ea', 'Surrounds caster in corrosive acid mist'],
+    ['V', 'Transformation (Hydra)', 290, 320, 17, 'transform', '#c084fc', 'Transforms into Three-Headed Venom Hydra'],
+    ['F', 'Serpent\'s Wrath', 115, 65, 5, 'flight', '#d8b4fe', 'Slithers rapidly leaving acid trails']
+  ]],
+  ['gas', 'Gas', 'Mythical', 'Elemental', 3200000, 2500, 'raid', 18500, 'Gas Raid V2', 'Logia Reflex + Gas Meter Armored Knight Form', [
+    ['Z', 'Suffocating Fumes', 1, 120, 4.5, 'proj', '#34d399', 'Blasts ignited plasma gas (V2: Blue Plasma Blast)'],
+    ['X', 'Demonic Swirl', 115, 175, 8, 'juggle', '#10b981', 'Vacuum gas vortex (V2: Vacuum Singularity)'],
+    ['C', 'Gastanet', 205, 230, 11.5, 'aoe', '#059669', 'Detonates volatile gas shells (V2: Nova Ignition)'],
+    ['V', 'Gas Knight Form', 295, 325, 17, 'transform', '#6ee7b7', 'Dons colossal Gas Armor (V2: Sovereign Gas Titan)'],
+    ['F', 'Jet Stream', 120, 50, 5, 'flight', '#a7f3d0', 'Supersonic gas propulsion']
+  ]],
+  ['spirit', 'Spirit', 'Mythical', 'Natural', 3400000, 2550, null, 0, '', 'Soul Meter: Summons Sun/Frost Homies & Spirits', [
+    ['Z', 'Frostbite', 1, 122, 4.5, 'proj', '#38bdf8', 'Fires freezing soul lance'],
+    ['X', 'Soul Shackle', 120, 178, 8.5, 'grab', '#f43f5e', 'Binds target in spectral chains'],
+    ['C', 'Wrath of Ra', 210, 236, 11.5, 'beam', '#facc15', 'Fires solar plasma beam from Sun Homie'],
+    ['V', 'End of Times', 300, 332, 17.5, 'aoe', '#e879f9', 'Unleashes Twin Elemental Soul Calamity'],
+    ['F', 'Sky Ruler', 125, 55, 5, 'flight', '#fde047', 'Rides a blazing spirit cloud']
+  ]],
+  ['yeti', 'Yeti', 'Mythical', 'Beast', 5000000, 3000, null, 0, '', 'Apex Glacial Beast Transformation (+35% Speed & Armor)', [
+    ['Z', 'Glacier Smash', 1, 128, 4.5, 'proj', '#7dd3fc', 'Hurls a massive iceberg boulder'],
+    ['X', 'Frostbite Grip', 125, 185, 8, 'juggle', '#38bdf8', 'Slams enemy through ice crust'],
+    ['C', 'Avalanche Roar', 215, 245, 11.5, 'aoe', '#0284c7', 'Triggers crushing snow avalanche'],
+    ['V', 'Yeti Transformation', 310, 345, 17, 'transform', '#e0f2fe', 'Becomes Colossal Frost Yeti Titan'],
+    ['F', 'Glacial Leap', 130, 75, 5, 'dash', '#bae6fd', 'Tremendous ice-shattering bound']
+  ]],
+  ['kitsune', 'Kitsune', 'Mythical', 'Beast', 8000000, 4000, null, 0, '', 'Nine-Tailed Fox Spirit (Azure Flame Burn + Max Speed)', [
+    ['Z', 'Accursed Enchantment', 1, 134, 4, 'proj', '#38bdf8', 'Fires homing azure foxfire orbs'],
+    ['X', 'Tails of Burning Agony', 130, 195, 7.5, 'juggle', '#0ea5e9', 'Whips target with 9 spectral tails'],
+    ['C', 'Fox Fire Disruption', 225, 258, 11, 'aoe', '#6366f1', 'Detonates colossal blue spirit bomb'],
+    ['V', 'Transformation (9-Tails)', 325, 360, 16.5, 'transform', '#7dd3fc', 'Ascends into Mythic Nine-Tailed Kitsune'],
+    ['F', 'Wild Assault', 135, 85, 4.5, 'dash', '#38bdf8', 'Blinding foxfire dash']
+  ]],
+  ['dragon', 'Dragon (East & West)', 'Mythical', 'Beast', 15000000, 5000, null, 0, '', 'East (Serpent) & West (Wyvern) Toggle + Fury Meter Transformation!', [
+    ['Z', 'Heatwave Beam', 1, 142, 4.5, 'beam', '#f97316', 'Scorching draconic plasma beam'],
+    ['X', 'Infernal Pincer', 140, 205, 8, 'juggle', '#ef4444', 'Draconic claw grab & meteor slam'],
+    ['C', 'Scorching Downfall', 250, 275, 11.5, 'aoe', '#f59e0b', 'Rains apocalyptic dragon fireballs'],
+    ['V', 'Draconic Transformation', 350, 395, 16, 'transform', '#fbbf24', 'Full East/West Dragon Form (Requires Fury!)'],
+    ['F', 'Draconic Soar', 150, 95, 5, 'flight', '#fde047', 'Majestic supersonic dragon flight']
+  ]]
+];
+
+const FRUITS = RAW_FRUITS.map(([id, name, rarity, category, beli, robux, v2Mode, v2Cost, v2Req, passive, moves]) => ({
+  id, name, rarity, category, beli, robux, v2Mode, v2Cost, v2Req, passive,
+  moves: moves.map(([key, mName, mas, dmg, cd, type, color, desc]) => ({
+    key, name: mName, mas, dmg, cd, type, color, desc
+  }))
+}));
+
+// 4C. ALL 25 SWORDS (INCLUDING DOG BLADE & DARK BLADE)
+// Tuple: [id, name, rarity, source, cost, zName, zMas, zDmg, xName, xMas, xDmg, color, special]
+const RAW_SWORDS = [
+  ['katana', 'Katana', 'Common', 'Sword Dealer (Starter)', 1000, 'Silent Dash', 1, 45, 'Air Slash', 20, 72, '#e2e8f0', 'Balanced starter blade'],
+  ['cutlass', 'Cutlass', 'Common', 'Sword Dealer (Starter)', 1000, 'Quiet Rush', 1, 46, 'Air Slash', 20, 74, '#cbd5e1', 'Curved pirate saber'],
+  ['dual_katana', 'Dual Katana', 'Common', 'Sword Dealer (Pirate Village)', 12000, 'Whirlwind', 1, 56, 'Tornado', 35, 88, '#94a3b8', 'Twin katana flurries'],
+  ['triple_katana', 'Triple Katana', 'Uncommon', 'Sword Dealer (Frozen Village)', 60000, 'Air Slashes', 1, 68, 'Wolf Fang Rush', 50, 104, '#38bdf8', 'Three-sword style'],
+  ['iron_mace', 'Iron Mace', 'Uncommon', 'Sword Dealer (Pirate Village)', 25000, 'Heavy Swing', 1, 64, 'Ground Smash', 40, 98, '#64748b', 'Heavy knockback club'],
+  ['shark_saw', 'Shark Saw', 'Uncommon', 'Saw Boss (Middle Town)', 0, 'Consecutive Slashes', 1, 74, 'Execution', 55, 112, '#0ea5e9', 'Serrated shark-tooth blade'],
+  ['pipe', 'Pipe', 'Rare', 'Sword Dealer (Frozen Village)', 100000, 'Dragon Claw', 1, 82, 'Inferno Rush', 75, 124, '#f97316', 'Flame-infused steel pipe'],
+  ['bisento', 'Bisento (+V2)', 'Legendary', 'Sword Dealer / Whitebeard V2', 1000000, 'Wind Breaker', 1, 108, 'Quake Sphere', 125, 168, '#facc15', 'V2 unlocked by defeating Whitebeard!'],
+  ['soul_cane', 'Soul Cane', 'Rare', 'Living Skeleton (Magma)', 750000, 'Soul Beam', 1, 88, 'Soul Slashes', 90, 136, '#a855f7', 'Freezes targets briefly'],
+  ['saber', 'Saber (+V2)', 'Legendary', 'Jungle Saber Puzzle Boss', 0, 'Deadly Rush', 1, 114, 'Triple Slash', 125, 176, '#fde047', 'V2 unlocked at 1M Bounty/Honor!'],
+  ['dragon_trident', 'Dragon Trident', 'Legendary', 'Tide Keeper (Forgotten)', 0, 'Sea Dragon', 1, 118, 'Water Dragon', 150, 182, '#0284c7', 'Massive AoE water dragon'],
+  ['gravity_blade', 'Gravity Blade', 'Rare', 'Fajita (Green Zone)', 0, 'Dimensional Push', 1, 102, 'Lunar Blitz', 120, 158, '#8b5cf6', 'Pulls and slams foes'],
+  ['midnight_blade', 'Midnight Blade', 'Legendary', 'Cursed Ship (100 Ectoplasm)', 0, 'Portal Opening', 1, 116, 'Crescent Dash', 150, 178, '#6366f1', 'Blinks through shadow rifts'],
+  ['rengoku', 'Rengoku', 'Legendary', 'Hidden Key (Ice Castle)', 0, 'Demon Slayer', 1, 122, 'Burning Slash', 175, 188, '#ef4444', 'Ignites blue-crimson flames'],
+  ['koko', 'Koko', 'Legendary', 'Order Raid Boss', 0, 'Electric Stab', 1, 115, 'Injection Shot', 150, 175, '#38bdf8', '+15% Damage inside Control/Lightning'],
+  ['saishi', 'Saishi', 'Legendary', 'Legendary Sword Dealer', 2000000, '360 Pound Phoenix', 1, 124, 'Raging Wind', 175, 190, '#22d3ee', '1/3 Component of TTK'],
+  ['ttk', 'True Triple Katana (TTK)', 'Mythical', 'Mysterious Man (Green Zone)', 2000000, 'Wolf Fang Rush', 150, 148, 'Dragon Hurricane', 350, 232, '#10b981', '3,000-World Demon Slasher'],
+  ['buddy_sword', 'Buddy Sword', 'Legendary', 'Cake Queen (Ice Cream)', 0, 'Lighting Slash', 1, 126, 'Sharp Blitz', 175, 194, '#f59e0b', 'High-range golden lightning arcs'],
+  ['canvander', 'Canvander', 'Legendary', 'Beautiful Pirate (Hydra)', 0, 'Piercing Dash', 1, 125, 'Petal Tempest', 175, 192, '#ec4899', 'Rapid rapier thrusts'],
+  ['spikey_trident', 'Spikey Trident', 'Legendary', 'Dough King / Cake Prince', 0, 'Dough Hurricane', 1, 132, 'Flying Trident Pull', 180, 204, '#d97706', 'Yanks foes directly into combo'],
+  ['cdk', 'Cursed Dual Katana (CDK)', 'Mythical', 'CDK Scroll Trials (Lv. 2,200+)', 0, 'Revolving Ravager', 175, 156, 'Slayer of Goliath', 375, 248, '#dc2626', 'Ignores 50% Defense & breaks Ken'],
+  ['fox_lamp', 'Fox Lamp', 'Mythical', 'Kitsune Shrine (Azure Embers)', 0, 'Scorching Azure', 175, 146, 'Infernal Firestorm', 350, 228, '#38bdf8', 'Leaves burning azure foxfire trails'],
+  ['shark_anchor', 'Shark Anchor', 'Mythical', 'Anchored Terrorshark (Sea 5+)', 0, 'Typhoon Toss', 175, 152, 'Armor Breaker', 350, 238, '#0284c7', 'Deals bonus damage to large targets'],
+  ['dragonheart', 'Dragonheart', 'Mythical', 'Dragon Dojo Craft (Blaze Embers)', 0, 'Draconic Cleave', 175, 154, 'Ember Tempest', 375, 242, '#f97316', 'Synergizes with Dragon Talon & Draco'],
+  ['dog_blade', 'Dog Blade', 'Mythical', 'Treasure Island Relic / DOG_BLADE', 0, 'Woof Crescent', 150, 155, 'Good Boy Barrage', 350, 246, '#facc15', 'Shiba-hilted blade! Barks on slash & fires golden paw waves!'],
+  ['dark_blade', 'Dark Blade (Yoru)', 'Mythical', 'Game Pass (1,200 R$)', 0, 'One Thousand Slices', 1, 150, 'Dark Air Slash', 150, 236, '#4ade80', 'World\'s Strongest Black Blade (+V3 Slayer Skin)'],
+  ['hallow_scythe', 'Hallow Scythe', 'Mythical', 'Soul Reaper Boss', 0, 'Death Cyclone', 150, 144, 'Soul Execution', 350, 226, '#a855f7', 'Reaps souls for energy restore'],
+  ['candy_cane', 'Candy Cane', 'Rare', 'Christmas Elf Shop (1,000 Candies)', 0, 'Sweet Rush', 1, 96, 'Peppermint Twister', 100, 148, '#f43f5e', 'Festive peppermint greatsword']
+];
+
+const SWORDS = RAW_SWORDS.map(([id, name, rarity, source, cost, zName, zMas, zDmg, xName, xMas, xDmg, color, special]) => ({
+  id, name, rarity, source, cost, color, special,
+  moves: [
+    { key: 'Z', name: zName, mas: zMas, dmg: zDmg, cd: 6, type: id === 'dog_blade' ? 'dog_wave' : 'proj', color },
+    { key: 'X', name: xName, mas: xMas, dmg: xDmg, cd: 9.5, type: id === 'dog_blade' ? 'dog_barrage' : 'aoe', color }
+  ]
+}));
+
+// 4D. ALL 11 GUNS & 12 FIGHTING STYLES
+const RAW_GUNS = [
+  ['slingshot', 'Slingshot', 'Common', 'Weapon Dealer', 5000, 'Pebble Shot', 1, 38, 'Scatter Shot', 20, 62, '#a3e635'],
+  ['musket', 'Musket', 'Common', 'Weapon Dealer', 8000, 'Piercing Shot', 1, 44, 'Power Shot', 25, 70, '#94a3b8'],
+  ['flintlock', 'Flintlock', 'Uncommon', 'Weapon Dealer', 10500, 'Rapid Fire', 1, 52, 'Explosive Shot', 35, 84, '#f97316'],
+  ['refined_slingshot', 'Refined Slingshot', 'Uncommon', 'Weapon Dealer (Sea 1)', 30000, 'Flame Pellet', 1, 64, 'Exploding Star', 50, 98, '#ef4444'],
+  ['cannon', 'Cannon', 'Rare', 'Weapon Dealer (Fortress)', 100000, 'Bombardment', 1, 82, 'Heavy Cannonball', 75, 126, '#64748b'],
+  ['acidum_rifle', 'Acidum Rifle', 'Rare', 'Factory Raid Drop', 0, 'Spiky Bomb', 1, 108, 'Acidic Smoke', 125, 164, '#84cc16'],
+  ['bizarre_rifle', 'Bizarre Rifle', 'Rare', 'Cursed Ship (250 Ectoplasm)', 0, 'Crimson Skull', 1, 104, 'Bizarre Wave', 120, 158, '#dc2626'],
+  ['kabucha', 'Kabucha', 'Legendary', 'Usoap\'s Island (1,500ƒ)', 0, 'Flying Fire Bird', 1, 122, 'Intense Wind', 175, 186, '#f59e0b'],
+  ['serpent_bow', 'Serpent Bow', 'Legendary', 'Island Empress (Hydra)', 0, 'Venomous Piercer', 1, 124, 'Snake Bite', 175, 190, '#10b981'],
+  ['dragonstorm', 'Dragonstorm', 'Mythical', 'Dragon Dojo Craft', 0, 'Draconic Volley', 150, 146, 'Inferno Gatling', 350, 224, '#f97316'],
+  ['soul_guitar', 'Soul Guitar', 'Mythical', 'Soul Guitar Full Moon Puzzle', 0, 'Soul Shaker', 175, 148, 'El Diablo', 350, 234, '#a855f7']
+];
+
+const GUNS = RAW_GUNS.map(([id, name, rarity, source, cost, zName, zMas, zDmg, xName, xMas, xDmg, color]) => ({
+  id, name, rarity, source, cost, color,
+  moves: [
+    { key: 'Z', name: zName, mas: zMas, dmg: zDmg, cd: 5.5, type: 'proj', color },
+    { key: 'X', name: xName, mas: xMas, dmg: xDmg, cd: 9, type: 'aoe', color }
+  ]
+}));
+
+const RAW_STYLES = [
+  ['combat', 'Combat', 'Common', 'Starter Style', 0, 'Quick Tackle', 1, 35, 'Ground Smash', 10, 55, '#e2e8f0'],
+  ['dark_step', 'Dark Step', 'Uncommon', 'Dark Step Teacher (Pirate Village)', 150000, 'Flying Kick', 1, 66, 'Breakdance', 40, 98, '#ef4444'],
+  ['electric', 'Electric', 'Uncommon', 'Mad Scientist (Lower Skylands)', 500000, 'Electrical Tackle', 1, 74, 'Electrical Floor', 60, 112, '#38bdf8'],
+  ['water_kung_fu', 'Water Kung Fu', 'Rare', 'Water Kung Fu Teacher (Underwater)', 750000, 'Steam-Charged Fist', 1, 82, 'Deadly Shower', 80, 124, '#0284c7'],
+  ['dragon_breath', 'Dragon Breath', 'Rare', 'Sabi (Kingdom of Rose - 1,500ƒ)', 0, 'Dragon Rush', 1, 96, 'Dragon Explosion', 100, 146, '#f97316'],
+  ['superhuman', 'Superhuman', 'Legendary', 'Martial Arts Master (Snow Mtn)', 3000000, 'Beast Owl Pounce', 110, 124, 'Thunder Clap', 220, 182, '#facc15'],
+  ['death_step', 'Death Step', 'Legendary', 'Phoeyu (Ice Castle - $2.5M + 5kƒ)', 2500000, 'Rocket Kick', 100, 126, 'Wind Bullet', 200, 188, '#dc2626'],
+  ['sharkman_karate', 'Sharkman Karate', 'Legendary', 'Daigrock (Forgotten - $2.5M + 5kƒ)', 2500000, 'Twelve Water Palms', 100, 130, 'Pressure Vortex', 200, 192, '#0ea5e9'],
+  ['electric_claw', 'Electric Claw', 'Legendary', 'Previous Hero (Floating Turtle - $3M + 5kƒ)', 3000000, 'Electric Rampage', 110, 134, 'Lightning Thrust', 220, 198, '#7dd3fc'],
+  ['dragon_talon', 'Dragon Talon', 'Legendary', 'Uzoth (Haunted Castle - $3M + 5kƒ)', 3000000, 'Talon Gore', 125, 138, 'Ember Annihilation', 250, 206, '#ea580c'],
+  ['godhuman', 'Godhuman', 'Mythical', 'Ancient Monk (Floating Turtle - $5M + 5kƒ)', 5000000, 'Soaring Beast', 125, 152, 'Sixth Realm Gun', 350, 238, '#fde047'],
+  ['sanguine_art', 'Sanguine Art', 'Mythical', 'Shafi (Tiki Outpost - $5M + 5kƒ + Levi Heart)', 5000000, 'Bloodbane Drain', 125, 154, 'Scarlet Tear', 350, 240, '#e11d48']
+];
+
+const FIGHTING_STYLES = RAW_STYLES.map(([id, name, rarity, source, cost, zName, zMas, zDmg, xName, xMas, xDmg, color]) => ({
+  id, name, rarity, source, cost, color,
+  moves: [
+    { key: 'Z', name: zName, mas: zMas, dmg: zDmg, cd: 5.5, type: 'dash', color },
+    { key: 'X', name: xName, mas: xMas, dmg: xDmg, cd: 9, type: 'juggle', color }
+  ]
+}));
+
+// 4E. ALL 29 ACCESSORIES WITH EXACT STATS (FOR NERD NPC & COMBAT ENGINE)
+// { id, name, rarity, source, stats: { dmg, melee, sword, gun, fruit, speed, cd, hp, en, leech, waterRed, seaDmg, seaRed, matDrop, hpRegen, kenDodges, kenRange }, desc }
+const ACCESSORIES = [
+  { id: 'black_cape', name: 'Black Cape', rarity: 'Uncommon', source: 'Marine Fortress ($50k)', stats: { dmg: 0.05, hp: 100, en: 100 }, desc: '+5% All Damage, +100 HP & Energy' },
+  { id: 'swordsman_hat', name: 'Swordsman Hat', rarity: 'Uncommon', source: 'Desert ($150k)', stats: { sword: 0.10 }, desc: '+10% Sword Damage' },
+  { id: 'pink_coat', name: 'Pink Coat', rarity: 'Rare', source: 'Swan (Prison)', stats: { gun: 0.10, hp: 200 }, desc: '+10% Gun Damage, +200 HP' },
+  { id: 'cool_shades', name: 'Cool Shades', rarity: 'Rare', source: 'Cyborg (Fountain City)', stats: { speed: 0.175, dmg: 0.075, hp: 100, en: 100 }, desc: '+17.5% Speed, +7.5% All Dmg, +100 HP/EN' },
+  { id: 'marine_cap', name: 'Marine Cap', rarity: 'Rare', source: '250k Marine Honor', stats: { sword: 0.075, gun: 0.075 }, desc: '+7.5% Sword & Gun Damage' },
+  { id: 'usoaps_hat', name: 'Usoap\'s Hat', rarity: 'Rare', source: 'Usoap\'s Island', stats: { gun: 0.075, cd: 0.15 }, desc: '+7.5% Gun Damage, -15% Cooldowns' },
+  { id: 'warrior_helmet', name: 'Warrior Helmet', rarity: 'Rare', source: 'Bartilo Quest (Sea 2)', stats: { melee: 0.125, sword: 0.125 }, desc: '+12.5% Melee & Sword Damage' },
+  { id: 'swan_glasses', name: 'Swan Glasses', rarity: 'Legendary', source: 'Don Swan (Kingdom of Rose)', stats: { speed: 0.25, dmg: 0.08, cd: 0.08, hp: 250, en: 250 }, desc: '+25% Speed, +8% All Dmg, -8% CD, +250 HP/EN' },
+  { id: 'ghoul_mask', name: 'Ghoul Mask', rarity: 'Rare', source: 'Cursed Ship (50 Ectoplasm)', stats: { leech: 0.10, speed: 0.35, en: 500 }, desc: '+10% Melee Life-Leech, +35% Speed, +500 EN' },
+  { id: 'dark_coat', name: 'Dark Coat', rarity: 'Mythical', source: 'Darkbeard Raid Boss', stats: { fruit: 0.15, hp: 600, en: 600 }, desc: '+15% Blox Fruit Damage, +600 HP & Energy' },
+  { id: 'pilot_helmet', name: 'Pilot Helmet', rarity: 'Rare', source: 'Stone (Port Town)', stats: { speed: 1.30, hpRegen: 0.10, hp: 250, en: 250 }, desc: '+130% Movement Speed, +10% HP Regen, +250 HP/EN' },
+  { id: 'bear_ears', name: 'Bear Ears', rarity: 'Rare', source: 'Halloween Spooky Gacha', stats: { fruit: 0.10, cd: 0.10, en: 500 }, desc: '+10% Fruit Dmg, -10% Cooldowns, +500 EN' },
+  { id: 'zebra_cap', name: 'Zebra Cap', rarity: 'Rare', source: 'Order Raid Boss', stats: { sword: 0.15, cd: 0.15, en: 500 }, desc: '+15% Sword Dmg, -15% Fruit CD, +500 EN' },
+  { id: 'pale_scarf', name: 'Pale Scarf', rarity: 'Legendary', source: 'Cake Prince / Dough King', stats: { fruit: 0.15, sword: 0.15, kenDodges: 2, kenRange: 10 }, desc: '+15% Fruit & Sword Dmg, +2 Instinct Dodges, 10x Range' },
+  { id: 'valkyrie_helm', name: 'Valkyrie Helm', rarity: 'Legendary', source: 'Rip_Indra True Form', stats: { sword: 0.15, hp: 600, en: 600 }, desc: '+15% Sword Damage, +600 HP & Energy' },
+  { id: 'musketeer_hat', name: 'Musketeer Hat', rarity: 'Rare', source: 'Citizen Quest (Floating Turtle)', stats: { sword: 0.125, gun: 0.125, cd: 0.125 }, desc: '+12.5% Sword & Gun Dmg, -12.5% Cooldowns' },
+  { id: 'hunter_cape', name: 'Hunter Cape', rarity: 'Rare', source: 'Elite Pirates', stats: { speed: 0.80, melee: 0.10, sword: 0.10, gun: 0.10, hp: 750 }, desc: '+80% Speed, +10% Melee/Sword/Gun, +750 HP' },
+  { id: 'kitsune_ribbon', name: 'Kitsune Ribbon', rarity: 'Legendary', source: 'Kitsune Shrine', stats: { fruit: 0.15, cd: 0.15, en: 2500 }, desc: '+15% Fruit Damage, -15% CD, +2,500 Energy' },
+  { id: 'dino_hood', name: 'Dino Hood', rarity: 'Legendary', source: 'Prehistoric Island', stats: { dmg: 0.10, speed: 0.40, hp: 500, en: 500 }, desc: '+10% All Damage, +40% Speed, +500 HP/EN' },
+  { id: 'leviathan_crown', name: 'Leviathan Crown', rarity: 'Mythical', source: 'Beast Hunter Craft', stats: { melee: 0.12, seaDmg: 0.35, matDrop: 0.40 }, desc: '+12% Melee, +35% Sea Event Dmg, +40% Material Drops' },
+  { id: 'leviathan_shield', name: 'Leviathan Shield', rarity: 'Mythical', source: 'Beast Hunter Craft', stats: { waterRed: 0.90, seaRed: 0.30, hp: 1200 }, desc: '-90% Water Dmg, -30% Sea Event Dmg Taken, +1,200 HP' },
+  { id: 'holy_crown', name: 'Holy Crown', rarity: 'Legendary', source: 'Soul Reaper Boss', stats: { fruit: 0.125, sword: 0.125, hp: 500, en: 500 }, desc: '+12.5% Fruit & Sword Dmg, +500 HP & Energy' },
+  { id: 'santa_hat', name: 'Santa Hat', rarity: 'Rare', source: 'Christmas Event', stats: { fruit: 0.125, sword: 0.125, speed: 0.30, hp: 400 }, desc: '+12.5% Fruit/Sword, +30% Speed, +400 HP' },
+  { id: 'holiday_cloak', name: 'Holiday Cloak', rarity: 'Rare', source: 'Christmas Elf Shop', stats: { dmg: 0.10, hp: 500, en: 500 }, desc: '+10% All Damage, +500 HP & Energy' },
+  { id: 'nye_shades', name: 'NYE Party Shades', rarity: 'Mythical', source: 'New Year\'s Eve Ball Drop', stats: { dmg: 0.12, speed: 0.50, cd: 0.12, hp: 600, en: 600 }, desc: '+12% All Dmg, +50% Speed, -12% CD, +600 HP/EN' },
+  { id: 'cyber_visor', name: 'Cyber Visor', rarity: 'Mythical', source: 'Cyber Overlord Boss', stats: { fruit: 0.15, gun: 0.15, speed: 0.45, en: 800 }, desc: '+15% Fruit/Gun Dmg, +45% Speed, +800 Energy' },
+  { id: 'party_shades', name: 'Party Shades', rarity: 'Legendary', source: 'Summer Gacha', stats: { dmg: 0.10, speed: 0.40, hp: 450, en: 450 }, desc: '+10% All Dmg, +40% Speed, +450 HP/EN' },
+  { id: 'cupids_coat', name: 'Cupid\'s Coat', rarity: 'Legendary', source: 'Valentine\'s Shop', stats: { fruit: 0.125, melee: 0.125, hp: 600, en: 600 }, desc: '+12.5% Fruit/Melee Dmg, +600 HP/EN' },
+  { id: 'heart_shades', name: 'Heart Shades', rarity: 'Rare', source: 'Valentine\'s Shop', stats: { cd: 0.15, speed: 0.35, hp: 350 }, desc: '-15% Cooldowns, +35% Speed, +350 HP' }
+];
+
+// 4F. ALL 7 RACES (V1-V4), 5 FISHING RODS, 15 FISH, 7 BOATS, MATERIALS, BERRIES, SKINS, TITLES, PASSES & CODES
+const RACES = [
+  { id: 'Human', color: '#f8fafc', v1: 'Balanced lineage', v2: '+15% Flash Step range & +10% All Dmg', v3Name: 'Last Resort', v3Desc: '+50% Damage scaling as HP drops', v4Name: 'Limit Break (Psycho)', v4Desc: 'Flash Step grants brief invisibility + massive damage surge' },
+  { id: 'Shark', color: '#0ea5e9', v1: '-50% Water Damage', v2: '100% Ocean Water Immunity + Fast Swim', v3Name: 'Water Body', v3Desc: '-80% Damage Taken for 6.5s', v4Name: 'Leviathan\'s Armor', v4Desc: 'Dealing damage generates a regenerating hydro-shield' },
+  { id: 'Angel', color: '#fde047', v1: '+20% Sky-Jump height', v2: 'Super Sky-Jumps & gliding descent', v3Name: 'Heavenly Blood', v3Desc: 'Instantly heals 25% HP & +15% Defense', v4Name: 'King\'s Rule', v4Desc: 'Full flight + golden aura slows & drains nearby foes' },
+  { id: 'Rabbit', color: '#34d399', v1: '+25% Movement Speed', v2: '+50% Speed & faster dash recharge', v3Name: 'Agility', v3Desc: '+250% Movement Speed for 6.5s', v4Name: 'Lightning', v4Desc: 'Spawns shocking stun tornadoes while dashing' },
+  { id: 'Cyborg', color: '#a855f7', v1: '+10% Defense', v2: 'Converts 15% damage taken into Energy', v3Name: 'Energy Core', v3Desc: '+30% Defense & releases shockwave burst', v4Name: 'Afterburner', v4Desc: 'Chain lightning arcs between foes & breaks Ken' },
+  { id: 'Ghoul', color: '#ef4444', v1: 'Night speed & regen boost', v2: '+15% Melee/Sword Life-Leech', v3Name: 'Heightened Senses', v3Desc: '-40% Skill Cooldowns & +25% Speed', v4Name: 'Domain Expansion', v4Desc: 'Summons shadow crows that blind & drain HP/EN' },
+  { id: 'Draco', color: '#f97316', v1: '+10% Fire/Dragon resistance', v2: 'Draconic gliding & ember trail', v3Name: 'Primordial Reign', v3Desc: '+20% All Damage & reflects 15% damage', v4Name: 'Draconic Ascension', v4Desc: 'Orbiting fire orbs + Meteor Roar stun shockwave' }
+];
+
+const FISHING_RODS = [
+  { id: 'wooden_rod', name: 'Wooden Rod', beli: 500, frags: 0, mat: null, matQty: 0, speed: 1.0, zone: 24, fruitChance: 0.001 },
+  { id: 'fiberglass_rod', name: 'Fiberglass Rod', beli: 15000, frags: 0, mat: null, matQty: 0, speed: 1.25, zone: 28, fruitChance: 0.003 },
+  { id: 'coral_rod', name: 'Coral Rod', beli: 100000, frags: 0, mat: 'fish_tail', matQty: 10, speed: 1.5, zone: 32, fruitChance: 0.006 },
+  { id: 'abyssal_rod', name: 'Abyssal Shark Rod', beli: 750000, frags: 0, mat: 'shark_tooth', matQty: 5, speed: 1.85, zone: 36, fruitChance: 0.01 },
+  { id: 'leviathan_rod', name: 'Leviathan Angler', beli: 0, frags: 1500, mat: 'leviathan_scale', matQty: 5, speed: 2.3, zone: 42, fruitChance: 0.015 }
+];
+
+const FISH_SPECIES = [
+  { id: 'clownfish', name: 'Clownfish', rarity: 'Common', beli: 450, buff: '+10% HP Regen (10m)' },
+  { id: 'sea_bass', name: 'Grand Sea Bass', rarity: 'Common', beli: 800, buff: '+10% Energy Regen (10m)' },
+  { id: 'tuna', name: 'Bluefin Tuna', rarity: 'Uncommon', beli: 1800, buff: '+8% Melee Damage (15m)' },
+  { id: 'swordfish', name: 'Silver Swordfish', rarity: 'Uncommon', beli: 2400, buff: '+8% Sword Damage (15m)' },
+  { id: 'puffer', name: 'Venom Pufferfish', rarity: 'Rare', beli: 4200, buff: '+10% Fruit Damage (15m)' },
+  { id: 'angler', name: 'Abyssal Angler', rarity: 'Rare', beli: 5500, buff: '+15% Night Vision & Speed (15m)' },
+  { id: 'golden_koi', name: 'Golden Koi', rarity: 'Legendary', beli: 14000, buff: '+15% Beli & Mastery Gain (20m)' },
+  { id: 'sunken_chest', name: 'Sunken Treasure Chest', rarity: 'Legendary', beli: 25000, buff: 'Awards Beli, Fragments & Materials!' },
+  { id: 'leviathan_hatchling', name: 'Frozen Leviathan Trout', rarity: 'Mythical', beli: 50000, buff: '+15% All Damage & +20% Sea Event Dmg (30m)' }
+];
+
+const BOATS = [
+  { id: 'wooden_sloop', name: 'Wooden Sloop', beli: 500, robux: 0, speed: 240, hp: 1000, color: '#a16207', harpoon: false, desc: 'Reliable starter wooden sailboat' },
+  { id: 'brigantine', name: 'Brigantine', beli: 5000, robux: 0, speed: 320, hp: 2500, color: '#ca8a04', harpoon: false, desc: 'Twin-masted armed merchant ship' },
+  { id: 'swan_boat', name: 'Swan Boat', beli: 25000, robux: 0, speed: 410, hp: 3500, color: '#f472b6', harpoon: false, desc: 'Graceful pink swan vessel' },
+  { id: 'marine_enforcer', name: 'Marine Enforcer', beli: 50000, robux: 0, speed: 460, hp: 5000, color: '#3b82f6', harpoon: false, desc: 'Armored steel Navy interceptor' },
+  { id: 'grand_galleon', name: 'Grand Galleon', beli: 150000, robux: 0, speed: 510, hp: 8500, color: '#eab308', harpoon: false, desc: 'Three-deck flagship with broadside cannons' },
+  { id: 'holiday_sleigh', name: 'Holiday Sleigh', beli: 0, robux: 0, speed: 580, hp: 6500, color: '#ef4444', harpoon: false, desc: 'Festive flying sleigh (1,500 Candies or Winter)' },
+  { id: 'beast_hunter', name: 'Beast Hunter', beli: 500000, robux: 0, speed: 620, hp: 15000, color: '#06b6d4', harpoon: true, desc: 'Equipped with Leviathan Harpoon [H] to tow Leviathan Heart!' }
+];
+
+const MATERIALS = [
+  'scrap_metal', 'leather', 'angel_wings', 'electric_wings', 'volt_capsule',
+  'radioactive_material', 'mystic_droplet', 'meteorite', 'moonstone', 'ectoplasm',
+  'bones', 'dark_fragment', 'fish_tail', 'shark_tooth', 'leviathan_scale',
+  'leviathan_heart', 'mirror_fractal', 'fist_of_darkness', 'hellfire_torch', 'dragon_egg'
+];
+
+const BERRIES = [
+  { id: 'blue_jeans', name: 'Blue Jeans Berry', color: '#3b82f6' },
+  { id: 'green_toad', name: 'Green Toad Berry', color: '#22c55e' },
+  { id: 'orange_berry', name: 'Orange Berry', color: '#f97316' },
+  { id: 'pink_pig', name: 'Pink Pig Berry', color: '#ec4899' },
+  { id: 'purple_jelly', name: 'Purple Jelly Berry', color: '#a855f7' },
+  { id: 'red_cherry', name: 'Red Cherry Berry', color: '#ef4444' },
+  { id: 'white_cloud', name: 'White Cloud Berry', color: '#f8fafc' },
+  { id: 'yellow_star', name: 'Yellow Star Berry', color: '#facc15' }
+];
+
+const CHROMATIC_SKINS = [
+  { id: 'eclipse', name: 'Eclipse Dragon', fruit: 'dragon', color: '#312e81', rarity: 'Mythical' },
+  { id: 'ember', name: 'Ember Dragon', fruit: 'dragon', color: '#ea580c', rarity: 'Mythical' },
+  { id: 'violet_night', name: 'Violet Night Dragon', fruit: 'dragon', color: '#7e22ce', rarity: 'Mythical' },
+  { id: 'blood_moon', name: 'Blood Moon Dragon', fruit: 'dragon', color: '#991b1b', rarity: 'Mythical' },
+  { id: 'phoenix_sky', name: 'Phoenix Sky Dragon', fruit: 'dragon', color: '#0284c7', rarity: 'Mythical' },
+  { id: 'galaxy_empyrean', name: 'Galaxy Empyrean Kitsune', fruit: 'kitsune', color: '#6366f1', rarity: 'Mythical' },
+  { id: 'crimson_kitsune', name: 'Crimson Kitsune', fruit: 'kitsune', color: '#dc2626', rarity: 'Mythical' },
+  { id: 'divine_portal', name: 'Divine Portal', fruit: 'portal', color: '#facc15', rarity: 'Legendary' },
+  { id: 'green_lightning', name: 'Green Lightning', fruit: 'lightning', color: '#10b981', rarity: 'Legendary' },
+  { id: 'glacier_blizzard', name: 'Glacier Blizzard', fruit: 'blizzard', color: '#38bdf8', rarity: 'Legendary' },
+  { id: 'arcsteel_magnet', name: 'Arcsteel Magnet', fruit: 'gravity', color: '#06b6d4', rarity: 'Mythical' },
+  { id: 'rose_quartz', name: 'Rose Quartz', fruit: 'diamond', color: '#f472b6', rarity: 'Legendary' }
+];
+
+const AURA_COLORS = [
+  { id: 'classic_black', name: 'Buso Obsidian', color: '#1e1b4b', price: 0 },
+  { id: 'pure_red', name: 'Pure Red', color: '#ef4444', price: 1500 },
+  { id: 'snow_white', name: 'Snow White', color: '#f8fafc', price: 1500 },
+  { id: 'winter_sky', name: 'Winter Sky', color: '#38bdf8', price: 1500 },
+  { id: 'emerald_green', name: 'Emerald Green', color: '#10b981', price: 1000 },
+  { id: 'royal_purple', name: 'Royal Purple', color: '#a855f7', price: 1000 },
+  { id: 'sunburst_gold', name: 'Sunburst Gold', color: '#facc15', price: 2000 },
+  { id: 'rainbow_savior', name: 'Rainbow Savior', color: 'rainbow', price: 5000 }
+];
+
+const GAME_PASSES = [
+  { id: '2x_money', name: '2x Money', robux: 450, desc: 'Doubles all Beli earned from quests, chests, fish & bosses.' },
+  { id: '2x_mastery', name: '2x Mastery', robux: 450, desc: 'Doubles Mastery XP for Fruits, Swords, Guns & Fighting Styles.' },
+  { id: '2x_drops', name: '2x Boss Drops', robux: 350, desc: 'Doubles drop rates for rare boss swords, accessories & materials.' },
+  { id: 'fast_boats', name: 'Fast Boats', robux: 350, desc: 'Boosts all boat top speeds by +45% across every Sea.' },
+  { id: 'dark_blade', name: 'Dark Blade (Yoru)', robux: 1200, desc: 'Instantly unlocks the Mythical Dark Blade sword in your bag.' },
+  { id: 'fruit_notifier', name: 'Fruit Notifier', robux: 2700, desc: 'Displays live distance & direction arrow to spawned wild fruits.' },
+  { id: 'fruit_storage', name: '+1 Fruit Storage', robux: 400, stackable: true, desc: 'Increases physical fruit storage cap by +1 per fruit type.' }
+];
+
+const PROMO_CODES = {
+  '2XEXP_START': { desc: '30 Mins of 2x EXP + $15,000', fn: p => { p.expBoostSec += 1800; p.beli += 15000; } },
+  'SUB2NOOBMASTER': { desc: '20 Mins of 2x EXP + $25,000', fn: p => { p.expBoostSec += 1200; p.beli += 25000; } },
+  'DRAGON_MASTERY': { desc: '+50 Mastery on Equipped Fruit & +500ƒ', fn: p => { p.frags += 500; p.mastery[p.equippedFruit] = (p.mastery[p.equippedFruit] || 1) + 50; } },
+  'STAT_RESET': { desc: 'Free Stat Point Refund Token', fn: p => { p.statRefunds += 1; } },
+  'BELI_BOOST': { desc: '+$100,000 Beli', fn: p => { p.beli += 100000; } },
+  'FRAG_HUNTER': { desc: '+2,500 Fragments', fn: p => { p.frags += 2500; } },
+  'HALLOWEEN2026': { desc: '+500 Bones & Haunted Title', fn: p => { p.materials.bones = (p.materials.bones || 0) + 500; p.titles.add('Lord of Shadows'); } },
+  'XMAS2026': { desc: '+500 Candies & Santa Hat', fn: p => { p.candies += 500; p.accessories.add('santa_hat'); } },
+  'NYE2027': { desc: '+200 Robux & NYE Party Shades', fn: p => { p.robux += 200; p.accessories.add('nye_shades'); } },
+  'BLACKFRIDAY': { desc: '+150 Robux & +250 Cyber Shards', fn: p => { p.robux += 150; p.cyberShards += 250; } },
+  'SUMMER_VIBE': { desc: '+300 Summer Tokens & Party Shades', fn: p => { p.summerTokens += 300; p.accessories.add('party_shades'); } },
+  'VALENTINE': { desc: '+300 Hearts & Heart Shades', fn: p => { p.hearts += 300; p.accessories.add('heart_shades'); } },
+  'FREE_ROBUX': { desc: '+250 Robux (R$)', fn: p => { p.robux += 250; } },
+  'BEAST_SLAYER': { desc: '+5 Leviathan Scales & +1,500ƒ', fn: p => { p.materials.leviathan_scale = (p.materials.leviathan_scale || 0) + 5; p.frags += 1500; } },
+  'DOG_BLADE': { desc: 'Unlocks Mythical DOG BLADE Sword!', fn: p => { p.swords.add('dog_blade'); p.equippedSword = 'dog_blade'; } }
+};
+
+// 4G. ALL 75+ CANONICAL NPCS ACROSS ALL 37 ISLANDS
+const NPCS = [];
+(function buildCanonicalNPCs() {
+  let idx = 1;
+  const addNpc = (islandId, name, role, color, dx, dy) => {
+    const isl = ISLANDS.find(i => i.id === islandId);
+    if (!isl) return;
+    NPCS.push({ id: 'npc_' + (idx++), islandId, name, role, color, x: isl.x + dx, y: isl.y + dy });
+  };
+  // Quest Giver + Set Home Point on all 37 regular islands
+  ISLANDS.forEach(isl => {
+    if (isl.sea > 0) {
+      addNpc(isl.id, `${isl.name} Quest Giver`, 'quest', '#facc15', -85, -45);
+      addNpc(isl.id, 'Set Home Point', 'home', '#34d399', 85, -45);
+    }
+  });
+  // Canonical Specialty NPCs
+  addNpc('starter', 'Blox Fruit Dealer', 'fruit_shop', '#a855f7', 0, -120);
+  addNpc('starter', 'Boat Dealer', 'boat_shop', '#38bdf8', -160, 140);
+  addNpc('starter', 'Sword Dealer', 'sword_shop', '#e2e8f0', 140, 40);
+  addNpc('starter', 'Fisherman', 'fishing', '#22d3ee', 175, 145);
+  addNpc('jungle', 'Zioles (Blox Fruit Gacha)', 'gacha', '#f43f5e', 0, -110);
+  addNpc('jungle', 'Rich Man (Saber Puzzle)', 'saber_puzzle', '#fbbf24', 120, 75);
+  addNpc('pirate_village', 'Dark Step Teacher', 'style_dark_step', '#ef4444', -110, 95);
+  addNpc('pirate_village', 'Weapon Dealer', 'gun_shop', '#94a3b8', 115, -90);
+  addNpc('desert', 'Hassan (Swordsman Hat)', 'acc_swordsman', '#eab308', 95, 80);
+  addNpc('frozen_village', 'Ability Teacher (Geppo/Aura/Step)', 'ability_teacher', '#38bdf8', -75, 95);
+  addNpc('middle_town', 'Blox Fruit Dealer', 'fruit_shop', '#a855f7', 0, -115);
+  addNpc('middle_town', 'Blacksmith (Upgrades)', 'blacksmith', '#f97316', 125, 65);
+  addNpc('middle_town', 'Cosmetic Tailor & Title Specialist', 'cosmetics', '#ec4899', -125, 65);
+  addNpc('marine_fortress', 'Parlus (Black Cape)', 'acc_cape', '#1e293b', 110, 90);
+  addNpc('lower_skylands', 'Mad Scientist (Electric)', 'style_electric', '#38bdf8', 95, 80);
+  addNpc('upper_skylands', 'Instinct Teacher (Ken Haki)', 'instinct_teacher', '#facc15', 0, -110);
+  addNpc('prison', 'Experienced Captain (To Sea 2)', 'sea_travel_2', '#3b82f6', 0, 130);
+  addNpc('colosseum', 'King Red Head (To Sea 3)', 'sea_travel_3', '#ef4444', 0, 125);
+  addNpc('underwater_city', 'Water Kung Fu Teacher', 'style_water', '#0284c7', 95, 95);
+  // Sea 2 NPCs
+  addNpc('kingdom_of_rose', 'Blox Fruit Dealer', 'fruit_shop', '#a855f7', -140, -120);
+  addNpc('kingdom_of_rose', 'Zioles (Blox Fruit Gacha)', 'gacha', '#f43f5e', -40, -120);
+  addNpc('kingdom_of_rose', 'Café Manager & Safe Trade Table', 'trade_hub', '#38bdf8', 60, -120);
+  addNpc('kingdom_of_rose', 'Nerd (Stat & Accessory Inspector)', 'nerd', '#a3e635', 145, -60);
+  addNpc('kingdom_of_rose', 'Plokster & Tort (Race/Stat Reroll)', 'reroll', '#c084fc', 145, 45);
+  addNpc('kingdom_of_rose', 'Bartilo (Colosseum Quest)', 'bartilo', '#f59e0b', -145, 65);
+  addNpc('kingdom_of_rose', 'Trevor (Don Swan Gatekeeper)', 'trevor', '#ec4899', 0, 145);
+  addNpc('kingdom_of_rose', 'Sabi (Dragon Breath)', 'style_dragon_breath', '#f97316', -85, 135);
+  addNpc('kingdom_of_rose', 'Training Dummy (DPS Meter)', 'dummy', '#fb923c', 185, 120);
+  addNpc('usoaps_island', 'El Perro (Kabucha)', 'gun_kabucha', '#f59e0b', 0, 75);
+  addNpc('green_zone', 'Alchemist (Race V2)', 'race_v2', '#10b981', 110, 80);
+  addNpc('green_zone', 'Mysterious Man (TTK)', 'sword_ttk', '#22c55e', -110, 85);
+  addNpc('graveyard', 'Death King (Spooky Gacha)', 'death_king', '#a855f7', 0, 95);
+  addNpc('snow_mountain', 'Martial Arts Master (Superhuman)', 'style_superhuman', '#facc15', 100, 90);
+  addNpc('hot_and_cold', 'Mysterious Scientist (V2 Raids)', 'raid_scientist', '#06b6d4', -110, -85);
+  addNpc('hot_and_cold', 'Mad Scientist (Creation/Rumble/Grav V2)', 'mad_scientist_v2', '#e879f9', 115, -85);
+  addNpc('ice_castle', 'Phoeyu (Death Step)', 'style_death_step', '#dc2626', 95, 85);
+  addNpc('forgotten_island', 'Daigrock (Sharkman Karate)', 'style_sharkman', '#0ea5e9', 95, 85);
+  // Sea 3 NPCs
+  addNpc('port_town', 'Luxury Boat Dealer & Shipwright', 'boat_shop', '#38bdf8', -135, 120);
+  addNpc('hydra_island', 'Dragon Dojo Trainer & Talon Sage', 'dojo', '#f97316', 125, -85);
+  addNpc('hydra_island', 'Training Dummy (DPS Meter)', 'dummy', '#fb923c', 175, 40);
+  addNpc('great_tree', 'Arowe (Race V3)', 'race_v3', '#fde047', 0, 105);
+  addNpc('floating_turtle', 'Mansion Fruit Dealer', 'fruit_shop', '#a855f7', -130, -110);
+  addNpc('floating_turtle', 'Zioles (Mansion Gacha)', 'gacha', '#f43f5e', -35, -110);
+  addNpc('floating_turtle', 'Hungry Man (Instinct V2)', 'instinct_v2', '#facc15', 75, -110);
+  addNpc('floating_turtle', 'Previous Hero (Electric Claw)', 'style_eclaw', '#7dd3fc', 145, 50);
+  addNpc('floating_turtle', 'Ancient Monk (Godhuman)', 'style_godhuman', '#fde047', -145, 70);
+  addNpc('floating_turtle', 'Citizen (Musketeer Hat)', 'acc_musketeer', '#34d399', 55, 115);
+  addNpc('castle_on_the_sea', 'Elite Hunter & Player Hunter', 'elite_hunter', '#ef4444', -115, 75);
+  addNpc('castle_on_the_sea', 'Training Dummy (DPS Meter)', 'dummy', '#fb923c', 145, 85);
+  addNpc('haunted_castle', 'Uzoth (Dragon Talon)', 'style_dtalon', '#ea580c', -105, 85);
+  addNpc('haunted_castle', 'Gravestone (Soul Guitar Puzzle)', 'soul_guitar_puzzle', '#a855f7', 105, 85);
+  addNpc('cake_land', 'drip_mama (Dough King Altar)', 'dough_king', '#f59e0b', 0, 110);
+  addNpc('tiki_outpost', 'Shafi (Sanguine Art)', 'style_sanguine', '#e11d48', -120, 85);
+  addNpc('tiki_outpost', 'Shark Hunter & Beast Hunter Craft', 'shark_hunter', '#06b6d4', 120, 85);
+  addNpc('tiki_outpost', 'Spy (Leviathan Bribe)', 'leviathan_spy', '#38bdf8', 0, 130);
+  addNpc('temple_of_time', 'Ancient One (Race V4 Trials)', 'race_v4', '#fde047', 0, -90);
+  // Event Island NPCs
+  addNpc('mirage_island', 'Advanced Fruit Dealer (2h Stock)', 'mirage_shop', '#f59e0b', 0, -60);
+  addNpc('prehistoric_island', 'Fossil Expert (Dragon Egg)', 'prehistoric', '#f97316', 0, -60);
+  addNpc('treasure_island', 'Dog Blade Shrine (Golden Bone)', 'dog_shrine', '#facc15', 0, -60);
+  addNpc('north_pole_island', 'Santa Zioles & Elf Shop', 'event_shop', '#ef4444', 0, -75);
+})();
+</script><script>
 // ============================================================================
 // SECTION 5: PLAYER STATE, SAVE MANAGER (3 SLOTS + BF2D/JSON) & BOOT/STORY UI
 // ============================================================================
