@@ -73,23 +73,7 @@ const C=(x,y,r,f)=>{ctx.beginPath();ctx.arc(x,y,Math.max(0,r),0,7);ctx.fillStyle
 /* ---------- DATA (decoded at startup) ---------- */
 const hh=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
 const RAR={Common:.5,Uncommon:.28,Rare:.15,Legendary:.055,Mythical:.015};
-const FRUITS=`rocket|Rocket|Common|5000|50|#b8c4d0|Missile Fist,Air Strike,Rocket Crash,-,Blast Off|1,25,50,0,75;blade|Blade|Common|30000|100|#9cd8ff|Rapid Slashes,Twister Dash,Whirlwind,Blade Storm,-|1,25,50,100,0;bomb|Bomb|Common|80000|220|#e88a3a|Targeted Bomb,Bomb Grab,Land Mines,Self Destruct,-|1,25,50,100,0;smoke|Smoke|Common|100000|250|#99a|Smoke Slam,Smoke Blast,Smoke Liberation,-,Smoke Bomber|1,20,50,0,35;flame|Flame|Uncommon|250000|550|#ff6a1a|Fire Bullets,Burning Blast,Fire Column,Flame Destroyer,Fire Flight|1,25,55,100,10;ice|Ice|Uncommon|350000|750|#aef0ff|Ice Spears,Ice Surge,Ice Bird,Ice Age,-|1,25,50,100,0;dark|Dark|Uncommon|500000|950|#6a3a9a|Dark Rocks,Black Hole,Black Spiral,Darkness Unleashed,-|1,40,80,120,0;light|Light|Rare|650000|1100|#fff3a0|Light Kick,Sky Beam Barrage,Reflection Kick,Divine Arrow,Light Flight|1,40,80,110,10;magma|Magma|Rare|960000|1300|#ff4020|Magma Clap,Magma Eruption,Magma Fist,Meteor Volcano,Magma Floor|1,45,95,140,10;ghost|Ghost|Rare|940000|1275|#cde|Shivering Possession,Spectral Release,Cries of the Underworld,Ghost Busters,Ghostly Flight|1,75,150,250,25;quake|Quake|Legendary|1000000|1500|#c8e0ff|Quake Punch,Quake Sphere,Spatial Shockwave,Seaquake,-|1,50,100,150,0;buddha|Buddha|Legendary|1200000|1650|#f6c84a|Transform,Impact,Buddha Leap,Buddha Explosion,-|1,100,200,300,0;creation|Creation|Legendary|1400000|1750|#9f9|Barrier Wall,Surprise Attack,Barrier Prison,Barrier Towers,Stairs|1,45,90,130,10;phoenix|Phoenix|Legendary|1800000|2000|#4af|Cannon,Regeneration Flames,Fast Kick,Full Transformation,Hybrid Flight|1,75,150,250,20;portal|Portal|Legendary|1900000|2000|#d6f|Portal Dash,Parallel Escape,World Warp,Dimensional Rift,Quantum Leap|1,50,100,200,10;lightning|Lightning|Legendary|2100000|2100|#ffe84a|Sky Dragon,Sky Thunder,Thunderball Destruction,Thunder God,Electric Flash|1,90,160,250,30;blizzard|Blizzard|Mythical|2400000|2250|#cfeaff|Snowflake Shuriken,White Out,Howling Wind,Blizzard Domain,Tornadic Flight|1,60,130,250,15;gravity|Gravity|Mythical|2500000|2300|#85f|Gravity Push,Gravity Pull,Meteor Pitch,Meteor Shower,-|1,100,200,300,0;dough|Dough|Mythical|2800000|2400|#f2c9a0|Fried Dough,Sticky Dough,Carved Dough,Restless Dough Barrage,Roller Donut|1,100,200,300,50;venom|Venom|Mythical|3000000|2450|#7d3|Noxious Shot,Poison Daggers,Serpent's Wrath,Transformation — Hydra Demon,Toxic Fog|1,75,150,300,40;gas|Gas|Mythical|3200000|2500|#bd9|Suffocating Fumes,Gas Explosion,Toxic Cloud,Gas Knight Transformation,Vapor Glide|1,80,160,300,30;control|Control|Mythical|9000000|4000|#7af|Control Area,Levitate,Echo Knife,Gamma Rush,Teleport|1,100,200,350,50;spirit|Spirit|Mythical|3400000|2550|#8fd|Frostfire Shards,Soul Vacations,Wrath of Ra,End of Times,Spirit Flight|1,75,150,300,40;yeti|Yeti|Mythical|5000000|3000|#def|Frostbite Roar,Glacial Slam,Avalanche Charge,Abominable Yeti Transformation,Snow Leap|1,100,200,300,40;kitsune|Kitsune|Mythical|8000000|4000|#4ff0e0|Accursed Enchantment,Tails of Burning Agony,Fox Fire Disruption,Transformation — Nine-Tailed Fox,Wild Assault|1,100,200,300,50;dragon|Dragon|Mythical|15000000|5000|#ff3a3a|Heatwave Cannon,Infernal Pincer,Scorching Downfall,Draconic Sovereign Transformation,Draconic Soar|1,100,200,350,50;
-spin|Spin|Common|7500|75|#c8d7e8|Helicopter Spin,Air Twister,Whirlwind,Spiral Lift,-|1,25,50,75,0;
-spring|Spring|Common|60000|180|#f0a5c5|Spring Snipe,Spring Hop,Spring Cannon,Spring Leap,-|1,25,50,75,0;
-spike|Spike|Common|180000|380|#a6d08c|Spike Ball,Spike Rush,Spiky Bomb,Thorn Field,-|1,25,50,75,0;
-sand|Sand|Uncommon|420000|850|#d5b46b|Desert Blade,Sand Coffin,Sandstorm,Deep Sand,-|1,25,50,100,0;
-eagle|Eagle|Uncommon|550000|975|#d9c58b|Winged Assault,Feather Storm,Sky Dive,Eagle Form,Soaring Flight|1,25,50,100,15;
-diamond|Diamond|Uncommon|600000|1000|#9de9ed|Shimmering Guard,Crystal Shards,Diamond Crash,Prism Field,-|1,25,50,100,0;
-rubber|Rubber|Rare|750000|1200|#e9c04f|Pistol,Shoreline Slam,Rubber Rocket,Transformation,Slingshot Flight|1,25,50,100,10;
-love|Love|Legendary|1300000|1700|#ff8dbf|Heart Shot,Heart Bandit,Irresistible Attraction,Besto Friendo,Love Flight|1,50,100,150,10;
-spider|Spider|Legendary|1500000|1800|#b56cde|Spider Wraith,Multi-String Attack,Overheated Sniper,Ultimate Thread,-|1,50,100,150,0;
-sound|Sound|Legendary|1700000|1900|#64d8e8|Rhapsody,Fortissimo,Symphonic Radiance,Tempo: Prestissimo,Glorious Harmony|1,50,100,150,10;
-pain|Pain|Legendary|2300000|2200|#d3d5ee|Heavy Pain,Instant Repulsion,Pain Barrage,Self-Repel,-|1,50,100,150,0;
-mammoth|Mammoth|Mythical|2700000|2350|#b98c66|Ancient Cutter,Stampede,True Prehistoric Punt,Transformation,Colossal Tusk|1,100,200,300,40;
-trex|T-Rex|Mythical|2700000|2350|#77bc68|Tail Swipe,Predatory Screech,Reptilian Scales,Transformation,Primal Rage|1,100,200,300,40;
-shadow|Shadow|Mythical|2900000|2425|#7865aa|Somber Rebellion,Shade Nest, Nightmare Leech,Corvus Torment,Umbral Flight|1,100,200,300,25;
-tiger|Tiger|Mythical|5000000|3000|#f49a35|Self-Destruct,Afterimage Assault,Body Flicker,Transformation,Predator's Mark|1,100,200,300,40;
-magnet|Magnet|Mythical|6000000|3500|#e96db7|Magnetic Force,Metallic Field,Magnet Storm,Polarized Prison,Metallic Flight|1,100,200,300,25`.split(';').map(s=>{const a=s.split('|');return{id:a[0].trim(),n:a[1].trim(),rarity:a[2].trim(),p:+a[3],rs:+a[4],c:a[5].trim(),sk:a[6].split(',').map(v=>v.trim()),ms:a[7].split(',').map(v=>Number(v.trim()))}});
+const FRUITS=`rocket|Rocket|Common|5000|50|#b8c4d0|Missile Fist,Air Strike,Rocket Crash,-,Blast Off|1,25,50,0,75;blade|Blade|Common|30000|100|#9cd8ff|Rapid Slashes,Twister Dash,Whirlwind,Blade Storm,-|1,25,50,100,0;bomb|Bomb|Common|80000|220|#e88a3a|Targeted Bomb,Bomb Grab,Land Mines,Self Destruct,-|1,25,50,100,0;smoke|Smoke|Common|100000|250|#99a|Smoke Slam,Smoke Blast,Smoke Liberation,-,Smoke Bomber|1,20,50,0,35;flame|Flame|Uncommon|250000|550|#ff6a1a|Fire Bullets,Burning Blast,Fire Column,Flame Destroyer,Fire Flight|1,25,55,100,10;ice|Ice|Uncommon|350000|750|#aef0ff|Ice Spears,Ice Surge,Ice Bird,Ice Age,-|1,25,50,100,0;dark|Dark|Uncommon|500000|950|#6a3a9a|Dark Rocks,Black Hole,Black Spiral,Darkness Unleashed,-|1,40,80,120,0;light|Light|Rare|650000|1100|#fff3a0|Light Kick,Sky Beam Barrage,Reflection Kick,Divine Arrow,Light Flight|1,40,80,110,10;magma|Magma|Rare|960000|1300|#ff4020|Magma Clap,Magma Eruption,Magma Fist,Meteor Volcano,Magma Floor|1,45,95,140,10;ghost|Ghost|Rare|940000|1275|#cde|Shivering Possession,Spectral Release,Cries of the Underworld,Ghost Busters,Ghostly Flight|1,75,150,250,25;quake|Quake|Legendary|1000000|1500|#c8e0ff|Quake Punch,Quake Sphere,Spatial Shockwave,Seaquake,-|1,50,100,150,0;buddha|Buddha|Legendary|1200000|1650|#f6c84a|Transform,Impact,Buddha Leap,Buddha Explosion,-|1,100,200,300,0;creation|Creation|Legendary|1400000|1750|#9f9|Barrier Wall,Surprise Attack,Barrier Prison,Barrier Towers,Stairs|1,45,90,130,10;phoenix|Phoenix|Legendary|1800000|2000|#4af|Cannon,Regeneration Flames,Fast Kick,Full Transformation,Hybrid Flight|1,75,150,250,20;portal|Portal|Legendary|1900000|2000|#d6f|Portal Dash,Parallel Escape,World Warp,Dimensional Rift,Quantum Leap|1,50,100,200,10;lightning|Lightning|Legendary|2100000|2100|#ffe84a|Sky Dragon,Sky Thunder,Thunderball Destruction,Thunder God,Electric Flash|1,90,160,250,30;blizzard|Blizzard|Mythical|2400000|2250|#cfeaff|Snowflake Shuriken,White Out,Howling Wind,Blizzard Domain,Tornadic Flight|1,60,130,250,15;gravity|Gravity|Mythical|2500000|2300|#85f|Gravity Push,Gravity Pull,Meteor Pitch,Meteor Shower,-|1,100,200,300,0;dough|Dough|Mythical|2800000|2400|#f2c9a0|Fried Dough,Sticky Dough,Carved Dough,Restless Dough Barrage,Roller Donut|1,100,200,300,50;venom|Venom|Mythical|3000000|2450|#7d3|Noxious Shot,Poison Daggers,Serpent's Wrath,Transformation — Hydra Demon,Toxic Fog|1,75,150,300,40;gas|Gas|Mythical|3200000|2500|#bd9|Suffocating Fumes,Gas Explosion,Toxic Cloud,Gas Knight Transformation,Vapor Glide|1,80,160,300,30;control|Control|Mythical|3200000|2500|#7af|Control Area,Levitate,Echo Knife,Gamma Rush,Teleport|1,100,200,350,50;spirit|Spirit|Mythical|3400000|2550|#8fd|Frostfire Shards,Soul Vacations,Wrath of Ra,End of Times,Spirit Flight|1,75,150,300,40;yeti|Yeti|Mythical|5000000|3000|#def|Frostbite Roar,Glacial Slam,Avalanche Charge,Abominable Yeti Transformation,Snow Leap|1,100,200,300,40;kitsune|Kitsune|Mythical|8000000|4000|#4ff0e0|Accursed Enchantment,Tails of Burning Agony,Fox Fire Disruption,Transformation — Nine-Tailed Fox,Wild Assault|1,100,200,300,50;dragon|Dragon|Mythical|15000000|5000|#ff3a3a|Heatwave Cannon,Infernal Pincer,Scorching Downfall,Draconic Sovereign Transformation,Draconic Soar|1,100,200,350,50`.split(';').map(s=>{const a=s.split('|');return{id:a[0],n:a[1],rarity:a[2],p:+a[3],rs:+a[4],c:a[5],sk:a[6].split(','),ms:a[7].split(',').map(Number)}});
 const SWORDS=`katana|Katana|1000|Shop|Silent Slash,Air Slash|1,20;cutlass|Cutlass|1000|Shop|Quiet Rush,Air Slash|1,20;dual|Dual Katana|12000|Shop|Whirlwind,Tornado|1,30;triple|Triple Katana|60000|Shop|AirSlashes,Violent Rush|1,40;mace|Iron Mace|25000|Shop|Heavy Slam,Spin Attack|1,30;sharksaw|Shark Saw|150000|Saw Boss|Consecutive Slashes,Execution|1,50;pipe|Pipe|100000|Shop|Flame Rush,Dragon Claw|1,50;bisento|Bisento|1000000|Whitebeard V2|Wind Breaker,Quake Sphere|1,100;soulcane|Soul Cane|750000|Shop|Soul Beam,Soul Slashes|1,75;saber|Saber|400000|Jungle Puzzle|Deadly Rush,Triple Slash|1,125;dtrident|Dragon Trident|1500000|Tide Keeper|Sea Dragon's Fury,Water Dragon Shower|150,300;gravblade|Gravity Blade|1800000|Fajita|Dimensional Grasp,Lunar Blitz|150,300;midnight|Midnight Blade|1600000|100 Ectoplasm|Portal Opening,Crescent Dash|150,325;rengoku|Rengoku|2000000|Hidden Key|Demon Slayer,Burning Slash|150,350;koko|Koko|2200000|Order Boss|Electric Stab,Injection Shot|150,350;saishi|Saishi|2000000|Legendary Dealer|True Air Slash,Wind Spin|150,300;ttk|True Triple Katana|4000000|300 Mas Saishi/Oroshi/Shisui|Wolf Fang Rush,Dragon Hurricane|150,350;buddy|Buddy Sword|3000000|Cake Queen|Crescent Dash,Lightning Wave|150,300;canvander|Canvander|2800000|Beautiful Pirate|Piercing Dash,Deflecting Slashes|150,300;spikey|Spikey Trident|3500000|Dough King|Dough Hurricane,Flying Trident Pull|150,300;cdk|Cursed Dual Katana|6000000|Yama + Tushita|Revolving Ravager,Slayer of Goliath|175,375;foxlamp|Fox Lamp|3200000|25 Azure Embers|Scorching Azure,Infernal Firestorm|150,350;sanchor|Shark Anchor|3400000|Terrorshark|Typhoon Toss,Armor Breaker|150,350;dheart|Dragonheart|4500000|Dojo Red Belt|Piercing Wyrm,Draconic Tempest|150,350;dogblade|Dog Blade|-1|Code DOG_BLADE|Woof Crescent,Good Boy Barrage|150,350`.split(';').map(s=>{const a=s.split('|');return{id:a[0],n:a[1],p:+a[2],src:a[3],sk:a[4].split(','),ms:a[5].split(',').map(Number)}});
 const GUNS=`sling|Slingshot|5000|Shop|Fast Pellet,Explosive Pellet|1,15;musket|Musket|8000|Shop|Precision Shot,Power Shot|1,20;flint|Flintlock|10500|Shop|Rapid Fire,Wind Bullet|1,25;rsling|Refined Slingshot|30000|Shop|Fire Bird,Exploding Star|1,40;cannon|Cannon|100000|Shop|Cannonball,Frag Bomb|1,50;acidum|Acidum Rifle|600000|Factory Raid|Spiky Bomb,Acidic Smoke|1,75;bizarre|Bizarre Rifle|900000|250 Ectoplasm|Heat Seeking,Ectoplasm Cannon|1,125;kabucha|Kabucha|1500000|1,500ƒ|Flying Bird,Intense Wind|1,150;serpent|Serpent Bow|2000000|Island Empress|Poison Arrow,Snake Coil|1,200;dstorm|Dragonstorm|3500000|Dojo Craft|Draconic Volley,Infernal Roar Barrage|150,300;sguitar|Soul Guitar|5000000|Lv 2300 Full Moon|Soul Shaker,El Rodolfo|150,300`.split(';').map(s=>{const a=s.split('|');return{id:a[0],n:a[1],p:+a[2],src:a[3],sk:a[4].split(','),ms:a[5].split(',').map(Number)}});
 const STYLES=`combat|Combat|0|0|Starter|Quick Tackle,Ground Smash,-,-|1,20,0,0;darkstep|Dark Step|150000|0|Shop|Flying Kick,Breakdance,Barrage,Devil Flames|1,40,80,150;electric|Electric|500000|0|Shop|Electrical Stomp,Electrical Tackle,Electrical Floor,-|1,70,150,0;water|Water Kung Fu|750000|0|Shop|Steam-Charged Fist,Deadly Shower,Heavy Water Punch,-|1,80,150,0;dbreath|Dragon Breath|0|1500|Shop|Dragonic Claw,Dragonic Explosion,Dragonic Rush,-|1,100,200,0;superhuman|Superhuman|3000000|0|Shop|Beast Owl Pounce,Thunder Clap,Conqueror Gun,-|110,220,330,0;deathstep|Death Step|2500000|5000|Shop|Rocket Kick,Wind Bullet,Vermilion Drill,Maximum Overheat|100,200,300,400;sharkman|Sharkman Karate|2500000|5000|Shop|Twelve Water Palms,Pressure Vortex,Great Sea Spear,-|100,200,300,0;eclaw|Electric Claw|3000000|5000|Shop|Electric Rampage,Lightning Thrust,Thunderclap and Flash,-|110,220,330,0;dtalon|Dragon Talon|3000000|5000|Shop|Talon Lighter,Ember Annihilation,Infernal Vortex,-|125,250,350,0;godhuman|Godhuman|5000000|5000|Shop|Soaring Beast,Heaven and Earth,Sixth Realm Gun,-|125,250,350,0;sanguine|Sanguine Art|5000000|5000|Leviathan Heart|Bloodbane Drain,Scarlet Tear,Devourer of Worlds,-|125,250,350,0`.split(';').map(s=>{const a=s.split('|');return{id:a[0],n:a[1],p:+a[2],f:+a[3],src:a[4],sk:a[5].split(','),ms:a[6].split(',').map(Number)}});
@@ -101,7 +85,7 @@ const OUT=['','#2a8a4a','#e8b84a','#7a3ab0','#222','#eee','#e87a1a','#2ab0c0','#
 const ISLANDS=`starter|Starter Island|500|500|230|#5fa85a|Bandit|1|10;jungle|Jungle|1150|420|240|#2f8f4a|Monkey|10|30;pirate|Pirate Village|1850|520|250|#a08a62|Pirate|30|60;desert|Desert|700|1150|260|#d8bd72|Desert Bandit|60|100;frozen|Frozen Village|1450|1200|250|#dfe9f3|Snow Trooper|100|150;fortress|Marine Fortress|2250|1250|280|#8c97a3|Marine|150|250;town|Middle Town|2900|700|210|#a9b86e|Citizen|0|0`.split(';').map(s=>{const a=s.split('|');return{id:a[0],n:a[1],x:+a[2],y:+a[3],r:+a[4],c:a[5],mob:a[6],lo:+a[7],hi:+a[8],deco:[]}});
 const WW=120000,WH=225000,WH1=85000,WH2=170000,IS={};
 const WORLD_LAYOUT_VERSION='ocean3x-islands1.25-coastspawn-v4';
-const BUILD_VERSION='visual-systems-handoff-2026-12b';ISLANDS.forEach(i=>{i.x*=5.5;i.y*=5.5;i.r*=4.35;i.sea=1;IS[i.id]=i});IS.fortress.boss='Greybeard';
+const BUILD_VERSION='loot-scrolls-seabeasts-2026-12-15';ISLANDS.forEach(i=>{i.x*=5.5;i.y*=5.5;i.r*=4.35;i.sea=1;IS[i.id]=i});IS.fortress.boss='Greybeard';
 `rose|Kingdom of Rose|3000|12500|1300|#d98aa8|Swan Pirate|700|800|0;usoap|Usoap's Island|7200|11500|900|#8fb85a|Slingshot Pirate|800|875|0;greenzone|Green Zone|11000|12200|1150|#4a9a6a|Mushroom Brute|875|950|0;graveyard|Graveyard|14500|11200|1000|#5a6a5a|Zombie|950|1050|0;snowmt|Snow Mountain|3500|16500|1200|#e8f0f8|Snow Lurker|1050|1150|0;hotcold|Hot and Cold|8000|16000|1250|#c87a5a|Lava Pirate|1150|1250|Order;cursedship|Cursed Ship|12000|16800|1000|#4a5a6a|Ship Deckhand|1250|1350|Cursed Captain;icecastle|Ice Castle|15500|15500|1100|#bfe0f0|Ice Admiral|1350|1450|0;darkarena|Dark Arena|9500|18200|900|#3a2a4a|Dark Minion|1450|1500|Darkbeard`.split(';').forEach(q=>{const a=q.split('|'),i={id:a[0],n:a[1],x:+a[2],y:+a[3],r:+a[4],c:a[5],mob:a[6],lo:+a[7],hi:+a[8],deco:[],sea:2,boss:a[9]==='0'?null:a[9]};ISLANDS.push(i);IS[i.id]=i});
 
 /* ---------- EXPANDED WORLD: 37 ISLANDS ACROSS THREE SEAS ---------- */
@@ -218,7 +202,7 @@ function awardBossGear(e){
  }
 }
 const TOOLS={};
-const FXK={};'rocket:proj,beam,dash,-,fly;blade:barrage,trail,spin,orbit,-;bomb:pillar,pull,mines,ring,-;smoke:pillar,beam,ring,-,fly;flame:barrage,fan,pillar,ball,fly;ice:fan,beam,homing,ring,-;dark:rain,pull,orbit,ball,-;light:dash,barrage,blink,beam,fly;magma:ring,pillar,proj,rain,trail;ghost:homing,ring,orbit,pull,fly;quake:ring,ball,beam,rain,-;buddha:spin,ring,blink,ult,-;creation:wall,blink,pillar,rain,fly;phoenix:proj,orbit,dash,ult,fly;portal:dash,blink,ring,pull,fly;lightning:beam,rain,ball,ring,dash;blizzard:fan,ring,beam,pull,fly;gravity:ring,pull,ball,rain,-;dough:proj,wall,spin,barrage,trail;venom:proj,fan,pillar,ult,trail;gas:barrage,ring,pillar,ult,fly;control:pillar,pull,homing,ult,blink;spirit:fan,pull,beam,ball,fly;yeti:beam,ring,dash,ult,blink;kitsune:homing,fan,orbit,ult,dash;dragon:beam,spin,rain,ult,fly;spin:orbit,fan,dash,ring,fly;spring:dash,ring,pillar,orbit,-;spike:fan,pillar,ring,trail,-;sand:pull,ring,beam,rain,fly;eagle:homing,dash,spin,ult,fly;diamond:ring,orbit,pillar,dash,-;rubber:ball,dash,ring,pull,ult;love:homing,fan,orbit,pull,fly;spider:beam,ring,pull,pillar,fly;sound:beam,ring,rain,ult,dash;pain:beam,orbit,ring,ult,dash;mammoth:dash,pillar,ring,ult,trail;trex:dash,beam,ring,ult,fly;shadow:pull,ring,beam,ult,trail;tiger:dash,fan,orbit,ult,fly;magnet:pull,ring,orbit,pillar,dash;katana:dash,slash;cutlass:trail,slash;dual:spin,trail;triple:fan,dash;mace:pillar,spin;sharksaw:barrage,beam;pipe:barrage,slash;bisento:slash,ring;soulcane:beam,fan;saber:dash,fan;dtrident:homing,rain;gravblade:pull,blink;midnight:blink,slash;rengoku:slash,pillar;koko:beam,barrage;saishi:slash,spin;ttk:dash,orbit;buddy:slash,beam;canvander:dash,wall;spikey:spin,pull;cdk:orbit,ball;foxlamp:pillar,rain;sanchor:pillar,ring;dheart:trail,rain;dogblade:slash,barrage;sling:proj,pillar;musket:beam,pillar;flint:barrage,proj;rsling:homing,fan;cannon:ball,pillar;acidum:mines,ring;bizarre:homing,ball;kabucha:wall,rain;serpent:fan,orbit;dstorm:barrage,rain;sguitar:ring,beam;combat:dash,ring,-,-;darkstep:dash,spin,barrage,rain;electric:ring,dash,pillar,-;water:pillar,rain,beam,-;dbreath:slash,ring,dash,-;superhuman:blink,ring,beam,-;deathstep:dash,fan,trail,ball;sharkman:spin,pull,beam,-;eclaw:barrage,dash,ring,-;dtalon:dash,pillar,spin,-;godhuman:blink,rain,beam,-;sanguine:pull,homing,ball,-'.split(';').forEach(q=>{const[a,b]=q.split(':');FXK[a]=b.split(',')});const KD=['proj','aoe','dash','ult','fly'],BA=[40,70,110,220,25],ENc=[15,25,40,70,30],CDc=[2,4,7,14,6];
+const FXK={};'rocket:proj,beam,dash,-,fly;blade:barrage,trail,spin,orbit,-;bomb:pillar,pull,mines,ring,-;smoke:pillar,beam,ring,-,fly;flame:barrage,fan,pillar,ball,fly;ice:fan,beam,homing,ring,-;dark:rain,pull,orbit,ball,-;light:dash,barrage,blink,beam,fly;magma:ring,pillar,proj,rain,trail;ghost:homing,ring,orbit,pull,fly;quake:ring,ball,beam,rain,-;buddha:spin,ring,blink,ult,-;creation:wall,blink,pillar,rain,fly;phoenix:proj,orbit,dash,ult,fly;portal:dash,blink,ring,pull,fly;lightning:beam,rain,ball,ring,dash;blizzard:fan,ring,beam,pull,fly;gravity:ring,pull,ball,rain,-;dough:proj,wall,spin,barrage,trail;venom:proj,fan,pillar,ult,trail;gas:barrage,ring,pillar,ult,fly;control:pillar,pull,homing,ult,blink;spirit:fan,pull,beam,ball,fly;yeti:beam,ring,dash,ult,blink;kitsune:homing,fan,orbit,ult,dash;dragon:beam,spin,rain,ult,fly;katana:dash,slash;cutlass:trail,slash;dual:spin,trail;triple:fan,dash;mace:pillar,spin;sharksaw:barrage,beam;pipe:barrage,slash;bisento:slash,ring;soulcane:beam,fan;saber:dash,fan;dtrident:homing,rain;gravblade:pull,blink;midnight:blink,slash;rengoku:slash,pillar;koko:beam,barrage;saishi:slash,spin;ttk:dash,orbit;buddy:slash,beam;canvander:dash,wall;spikey:spin,pull;cdk:orbit,ball;foxlamp:pillar,rain;sanchor:pillar,ring;dheart:trail,rain;dogblade:slash,barrage;sling:proj,pillar;musket:beam,pillar;flint:barrage,proj;rsling:homing,fan;cannon:ball,pillar;acidum:mines,ring;bizarre:homing,ball;kabucha:wall,rain;serpent:fan,orbit;dstorm:barrage,rain;sguitar:ring,beam;combat:dash,ring,-,-;darkstep:dash,spin,barrage,rain;electric:ring,dash,pillar,-;water:pillar,rain,beam,-;dbreath:slash,ring,dash,-;superhuman:blink,ring,beam,-;deathstep:dash,fan,trail,ball;sharkman:spin,pull,beam,-;eclaw:barrage,dash,ring,-;dtalon:dash,pillar,spin,-;godhuman:blink,rain,beam,-;sanguine:pull,homing,ball,-'.split(';').forEach(q=>{const[a,b]=q.split(':');FXK[a]=b.split(',')});const KD=['proj','aoe','dash','ult','fly'],BA=[40,70,110,220,25],ENc=[15,25,40,70,30],CDc=[2,4,7,14,6];
 const mk=(id,type,n,tier,c,names,kinds,stat,ms)=>{TOOLS[id]={id,type,n,tier,c,stat,skills:[]};names.forEach((s,k)=>{if(s!=='-')TOOLS[id].skills.push({n:s,k,kind:kinds[k],base:BA[k],en:ENc[k]*(kinds[k]==='ball'?2.5:1),cd:CDc[k]*(kinds[k]==='ball'?2.2:1),mast:ms[k]})})};
 FRUITS.forEach((f,i)=>mk(f.id,'fruit',f.n,1+i*.1,f.c,f.sk,FXK[f.id],'fruit',f.ms));
 SWORDS.forEach((s,i)=>mk(s.id,'sword',s.n,1+i*.35,'hsl('+(hh(s.id)*37%360)+',85%,75%)',s.sk,FXK[s.id],'sword',s.ms));
@@ -391,8 +375,7 @@ const MATERIALS=[
  {id:'scrap',n:'Scrap Metal'},{id:'leather',n:'Leather'},{id:'angelwing',n:'Angel Wings'},{id:'magmaore',n:'Magma Ore'},{id:'fishtail',n:'Fish Tail'},
  {id:'radioactive',n:'Radioactive Material'},{id:'mysticdrop',n:'Mystic Droplet'},{id:'vampfang',n:'Vampire Fang'},{id:'ectoplasm',n:'Ectoplasm'},{id:'bones',n:'Bones'},
  {id:'darkfrag',n:'Dark Fragment'},{id:'demonicwisp',n:'Demonic Wisp'},{id:'dragonscale',n:'Dragon Scale'},{id:'cocoa',n:'Conjured Cocoa'},{id:'minitusk',n:'Mini Tusk'},
- {id:'meteorite',n:'Meteorite'},{id:'terrorcore',n:'Terror Eye'},{id:'levscale',n:'Leviathan Scale'},{id:'levheart',n:'Leviathan Heart'},{id:'mirror',n:'Mirror Fractal'},
- {id:'foolsgold',n:"Fool's Gold"},{id:'sharktooth',n:'Shark Tooth'},{id:'electricwing',n:'Electric Wing'},{id:'mutanttooth',n:'Mutant Tooth'}
+ {id:'meteorite',n:'Meteorite'},{id:'terrorcore',n:'Terror Eye'},{id:'levscale',n:'Leviathan Scale'},{id:'levheart',n:'Leviathan Heart'},{id:'mirror',n:'Mirror Fractal'},{id:'foolsgold',n:"Fool's Gold"},{id:'sharktooth',n:'Shark Tooth'},{id:'elecwing',n:'Electric Wing'},{id:'muttooth',n:'Mutant Tooth'}
 ];
 const BERRIES=[{id:'green',n:'Green Berry'},{id:'red',n:'Red Berry'},{id:'blue',n:'Blue Berry'},{id:'yellow',n:'Yellow Berry'},{id:'purple',n:'Purple Berry'},{id:'pink',n:'Pink Berry'},{id:'orange',n:'Orange Berry'},{id:'white',n:'White Berry'}];
 const RODS=[{id:'wooden',n:'Wooden Rod',p:500},{id:'fiberglass',n:'Fiberglass Rod',p:15000},{id:'coral',n:'Coral Rod',p:100000},{id:'abyssal',n:'Abyssal Shark Rod',p:750000},{id:'levangler',n:'Leviathan Angler',p:0,f:1500}];
@@ -416,96 +399,6 @@ const FISH_SPECIES=[
  {id:'ancient_coelacanth',n:'Ancient Coelacanth',v:18000,rarity:'Mythical',c:'#d8c58f'}
 ];
 const ROD_BONUS={wooden:0,fiberglass:.08,coral:.16,abyssal:.27,levangler:.38};
-// Fishing-rod scrolls are modeled here. Weapon scroll effects are not part of this rod-only system.
-const ROD_SCROLLS=[
- {id:'common',n:'Common Scroll',levels:3,recipe:{foolsgold:3,sharktooth:2}},
- {id:'rare',n:'Rare Scroll',levels:5,recipe:{electricwing:2,foolsgold:5,sharktooth:4}},
- {id:'legendary',n:'Legendary Scroll',levels:7,recipe:{levscale:5,electricwing:3,mutanttooth:1,foolsgold:7}},
- {id:'mythical',n:'Mythical Scroll',levels:9,recipe:{levheart:1,levscale:15,terrorcore:1,foolsgold:20}}
-];
-const ROD_ENCHANTMENTS=[
- {id:'baitless',n:'Baitless Catch',max:3,desc:'2% chance per level to save bait.',c:'#76e5c5'},
- {id:'experience',n:'Experience Sharing',max:5,desc:'5% more local fishing EXP per level in solo mode.',c:'#8bc9ff'},
- {id:'scanner',n:'Fish Scanner',max:5,desc:'Improves higher-rarity weighting by 8% per level and rarity tier.',c:'#d9a8ff'},
- {id:'resilient',n:'Resilient Fishing Rod',max:4,desc:'Adds 2% catch reliability per level.',c:'#f6d37b'},
- {id:'tasty',n:'Tasty Bait',max:3,desc:'Fish bite 2% faster per level.',c:'#ffad80'}
-];
-const ROD_SPECIALS=[
- {id:'bait_efficiency',n:'Blessing of Bait Efficiency',kind:'blessing',desc:'20% chance to preserve bait-crafting materials.',c:'#ffd76f'},
- {id:'angler_treasure',n:"Blessing of an Angler's Treasure",kind:'blessing',desc:'Adds 3 daily sunken-treasure catches.',c:'#fff1a0'},
- {id:'leviathan',n:'Curse of the Leviathan',kind:'curse',desc:'A Leviathan catch can reveal a Frozen Dimension echo.',c:'#79dfff'},
- {id:'whale',n:'Curse of the Whale',kind:'curse',desc:'Fish sell for 15% more; 50% chance to spend one extra bait.',c:'#75bfff'},
- {id:'terrorshark',n:'Curse of the Terrorshark',kind:'curse',desc:'Starts with a catch bonus, but the bite window is shorter.',c:'#ff896f'}
-];
-function rodEnchantState(rodId=S.rod){
- if(!S.rodEnchants||typeof S.rodEnchants!=='object')S.rodEnchants={};
- if(!S.rodEnchants[rodId]||typeof S.rodEnchants[rodId]!=='object')S.rodEnchants[rodId]={normal:{},special:null};
- const d=S.rodEnchants[rodId];if(!d.normal||typeof d.normal!=='object')d.normal={};
- ROD_ENCHANTMENTS.forEach(e=>d.normal[e.id]=Math.max(0,Math.min(e.max,Math.floor(Number(d.normal[e.id])||0))));
- return d;
-}
-function rodEnchantCapacity(rodId=S.rod){
- const d=rodEnchantState(rodId);return ROD_ENCHANTMENTS.reduce((n,e)=>n+Math.max(0,e.max-(d.normal[e.id]||0)),0);
-}
-function rodEnchantLevel(rodId,id){return Math.max(0,Math.floor(rodEnchantState(rodId).normal[id]||0));}
-function rodSpecial(rodId=S.rod){return rodEnchantState(rodId).special||null;}
-function rodEnchantText(rodId){
- const d=rodEnchantState(rodId),parts=ROD_ENCHANTMENTS.filter(e=>(d.normal[e.id]||0)>0).map(e=>e.n+' '+d.normal[e.id]);
- if(d.special){const q=ROD_SPECIALS.find(x=>x.id===d.special.id);if(q)parts.push(q.n)}
- return parts.length?parts.join(' · '):'Not enchanted';
-}
-// Pure roll function: the same code is used by the live scroll button and the built-in checks.
-function rollRodScroll(data,id,rng=Math.random){
- const q=ROD_SCROLLS.find(x=>x.id===id);if(!q)throw new Error('Unknown fishing scroll tier.');
- const next={normal:Object.assign({},data&&data.normal||{}),special:data&&data.special?Object.assign({},data.special):null};
- let capacity=ROD_ENCHANTMENTS.reduce((n,e)=>n+Math.max(0,e.max-(next.normal[e.id]||0)),0);
- const applied={};let levelsApplied=0;
- for(let i=0;i<Math.min(q.levels,capacity);i++){
-  const pool=ROD_ENCHANTMENTS.filter(e=>(next.normal[e.id]||0)<e.max);if(!pool.length)break;
-  const pick=pool[Math.min(pool.length-1,Math.floor(Math.max(0,Math.min(.999999,rng()))*pool.length))];
-  next.normal[pick.id]=(next.normal[pick.id]||0)+1;applied[pick.n]=(applied[pick.n]||0)+1;levelsApplied++;
- }
- let special=null;
- if(id==='legendary'||id==='mythical'){
-  const blessingChance=id==='legendary'?.03:.10,curseChance=.005,roll=rng();
-  if(roll<blessingChance){const list=ROD_SPECIALS.filter(x=>x.kind==='blessing');special=list[Math.min(list.length-1,Math.floor(Math.max(0,Math.min(.999999,rng()))*list.length))]||null;}
-  else if(roll<blessingChance+curseChance){const list=ROD_SPECIALS.filter(x=>x.kind==='curse');special=list[Math.min(list.length-1,Math.floor(Math.max(0,Math.min(.999999,rng()))*list.length))]||null;}
-  if(special)next.special={id:special.id,kind:special.kind};
- }
- return {state:next,applied,levelsApplied,special};
-}
-function craftRodScroll(id){
- const q=ROD_SCROLLS.find(x=>x.id===id);if(!q)return;
- S.materials=S.materials&&typeof S.materials==='object'?S.materials:{};
- S.scrolls=S.scrolls&&typeof S.scrolls==='object'?S.scrolls:{};
- S.scrollCrafted=S.scrollCrafted&&typeof S.scrollCrafted==='object'?S.scrollCrafted:{};
- const i=ROD_SCROLLS.indexOf(q),prev=i>0?ROD_SCROLLS[i-1]:null;
- if(prev&&(S.scrollCrafted[prev.id]||0)<10)return toast('Craft 10 '+prev.n+'s first to unlock '+q.n+'.');
- for(const [mat,count] of Object.entries(q.recipe))if((S.materials[mat]||0)<count)return toast('Missing '+(MATERIALS.find(x=>x.id===mat)?.n||mat)+'.');
- Object.entries(q.recipe).forEach(([mat,count])=>S.materials[mat]-=count);
- S.scrolls[id]=(S.scrolls[id]||0)+1;S.scrollCrafted[id]=(S.scrollCrafted[id]||0)+1;save();toast('Crafted 1 '+q.n+'.');invPanel('scrolls');
-}
-function useRodScroll(id){
- const q=ROD_SCROLLS.find(x=>x.id===id);if(!q)return;
- const rod=RODS.find(r=>r.id===S.rod&&S.rods.includes(r.id));if(!rod)return toast('Select a fishing rod you own first.');
- if((S.scrolls&&S.scrolls[id]||0)<1)return toast('You do not have that scroll.');
- const data=rodEnchantState(S.rod),capacity=rodEnchantCapacity(S.rod);if(capacity<1)return toast('This rod has reached every ordinary enchantment cap. Select another rod to keep enchanting.');
- const levels=Math.min(q.levels,capacity),specialChance=id==='legendary'?'3% blessing chance':id==='mythical'?'10% blessing chance':'no special roll';
- const replacement=data.special?' A successful special roll can replace this rod’s current blessing or curse.':'';
- if(!confirm('Use 1 '+q.n+' on '+rod.n+'? It will add up to '+levels+' ordinary enchantment level(s); '+specialChance+'.'+replacement))return;
- const result=rollRodScroll(data,id);
- if(result.levelsApplied<1)return toast('No enchantment levels could be applied. Your scroll was not consumed.');
- S.scrolls[id]=Math.max(0,(S.scrolls[id]||0)-1);S.rodEnchants[S.rod]=result.state;save();
- const color=result.special?(ROD_SPECIALS.find(x=>x.id===result.special.id)?.c||'#9be6ff'):'#9be6ff';addP(P.x,P.y,color,20,150);
- const summary=Object.entries(result.applied).map(([n,l])=>n+' +'+l).join(', ');
- toast(q.n+' applied to '+rod.n+': '+summary+(result.special?' · '+result.special.n:''));invPanel('scrolls');
-}
-function craftFishingBait(){
- if((S.materials.fishtail||0)<1)return toast('You need 1 Fish Tail to craft bait.');
- const special=rodSpecial(S.rod),free=special?.id==='bait_efficiency'&&Math.random()<.20;
- if(!free)S.materials.fishtail--;
- S.bait=(S.bait||0)+5;save();toast('Crafted 5 bait'+(free?' · Blessing preserved your Fish Tail':''));invPanel('scrolls');
-}
 function jungleButtons(){const i=IS.jungle,r=i.r;return [[-.29,-.16],[-.12,-.31],[.12,-.29],[.3,-.12],[.04,.08]].map(([a,b])=>({x:i.x+a*r,y:i.y+b*r}));}
 function junglePuzzlePoints(){const j=IS.jungle,d=IS.desert,f=IS.frozen;return{torch:{x:j.x+10,y:j.y+j.r*.22},door:{x:d.x+d.r*.05,y:d.y-d.r*.38},cup:{x:d.x+d.r*.31,y:d.y+d.r*.2},cave:{x:f.x+f.r*.2,y:f.y+f.r*.22}}}
 
@@ -588,7 +481,6 @@ function drawBoatSprite(){if(!BOAT_STATE.active)return;for(const w of BOAT_STATE
  ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(2,12,45,21,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3c2419';ctx.beginPath();ctx.moveTo(54,0);ctx.quadraticCurveTo(24,18,-39,14);ctx.lineTo(-48,0);ctx.lineTo(-39,-14);ctx.quadraticCurveTo(24,-18,54,0);ctx.closePath();ctx.fill();ctx.strokeStyle='#d7b579';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle=id==='enforcer'?'#526c8c':id==='beasthunter'?'#435d6a':id==='sleigh'?'#bd3c48':'#8e5836';ctx.beginPath();ctx.moveTo(47,0);ctx.quadraticCurveTo(20,11,-34,8);ctx.lineTo(-39,0);ctx.lineTo(-34,-8);ctx.quadraticCurveTo(20,-11,47,0);ctx.fill();ctx.fillStyle='#d3b47b';ctx.fillRect(-15,-2,30,4);ctx.strokeStyle='#d9e3df';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-1,0);ctx.lineTo(-1,-43);ctx.stroke();ctx.fillStyle=id==='sleigh'?'#e9e9ff':'rgba(244,235,204,.92)';ctx.beginPath();ctx.moveTo(0,-39);ctx.lineTo(0,-5);ctx.lineTo(31,-9);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.7)';ctx.stroke();ctx.fillStyle='#f1d38b';ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);ctx.fill();if(id==='beasthunter'){ctx.strokeStyle='#b8efff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(42,-12);ctx.lineTo(60,-22);ctx.moveTo(42,12);ctx.lineTo(60,22);ctx.stroke()}});}
 function fishingPanel(n){
  panel('Fisherman · Cast a Line',b=>{b.append(el('p','Fish from a shoreline or while aboard your boat. Wait for the bite, then press E or click REEL during the short hook window. Better rods improve rare catches.','p'));
- const current=RODS.find(r=>r.id===S.rod),enc=rodEnchantState(S.rod);row(b,'Selected rod',current?current.n+' · '+rodEnchantText(S.rod):'None');row(b,'Bait · '+(S.bait||0),B('Craft 5 Bait',craftFishingBait,(S.materials.fishtail||0)<1));row(b,'Scrolls & Enchantments',B('Open Scrolls',()=>invPanel('scrolls')));
  RODS.forEach(r=>{const owned=(S.rods||[]).includes(r.id),selected=S.rod===r.id,cost=r.p||0,frag=r.f||0;row(b,r.n+' · '+(selected?'SELECTED':owned?'Owned':'$'+fmt(cost)+(frag?' + '+fmt(frag)+'ƒ':'')),B(owned?(selected?'Selected':'Select'): 'Buy Rod',()=>{if(owned){S.rod=r.id;save();fishingPanel(n)}else if(S.beli>=cost&&S.frag>=frag){S.beli-=cost;S.frag-=frag;S.rods.push(r.id);S.rod=r.id;save();fishingPanel(n)}else toast('Not enough Beli or fragments.')},!owned&&(S.beli<cost||S.frag<frag)))});
  row(b,'Start Fishing',B('Cast Line',startFishing,!S.rods.includes(S.rod)));
  const fishN=Object.values(S.fish||{}).reduce((a,v)=>a+v,0);row(b,'Fish caught: '+fishN,B('Cook 3 Fish',()=>{const ids=Object.keys(S.fish||{}).filter(k=>S.fish[k]>0);let left=3;for(const id of ids){const n0=Math.min(left,S.fish[id]);S.fish[id]-=n0;left-=n0;if(left<=0)break}if(left>0)return toast('You need three fish to cook.');S.foodBuffUntil=Date.now()+120000;toast('Master Chef meal: +10% damage for 2 minutes.');save();fishingPanel(n)},fishN<3));
@@ -598,46 +490,21 @@ function startFishing(){
  if(FISHING.active)return toast('Your line is already in the water.');
  if(!BOAT_STATE.active){const i=isl(P.x,P.y);if(!i||boatIslandMetric(i,P.x,P.y)<.63)return toast('Move to the shoreline or launch a boat before casting.');}
  if(!(S.rods||[]).includes(S.rod))return toast('Select a fishing rod first.');
- const a=P.face||0,ench=rodEnchantState(S.rod),tasty=ench.normal.tasty||0,curse=ench.special?.id;
- FISHING.active=true;FISHING.phase='waiting';FISHING.timer=rnd(2.4,5.2)*(1-.02*tasty);FISHING.biteWindow=2.05*(curse==='terrorshark'?.78:1);FISHING.qualityBonus=curse==='terrorshark'?.20:0;FISHING.castX=P.x+Math.cos(a)*145;FISHING.castY=P.y+Math.sin(a)*145;FISHING.perfect=0;toast('Line cast. Watch the water for a bite…');closeUI();
+ const a=P.face||0;FISHING.active=true;FISHING.phase='waiting';FISHING.timer=rnd(2.4,5.2);FISHING.biteWindow=2.05;FISHING.castX=P.x+Math.cos(a)*145;FISHING.castY=P.y+Math.sin(a)*145;FISHING.perfect=0;toast('Line cast. Watch the water for a bite…');closeUI();
 }
 function cancelFishing(msg='You reeled in an empty line.'){if(!FISHING.active)return;FISHING.active=false;FISHING.phase='idle';toast(msg)}
 function reelFishing(){
  if(!FISHING.active)return;
  if(FISHING.phase!=='bite')return toast('No bite yet — wait for the bobber to dip!');
- const ench=rodEnchantState(S.rod),levels=ench.normal||{},special=ench.special?.id||'',level=id=>Math.max(0,levels[id]||0);
- const elapsed=FISHING.biteWindow-FISHING.timer,quality=clamp(1-Math.abs(elapsed-FISHING.biteWindow*.5)/(FISHING.biteWindow*.5)+ (FISHING.qualityBonus||0),0,1);
- const rod=ROD_BONUS[S.rod]||0,catchChance=clamp(.62+quality*.23+rod*.35+level('resilient')*.02,.55,.99);
+ const elapsed=FISHING.biteWindow-FISHING.timer,quality=1-Math.min(1,Math.abs(elapsed-1.05)/1.05),rod=ROD_BONUS[S.rod]||0,chance=clamp(.62+quality*.23+rod*.35,.55,.98);
  FISHING.active=false;FISHING.phase='idle';
- if(Math.random()>catchChance){toast('The fish slipped away. Try again!');sfx(140,.16,'sawtooth');return}
- const pool=FISH_SPECIES.filter(f=>f.rarity==='Common'||f.rarity==='Uncommon'||(f.rarity==='Rare'&&S.rod!=='wooden')||(f.rarity==='Epic'&&['coral','abyssal','levangler'].includes(S.rod))||(f.rarity==='Legendary'&&['abyssal','levangler'].includes(S.rod))||(f.rarity==='Mythical'&&S.rod==='levangler'));
- const rarityRank={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4,Mythical:5};
- const weight=f=>(1/(f.v+140))*Math.pow(1+level('scanner')*.08,rarityRank[f.rarity]);
- const total=pool.reduce((v,f)=>v+weight(f),0);let x=Math.random()*total,fish=pool[0];for(const f of pool){x-=weight(f);if(x<=0){fish=f;break}}
- // Scroll materials can be gathered through the fishing loop, so the recipes are reachable without a separate backend.
- const drops=[];const give=(id,n=1)=>{S.materials[id]=(S.materials[id]||0)+n;const m=MATERIALS.find(q=>q.id===id);drops.push((m?.n||id)+(n>1?' ×'+n:''))};
- if(Math.random()<.34)give('foolsgold',1);
- if(Math.random()<.24)give('sharktooth',1);
- const rank=rarityRank[fish.rarity]||0;
- if(rank>=2&&Math.random()<.12)give('electricwing',1);
- if(rank>=3&&Math.random()<.045)give('mutanttooth',1);
- if(rank>=4&&Math.random()<.10)give('levscale',1);
- if(rank>=5&&Math.random()<.025)give('levheart',1);
- if(rank>=5&&Math.random()<.07)give('terrorcore',1);
- const whale=special==='whale',baitless=Math.min(.06,level('baitless')*.02);
- if((S.bait||0)>0){if(Math.random()>=baitless)S.bait--;if(whale&&(S.bait||0)>0&&Math.random()<.5)S.bait--;}
- S.fish[fish.id]=(S.fish[fish.id]||0)+1;
- const value=Math.floor(fish.v*moneyMult()*(whale?1.15:1));S.beli+=value;
- const baseExp=Math.max(8,Math.floor(fish.v/12)),share=Math.floor(baseExp*level('experience')*.05);S.exp+=baseExp+share;
- if(Math.random()<.38)S.materials.fishtail=(S.materials.fishtail||0)+1;
- dtxt(P.x,P.y-55,'+'+fmt(value)+' Beli',fish.c);toast('Caught '+fish.n+'! +$'+fmt(value)+(share?' · +'+share+' fishing EXP':'')+(drops.length?' · Materials: '+drops.join(', '):''));
- const specialColor=ROD_SPECIALS.find(q=>q.id===special)?.c||ROD_ENCHANTMENTS.find(q=>level(q.id)>0)?.c||'#8fdfff';
- addP(P.x,P.y,specialColor,18,145);
- if(special==='leviathan'&&['frost_whale','sea_king_scale'].includes(fish.id)){S.frozenDimensionReady=true;S.materials.levheart=(S.materials.levheart||0)+1;toast('Curse of the Leviathan · Frozen Dimension echo discovered!');}
+ if(Math.random()>chance){toast('The fish slipped away. Try again!');sfx(140,.16,'sawtooth');return}
+ const roll=Math.random(),pool=FISH_SPECIES.filter(f=>f.rarity==='Common'||f.rarity==='Uncommon'||(f.rarity==='Rare'&&S.rod!=='wooden')||(f.rarity==='Epic'&&['coral','abyssal','levangler'].includes(S.rod))||(f.rarity==='Legendary'&&['abyssal','levangler'].includes(S.rod))||(f.rarity==='Mythical'&&S.rod==='levangler'));
+ const total=pool.reduce((v,f)=>v+1/(f.v+140),0);let x=roll*total,fish=pool[0];for(const f of pool){x-=1/(f.v+140);if(x<=0){fish=f;break}}
+ S.fish[fish.id]=(S.fish[fish.id]||0)+1;S.beli+=Math.floor(fish.v*moneyMult());S.exp+=Math.max(8,Math.floor(fish.v/12));if(Math.random()<.38)S.materials.fishtail=(S.materials.fishtail||0)+1;if(fish.v>=600&&Math.random()<.18)S.materials.sharktooth=(S.materials.sharktooth||0)+1;
+ dtxt(P.x,P.y-55,'+'+fmt(fish.v)+' Beli',fish.c);toast('Caught '+fish.n+'! +$'+fmt(fish.v));
  if(S.rod==='levangler'&&Math.random()<.015){const f=FRUITS[Math.floor(Math.random()*FRUITS.length)];addStoredFruit(f.id,1);toast('RARE CATCH! Physical '+f.n+' fruit found!')}
- const today=new Date().toDateString();if(S.dailyChestDate!==today){S.dailyChestDate=today;S.dailySunkenChests=0;}
- const chestCap=3+(special==='angler_treasure'?3:0);
- if(S.dailySunkenChests<chestCap&&Math.random()<.045){S.dailySunkenChests++;const reward=Math.floor(rnd(2500,9000));S.beli+=reward;S.materials.scrap=(S.materials.scrap||0)+2;S.materials.foolsgold=(S.materials.foolsgold||0)+2;S.materials.sharktooth=(S.materials.sharktooth||0)+1;if(Math.random()<.35)S.materials.electricwing=(S.materials.electricwing||0)+1;if(Math.random()<.12)S.materials.levscale=(S.materials.levscale||0)+1;toast('Sunken treasure! +$'+fmt(reward)+', 2 Scrap Metal, 2 Fool’s Gold and 1 Shark Tooth · '+S.dailySunkenChests+'/'+chestCap+' today.');}
+ else if(Math.random()<.045){const reward=Math.floor(rnd(2500,9000));S.beli+=reward;S.materials.scrap=(S.materials.scrap||0)+2;toast('Sunken treasure! +$'+fmt(reward)+' and 2 Scrap Metal.')}
  save();
 }
 function updateFishing(dt){if(!FISHING.active)return;FISHING.timer-=dt;if(FISHING.phase==='waiting'&&FISHING.timer<=0){FISHING.phase='bite';FISHING.timer=FISHING.biteWindow;toast('BITE! Press E or click REEL NOW!');sfx(680,.12,'sine',.09)}else if(FISHING.phase==='bite'&&FISHING.timer<=0)cancelFishing('Too slow! The fish escaped.');}
@@ -670,11 +537,11 @@ function doPuzzleInteract0(){
 }
 function boatControlsText(){return 'BOAT CONTROLS: W accelerate · A/D steer · S reverse · E dock at shore. Shipwright sets an autopilot course.'}
 
-const newState=()=>({v:1,worldLayoutVersion:WORLD_LAYOUT_VERSION,faction:'Pirates',race:Object.keys(RACES)[Math.floor(Math.random()*Object.keys(RACES).length)],lvl:1,exp:0,pts:0,stats:{melee:0,def:0,sword:0,gun:0,fruit:0},beli:2000,rs:0,bounty:0,honor:0,fr:[],fruitStorage:{},droppedFruits:[],fish:{},junglePuzzle:{buttons:[false,false,false,false,false],torch:false,doorBurned:false,cup:false,cupFilled:false,sickHealed:false,mobLeaderSpawned:false,mobLeaderDefeated:false,saberExpertSpawned:false,saberExpertDefeated:false},sw:[],st:['combat'],eq:{fruit:null,sword:null,gun:null,style:'combat'},mast:{},materials:{},berries:{},rods:['wooden'],scrolls:{common:1,rare:0,legendary:0,mythical:0},scrollCrafted:{common:0,rare:0,legendary:0,mythical:0},rodEnchants:{},bait:0,fishWeight:{},dailyChestDate:'',dailySunkenChests:0,frozenDimensionReady:false,boats:['sloop'],boat:'sloop',rod:'wooden',abil:{geppo:0,flash:0,aura:0,inst:0},quest:null,home:'starter',kills:{},boss:0,codex:{},passes:{money:0,mast:0},xp2:0,gacha:0,codes:[],story:0,t:0,rsAcc:0,login:'',streak:0,frag:0,awk:{},accs:[],accE:[],gn:[],rv:1,outfit:0,auraC:0,crew:null,territories:{},captureProgress:0,captureTarget:null,dojo:{belt:0,kills:0},dailyClaimDate:'',dailyStreak:0,eventTokens:0,activeRaid:null,wantedContract:null,gearDropAttempts:{},title:'',titles:[],hair:0,trail:0,cosmetics:{}});
+const newState=()=>({v:1,worldLayoutVersion:WORLD_LAYOUT_VERSION,faction:'Pirates',race:Object.keys(RACES)[Math.floor(Math.random()*Object.keys(RACES).length)],lvl:1,exp:0,pts:0,stats:{melee:0,def:0,sword:0,gun:0,fruit:0},beli:2000,rs:0,bounty:0,honor:0,fr:[],fruitStorage:{},droppedFruits:[],fish:{},junglePuzzle:{buttons:[false,false,false,false,false],torch:false,doorBurned:false,cup:false,cupFilled:false,sickHealed:false,mobLeaderSpawned:false,mobLeaderDefeated:false,saberExpertSpawned:false,saberExpertDefeated:false},sw:[],st:['combat'],eq:{fruit:null,sword:null,gun:null,style:'combat'},mast:{},materials:{},berries:{},rods:['wooden'],boats:['sloop'],boat:'sloop',rod:'wooden',abil:{geppo:0,flash:0,aura:0,inst:0},quest:null,home:'starter',kills:{},boss:0,codex:{},passes:{money:0,mast:0},xp2:0,gacha:0,codes:[],story:0,t:0,rsAcc:0,login:'',streak:0,frag:0,awk:{},accs:[],accE:[],gn:[],rv:1,outfit:0,auraC:0,crew:null,territories:{},captureProgress:0,captureTarget:null,dojo:{belt:0,kills:0},dailyClaimDate:'',dailyStreak:0,eventTokens:0,activeRaid:null,wantedContract:null,gearDropAttempts:{},title:'',titles:[],hair:0,trail:0,cosmetics:{},mod:newMod(),scrolls:{common:0,rare:0,legendary:0,mythical:0,blessed:0},enchants:{}});
 let S=newState(),slot=1,mode='boot',fast=false,W=innerWidth,H=innerHeight,T=0,uiOpen=false,canClose=true,hs=0,shk=0,fade=0,TOAST={t:'',l:0},combo=0,comboT=0,lastHud=0;
 let P,EN=[],PR=[],PT=[],DT=[],RG=[],FX=[],AB=[],NH=false,hudS={},targetLock=null;
 const BOAT_STATE={active:false,x:0,y:0,a:0,speed:0,hp:100,maxHp:100,autoTarget:null,blockToast:0,wake:[]};
-const FISHING={active:false,phase:'idle',timer:0,biteWindow:2.0,castX:0,castY:0,perfect:0,qualityBonus:0};
+const FISHING={active:false,phase:'idle',timer:0,biteWindow:2.0,castX:0,castY:0,perfect:0};
 const cam={x:IS.starter.x,y:IS.starter.y},keys={},mouse={x:0,y:0,down:false};
 const maxHP=()=>100+S.stats.def*5+(S.race==='Angel'?.15*(100+S.stats.def*5):0)+accSum('hp'),maxEn=()=>100+S.stats.melee*5+accSum('en');
 const needExp=()=>Math.floor(50+S.lvl*S.lvl*.9);
@@ -870,7 +737,7 @@ const KEY='Zk7#bs-GL-9f2c41e8a6d3-Ωmega-4471',bad=()=>{throw new Error('bad')},
 const h32=(q,sd)=>{let h=(sd^0x811c9dc5)>>>0;for(let i=0;i<q.length;i++){h^=q.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const rng=sd=>{let a=sd>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return(t^t>>>14)>>>0}};
 const mac=q=>[1,2,3,4].map(n=>h32(n%2?KEY+q:q+KEY,h32(KEY,n)).toString(36).padStart(7,'0')).join('');
-function okS(o){if(!o||typeof o!=='object')return false;const st=o.stats||{};let sum=0;for(const k in st){if(!(st[k]>=0&&st[k]<=3000))return false;sum+=st[k]}return o.lvl>=1&&o.lvl<=3000&&sum+(o.pts||0)<=3*(o.lvl-1)&&o.beli>=0&&o.beli<1e12&&(o.frag||0)<1e9&&(o.rs||0)<1e7}
+function okS(o){if(!o||typeof o!=='object')return false;const st=o.stats||{};let sum=0;for(const k in st){if(!(st[k]>=0&&st[k]<=3000))return false;sum+=st[k]}return o.lvl>=1&&o.lvl<=3000&&(sum+(o.pts||0)<=3*(o.lvl-1)||!!(o.mod&&(o.mod.cheated||o.mod.maxed)))&&o.beli>=0&&o.beli<1e12&&(o.frag||0)<1e9&&(o.rs||0)<1e7}
 function enc(o){const j=JSON.stringify(o),by=new TextEncoder().encode(j),salt=Math.floor(Math.random()*4294967296),r=rng(salt^h32(KEY,9)),out=new Uint8Array(by.length+4);for(let i=0;i<4;i++)out[i]=salt>>>(i*8)&255;let pv=0;for(let i=0;i<by.length;i++){out[i+4]=by[i]^(r()&255)^pv;pv=out[i+4]}return'BF3_'+b64(out)+'.'+mac(j+salt)}
 function dec(c){try{c=String(c).trim();if(c[0]==='{'){const o=JSON.parse(c);return okS(o)?o:null}if(!c.startsWith('BF3_'))return null;const[pp,sg]=c.slice(4).split('.'),u=unb64(pp);let salt=0;for(let i=0;i<4;i++)salt+=u[i]*Math.pow(2,i*8);salt=salt>>>0;const r=rng(salt^h32(KEY,9)),by=new Uint8Array(u.length-4);let pv=0;for(let i=0;i<by.length;i++){by[i]=u[i+4]^(r()&255)^pv;pv=u[i+4]}const j=new TextDecoder().decode(by);if(mac(j+salt)!==sg)return null;const o=JSON.parse(j);return okS(o)?o:null}catch(e){return null}}
 /* ---------- MUSIC ---------- */
@@ -1442,146 +1309,6 @@ function mapPanel(){
   b.append(controls,c,info);draw();
  });
 }
-
-/* ---------- PLAYFAB ACCOUNT + CLOUD SAVE (CLIENT-SIDE SYNC ONLY) ---------- */
-const PF={
-  titleId:store.get('bs_pf_title')||'FB143',
-  session:null, playFabId:null, username:null,
-  get connected(){return !!this.session}
-};
-try{
-  PF.session=sessionStorage.getItem('bs_pf_session')||null;
-  PF.playFabId=sessionStorage.getItem('bs_pf_id')||null;
-  PF.username=sessionStorage.getItem('bs_pf_user')||null;
-}catch(e){}
-const PF_CHUNK=7800, PF_MANIFEST='BSv1_manifest_';
-const pfSlotPrefix=()=>PF_MANIFEST+String(slot);
-function pfPersistSession(result,username){
-  PF.session=result.SessionTicket;PF.playFabId=result.PlayFabId;PF.username=username||result.Username||'Sailor';
-  try{sessionStorage.setItem('bs_pf_session',PF.session);sessionStorage.setItem('bs_pf_id',PF.playFabId);sessionStorage.setItem('bs_pf_user',PF.username)}catch(e){}
-}
-function pfForget(){
-  PF.session=PF.playFabId=PF.username=null;
-  try{sessionStorage.removeItem('bs_pf_session');sessionStorage.removeItem('bs_pf_id');sessionStorage.removeItem('bs_pf_user')}catch(e){}
-}
-async function pfRequest(path,body,auth=true){
-  const id=String(PF.titleId||'').trim();
-  if(!/^[A-Za-z0-9]{3,32}$/.test(id))throw new Error('Enter a valid PlayFab Title ID.');
-  if(auth&&!PF.session)throw new Error('Sign in to PlayFab first.');
-  const headers={'Content-Type':'application/json'};
-  if(auth)headers['X-Authorization']=PF.session;
-  let response;
-  try{response=await fetch('https://'+id+'.playfabapi.com/Client/'+path,{method:'POST',headers,body:JSON.stringify(Object.assign({TitleId:id},body||{}))})}
-  catch(e){throw new Error('Could not reach PlayFab. Check your internet connection and make sure this page is served over HTTPS or localhost.')}
-  let data={};try{data=await response.json()}catch(e){}
-  if(!response.ok||data.error||data.code>=400){
-    const message=data.errorMessage||data.errorDetails&&Object.values(data.errorDetails).flat().join(' ')||data.error||('HTTP '+response.status);
-    throw new Error(String(message).slice(0,240));
-  }
-  return data.data||data;
-}
-function pfBytesToB64(bytes){
-  let binary='';
-  for(let i=0;i<bytes.length;i+=0x6000)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x6000,bytes.length)));
-  return btoa(binary);
-}
-function pfB64ToText(value){
-  const binary=atob(value),bytes=new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
-async function pfRegister(email,username,password,displayName){
-  const result=await pfRequest('RegisterPlayFabUser',{
-    Email:email,Username:username,Password:password,DisplayName:displayName||username,
-    RequireBothUsernameAndEmail:true
-  },false);
-  pfPersistSession(result,username);return result;
-}
-async function pfLogin(email,password){
-  const result=await pfRequest('LoginWithEmailAddress',{Email:email,Password:password},false);
-  pfPersistSession(result,result.Username||email.split('@')[0]);return result;
-}
-async function pfReadSlotManifest(targetSlot){
-  const key=PF_MANIFEST+String(targetSlot);
-  const result=await pfRequest('GetUserData',{Keys:[key]});
-  const raw=result.Data&&result.Data[key]&&result.Data[key].Value;
-  return raw?JSON.parse(raw):null;
-}
-async function pfUploadCurrentSlot(){
-  if(!PF.connected)throw new Error('Sign in before uploading a cloud save.');
-  if(mode!=='play'||!S)throw new Error('Start a save slot before uploading.');
-  save();
-  const json=JSON.stringify(S),bytes=new TextEncoder().encode(json),encoded=pfBytesToB64(bytes);
-  const chunks=[];for(let i=0;i<encoded.length;i+=PF_CHUNK)chunks.push(encoded.slice(i,i+PF_CHUNK));
-  const old=await pfReadSlotManifest(slot);
-  const data={};
-  chunks.forEach((chunk,i)=>data['BSv1_'+slot+'_'+i]=chunk);
-  const manifest={v:1,slot,count:chunks.length,bytes:bytes.length,updatedAt:new Date().toISOString(),world:WORLD_LAYOUT_VERSION};
-  data[PF_MANIFEST+slot]=JSON.stringify(manifest);
-  const remove=[];
-  if(old&&Number.isInteger(old.count))for(let i=chunks.length;i<Math.min(old.count,100);i++)remove.push('BSv1_'+slot+'_'+i);
-  await pfRequest('UpdateUserData',{Data:data,KeysToRemove:remove,Permission:'Private'});
-  return manifest;
-}
-async function pfDownloadSlot(targetSlot){
-  const manifest=await pfReadSlotManifest(targetSlot);
-  if(!manifest||manifest.v!==1||manifest.slot!==targetSlot||!Number.isInteger(manifest.count)||manifest.count<1||manifest.count>100)
-    throw new Error('No valid cloud save exists for slot '+targetSlot+'.');
-  const keys=Array.from({length:manifest.count},(_,i)=>'BSv1_'+targetSlot+'_'+i);
-  const result=await pfRequest('GetUserData',{Keys});
-  let encoded='';
-  for(const key of keys){const value=result.Data&&result.Data[key]&&result.Data[key].Value;if(typeof value!=='string')throw new Error('Cloud save is incomplete. Local save was not changed.');encoded+=value}
-  const json=pfB64ToText(encoded);
-  if(new TextEncoder().encode(json).length!==manifest.bytes)throw new Error('Cloud save size check failed.');
-  const parsed=JSON.parse(json);
-  if(!okS(parsed))throw new Error('Cloud save failed game-data validation. Local save was not changed.');
-  return normalizeSave(parsed);
-}
-function pfAccountPanel(){
-  panel('PlayFab Account & Cloud Save',b=>{
-    const title=el('input');title.className='input-line';title.value=PF.titleId;title.placeholder='PlayFab Title ID';title.autocomplete='off';
-    row(b,'PlayFab Title ID',title);
-    b.append(el('p','Your screenshot showed Title ID FB143. Confirm it in PlayFab Game Manager → your title → Settings → Game Properties. This can be changed here if needed.','p'));
-    b.append(B('Save Title ID',()=>{const v=title.value.trim();if(!/^[A-Za-z0-9]{3,32}$/.test(v))return toast('Invalid Title ID.');PF.titleId=v;store.set('bs_pf_title',v);toast('PlayFab Title ID saved.');pfAccountPanel()}));
-    if(PF.connected){
-      b.append(el('div','CONNECTED · '+(PF.username||'Sailor')+' · '+PF.playFabId,'badge-line'));
-      b.append(el('p','Cloud saves are private to this PlayFab account. Upload overwrites the cloud copy for the selected slot. Download replaces the current local slot only after confirmation.','p'));
-      row(b,'Current local slot',String(slot)+' · Lv. '+(S?.lvl||'—'));
-      b.append(B('Upload local slot to cloud',async()=>{
-        try{const m=await pfUploadCurrentSlot();toast('Cloud save uploaded · '+m.bytes.toLocaleString()+' bytes');pfAccountPanel()}
-        catch(e){console.error(e);toast('Cloud upload failed: '+e.message)}
-      }));
-      b.append(B('Download cloud slot '+slot,async()=>{
-        if(!confirm('Replace your current local slot '+slot+' with the cloud save? Export or back up your local save first if you need it.'))return;
-        try{const cloud=await pfDownloadSlot(slot);S=cloud;store.set('bs_slot_'+slot,enc(S));store.set('bs_backup_slot_'+slot,enc(S));enterWorld(false);toast('Cloud save loaded into slot '+slot)}
-        catch(e){console.error(e);toast('Cloud download failed: '+e.message)}
-      }));
-      b.append(B('Sign Out',()=>{pfForget();toast('Signed out of PlayFab on this tab.');pfAccountPanel()}));
-    }else{
-      b.append(el('p','Sign in with a PlayFab email account, or create one. Passwords are sent to PlayFab over HTTPS and are not saved by this game.','p'));
-      const email=el('input');email.className='input-line';email.type='email';email.placeholder='Email address';email.autocomplete='email';
-      const username=el('input');username.className='input-line';username.placeholder='Username (new accounts only)';username.autocomplete='username';
-      const display=el('input');display.className='input-line';display.placeholder='Display name (optional)';display.autocomplete='nickname';
-      const pass=el('input');pass.className='input-line';pass.type='password';pass.placeholder='Password (6–100 characters)';pass.autocomplete='current-password';
-      [email,username,display,pass].forEach(x=>{x.style.display='block';b.append(x)});
-      const status=el('p','Not connected. Offline play and local saves continue to work.','p');b.append(status);
-      b.append(B('Sign In',async()=>{
-        try{status.textContent='Signing in…';const r=await pfLogin(email.value.trim(),pass.value);pass.value='';toast('Signed in · '+(r.PlayFabId||PF.playFabId));pfAccountPanel()}
-        catch(e){status.textContent='Sign-in failed: '+e.message;console.error(e)}
-      }));
-      b.append(B('Create PlayFab Account',async()=>{
-        try{status.textContent='Creating account…';if(username.value.trim().length<3)return status.textContent='Username must be at least 3 characters.';const r=await pfRegister(email.value.trim(),username.value.trim(),pass.value,display.value.trim());pass.value='';toast('PlayFab account created · '+r.PlayFabId);pfAccountPanel()}
-        catch(e){status.textContent='Registration failed: '+e.message;console.error(e)}
-      }));
-    }
-    const warning=el('p','Cloud saves are convenient backups, not anti-cheat protection: data uploaded by a browser can be modified by that browser. This one-file edition needs no paid server. Real secure trading, server-owned currency, multiplayer and account bans require a separate trusted server. Never put a PlayFab Developer Secret Key in this HTML.','p');
-    warning.style.cssText='font-size:12px;color:#ffcf8c;border:1px solid rgba(255,190,100,.3);padding:10px;border-radius:10px;margin-top:14px';
-    b.append(warning);
-    b.append(el('p','API references: RegisterPlayFabUser, LoginWithEmailAddress, GetUserData and UpdateUserData.','p'));
-  });
-}
-
-
 /* ---------- UI ---------- */
 const ov=$('ov'),el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 function B(txt,fn,dis){const b=el('button',txt);b.disabled=!!dis;b.onclick=()=>{try{fn()}catch(e){console.error(e)}};return b}
@@ -1594,7 +1321,7 @@ function boot(){
  lg.src=icon('dragon');lg.width=lg.height=88;lg.style.cssText='filter:drop-shadow(0 0 18px rgba(255,140,60,.65))';mark.append(lg);
  b.append(mark,el('div','A FAN-MADE 2D THREE-SEAS ADVENTURE','title-kicker'),el('div','BLOX SEAS','title-main'),el('div','GRAND LINEAGE','title-sub'));
  const rule=el('div',null,'title-rule');b.append(rule,el('p','The Tide Crown shattered the world. Choose a flag, master your power, and sail beyond the horizon.','p'));
- const note=el('p','2D + 2.5D Canvas · Minimal head-and-hands character · One-file offline adventure · Optional PlayFab cloud backup · R$ is fictional in-game currency.','p');note.style.cssText='font-size:12px;color:#92adbd;margin:18px 0';b.append(note);
+ const note=el('p','2D + 2.5D Canvas · Minimal head-and-hands character · Final safety + progression refine · Offline single-player · R$ is fictional in-game currency.','p');note.style.cssText='font-size:12px;color:#92adbd;margin:18px 0';b.append(note);
  const status=el('div','Charting the seas and preparing your voyage…','p');status.style.cssText='color:#9ad9ea;font-size:13px;margin:12px 0 8px';b.append(status);
  const bar=el('div');bar.style.cssText='height:11px;background:#081827;border:1px solid rgba(126,208,230,.35);border-radius:20px;overflow:hidden;margin:auto;max-width:460px';
  const f=el('div');f.style.cssText='height:100%;width:0;background:linear-gradient(90deg,#3a9fbd,#f5cf7d);box-shadow:0 0 16px rgba(111,216,238,.6);transition:width .18s';bar.append(f);b.append(bar);
@@ -1608,49 +1335,44 @@ function normalizeSave(o){
  if(d.worldLayoutVersion!==WORLD_LAYOUT_VERSION){delete d.x;delete d.y;delete d.lastBoat;d.worldLayoutVersion=WORLD_LAYOUT_VERSION;}
  d.eq=Object.assign({fruit:null,sword:null,gun:null,style:'combat'},d.eq||{});
  ['fr','sw','gn','st','accs','accE','codes','rods','boats'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
- d.materials=d.materials&&typeof d.materials==='object'?d.materials:{};d.berries=d.berries&&typeof d.berries==='object'?d.berries:{};d.fish=d.fish&&typeof d.fish==='object'?d.fish:{};
- d.scrolls=Object.assign({common:1,rare:0,legendary:0,mythical:0},d.scrolls||{});ROD_SCROLLS.forEach(q=>d.scrolls[q.id]=Math.max(0,Math.floor(Number(d.scrolls[q.id])||0)));
- d.scrollCrafted=Object.assign({common:0,rare:0,legendary:0,mythical:0},d.scrollCrafted||{});ROD_SCROLLS.forEach(q=>d.scrollCrafted[q.id]=Math.max(0,Math.floor(Number(d.scrollCrafted[q.id])||0)));
- d.rodEnchants=d.rodEnchants&&typeof d.rodEnchants==='object'?d.rodEnchants:{};
- Object.keys(d.rodEnchants).forEach(rid=>{if(!RODS.some(r=>r.id===rid)){delete d.rodEnchants[rid];return;}const e=d.rodEnchants[rid];if(!e||typeof e!=='object'){delete d.rodEnchants[rid];return;}e.normal=e.normal&&typeof e.normal==='object'?e.normal:{};ROD_ENCHANTMENTS.forEach(x=>e.normal[x.id]=Math.max(0,Math.min(x.max,Math.floor(Number(e.normal[x.id])||0))));if(e.special&&!ROD_SPECIALS.some(x=>x.id===e.special.id&&x.kind===e.special.kind))e.special=null;});
- d.bait=Math.max(0,Math.floor(Number(d.bait)||0));d.fishWeight=d.fishWeight&&typeof d.fishWeight==='object'?d.fishWeight:{};d.dailyChestDate=typeof d.dailyChestDate==='string'?d.dailyChestDate:'';d.dailySunkenChests=Math.max(0,Math.floor(Number(d.dailySunkenChests)||0));d.frozenDimensionReady=!!d.frozenDimensionReady;
-d.junglePuzzle=Object.assign({buttons:[false,false,false,false,false],torch:false,doorBurned:false,cup:false,cupFilled:false,sickHealed:false,mobLeaderSpawned:false,mobLeaderDefeated:false,saberExpertSpawned:false,saberExpertDefeated:false},d.junglePuzzle||{});if(!Array.isArray(d.junglePuzzle.buttons))d.junglePuzzle.buttons=[false,false,false,false,false];while(d.junglePuzzle.buttons.length<5)d.junglePuzzle.buttons.push(false);
+ d.materials=d.materials&&typeof d.materials==='object'?d.materials:{};d.berries=d.berries&&typeof d.berries==='object'?d.berries:{};d.fish=d.fish&&typeof d.fish==='object'?d.fish:{};d.junglePuzzle=Object.assign({buttons:[false,false,false,false,false],torch:false,doorBurned:false,cup:false,cupFilled:false,sickHealed:false,mobLeaderSpawned:false,mobLeaderDefeated:false,saberExpertSpawned:false,saberExpertDefeated:false},d.junglePuzzle||{});if(!Array.isArray(d.junglePuzzle.buttons))d.junglePuzzle.buttons=[false,false,false,false,false];while(d.junglePuzzle.buttons.length<5)d.junglePuzzle.buttons.push(false);
  d.bartilo=Object.assign({step:0,swan:0,pattern:[],input:[],paid:false},d.bartilo||{});if(!Array.isArray(d.bartilo.pattern))d.bartilo.pattern=[];if(!Array.isArray(d.bartilo.input))d.bartilo.input=[];if(!(d.bartilo.step>=0&&d.bartilo.step<=6))d.bartilo.step=0;
  d.fruitStorage=d.fruitStorage&&typeof d.fruitStorage==='object'?d.fruitStorage:{};d.droppedFruits=Array.isArray(d.droppedFruits)?d.droppedFruits.filter(q=>q&&FRUITS.some(f=>f.id===q.id)&&fin(q.x)&&fin(q.y)&&q.expires>Date.now()):[];
  if(!hadFruitBag){for(const id of d.fr)d.fruitStorage[id]=(d.fruitStorage[id]||0)+1;if(d.eq.fruit)d.fruitStorage[d.eq.fruit]=Math.max(0,(d.fruitStorage[d.eq.fruit]||0)-1)}
+ d.mod=normMod(d.mod);d.scrolls=normScrolls(d.scrolls);d.enchants=normEnchants(d.enchants);
  return d;
 }
 function loadSlot(i){try{const primary=store.get('bs_slot_'+i),backup=store.get('bs_backup_slot_'+i),o=(primary?dec(primary):null)||(backup?dec(backup):null);return o?normalizeSave(o):null}catch(e){return null}}
 function save(){if(mode!=='play')return;S.x=P.x;S.y=P.y;if(BOAT_STATE.active)S.lastBoat={x:BOAT_STATE.x,y:BOAT_STATE.y,a:BOAT_STATE.a,boat:S.boat};else delete S.lastBoat;S=normalizeSave(S);const data=enc(S);store.set('bs_slot_'+slot,data);store.set('bs_backup_slot_'+slot,data)}
-function slots(){panel('Select Save Slot',b=>{b.append(B('PlayFab Account & Cloud Save',pfAccountPanel));for(let i=1;i<=3;i++){const d=loadSlot(i);row(b,'Slot '+i+': '+(d?'Lv.'+d.lvl+' '+d.faction+' · '+d.race:'Empty'),B(d?'Continue':'New Game',()=>start(i,d)))}row(b,'Fast Mode: '+(fast?'ON':'OFF'),B('Toggle',()=>{fast=!fast;slots()}))},false)}
-function start(i,d){slot=i;if(d){S=normalizeSave(d);if(S.story>=3)return enterWorld(false)}else S=newState();story(0,()=>factionSel())}
+function slots(){portrait=null;panel('Select Save Slot',b=>{for(let i=1;i<=3;i++){const d=loadSlot(i),r=modRec(i),banned=banActive(i),tags=(banned?(r.ban.type==='perm'?'  🚫 BANNED (permanent)':'  🚫 BANNED ('+fmtDur(r.ban.until-modNow(i))+')'):'')+(r.strict?'  🛡':'')+(d&&d.mod&&d.mod.cheated?'  🧪':'');row(b,'Slot '+i+': '+(d?'Lv.'+d.lvl+' '+d.faction+' · '+d.race:'Empty')+tags,banned?B('View Ban',()=>showBan(i)):B(d?'Continue':'New Game',()=>start(i,d)))}row(b,'Fast Mode: '+(fast?'ON':'OFF'),B('Toggle',()=>{fast=!fast;slots()}));row(b,'Moderation',B('🛡 Admin',()=>adminGate()))},false)}
+function start(i,d){if(modGate(i))return;slot=i;if(d){S=normalizeSave(d);if(S.story>=3)return enterWorld(false)}else S=newState();story(0,()=>factionSel())}
 function story(ci,next){panel(STORY[ci].t+'  ·  '+(ci+1)+'/3',b=>{const art=storyArt(ci),copy=el('p',STORY[ci].x,'p story-copy');b.append(art,copy);const foot=el('div',null,'story-footer');foot.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(245,201,106,.25)';foot.append(el('span','CHRONICLE  '+(ci+1)+' / 3','title-kicker'),B(ci<2?'Continue the Chronicle  →':'I Have Read the Story — Choose Faction',()=>ci<2?story(ci+1,next):next()));b.append(foot)},false)}
 function factionSel(){if(S.story>=3)return closeUI();panel('Choose Your Faction',b=>{b.append(el('p','Pirates: crews, bounty and raids on Marine fortresses. Marines: +10% Beli from every source and honor rank.','p'));b.append(B('☠ PIRATES (Crimson & Gold)',()=>{S.faction='Pirates';S.story=3;enterWorld(true)}));b.append(B('⚓ MARINES (Navy & White)',()=>{S.faction='Marines';S.story=3;enterWorld(true)}))},false)}
-function enterWorld(first){closeUI();mode='play';const h=IS[S.home]||IS.starter;const ok=fin(S.x)&&fin(S.y)&&isl(S.x,S.y),savedBoat=!!(S.lastBoat&&S.worldLayoutVersion===WORLD_LAYOUT_VERSION&&S.lastBoat.boat===S.boat&&fin(S.lastBoat.x)&&fin(S.lastBoat.y)&&S.lastBoat.x>=0&&S.lastBoat.x<=WW&&S.lastBoat.y>=0&&S.lastBoat.y<=WH);P={x:savedBoat?S.lastBoat.x:ok?S.x:h.x,y:savedBoat?S.lastBoat.y:ok?S.y:h.y+h.r*.82,z:0,vz:0,face:0,hp:maxHP(),en:maxEn(),cd:{},airJ:0,dash:0,dvx:0,dvy:0,dhit:null,dmg:0,haki:false,inst:0,m1cd:0,swing:0,slot:2,inv:0,sprintFx:0};if(savedBoat){BOAT_STATE.active=true;BOAT_STATE.x=S.lastBoat.x;BOAT_STATE.y=S.lastBoat.y;BOAT_STATE.a=Number.isFinite(S.lastBoat.a)?S.lastBoat.a:0;BOAT_STATE.speed=0;BOAT_STATE.hp=BOAT_STATE.maxHp=boatDurability();BOAT_STATE.autoTarget=null;BOAT_STATE.wake=[]}else{BOAT_STATE.active=false;BOAT_STATE.speed=0;BOAT_STATE.autoTarget=null}targetLock=null;
+function enterWorld(first){if(modGate(slot))return;closeUI();mode='play';const h=IS[S.home]||IS.starter;const ok=fin(S.x)&&fin(S.y)&&isl(S.x,S.y),savedBoat=!!(S.lastBoat&&S.worldLayoutVersion===WORLD_LAYOUT_VERSION&&S.lastBoat.boat===S.boat&&fin(S.lastBoat.x)&&fin(S.lastBoat.y)&&S.lastBoat.x>=0&&S.lastBoat.x<=WW&&S.lastBoat.y>=0&&S.lastBoat.y<=WH);P={x:savedBoat?S.lastBoat.x:ok?S.x:h.x,y:savedBoat?S.lastBoat.y:ok?S.y:h.y+h.r*.82,z:0,vz:0,face:0,hp:maxHP(),en:maxEn(),cd:{},airJ:0,dash:0,dvx:0,dvy:0,dhit:null,dmg:0,haki:false,inst:0,m1cd:0,swing:0,slot:2,inv:0,sprintFx:0};if(savedBoat){BOAT_STATE.active=true;BOAT_STATE.x=S.lastBoat.x;BOAT_STATE.y=S.lastBoat.y;BOAT_STATE.a=Number.isFinite(S.lastBoat.a)?S.lastBoat.a:0;BOAT_STATE.speed=0;BOAT_STATE.hp=BOAT_STATE.maxHp=boatDurability();BOAT_STATE.autoTarget=null;BOAT_STATE.wake=[]}else{BOAT_STATE.active=false;BOAT_STATE.speed=0;BOAT_STATE.autoTarget=null}targetLock=null;
  if(!S.eq.fruit)P.slot=1;EN=[];PR=[];RG=[];FX=[];AB=[];CH=[];ISLANDS.forEach(i=>{for(let k=0;k<6;k++)CH.push(mkC(i))});ISLANDS.forEach(i=>{if(i.hi){for(let k=0;k<10;k++)EN.push(mkE(i,false));if(i.boss)EN.push(mkE(i,true))}});
  const td=new Date().toDateString();if(S.login!==td){S.streak=S.login===new Date(Date.now()-864e5).toDateString()?S.streak%7+1:1;S.login=td;const r=S.streak*2500;S.beli+=r;toast('Daily Login Day '+S.streak+': +$'+fmt(r)+(S.streak===7?' · Free Gacha Spin!':''));if(S.streak===7)S.gacha=0}
- if(first){CUT.start('intro',22);TOAST.l=0;}else if(OPT.combatHints&&!S.hintsSeen){S.hintsSeen=1;TOAST={t:'Tip: Shift to sprint · Tab to lock onto a nearby enemy · O for settings',l:6}}save()}
+ if(first){CUT.start('intro',22);TOAST.l=0;}else if(OPT.combatHints&&!S.hintsSeen){S.hintsSeen=1;TOAST={t:'Tip: Shift to sprint · Tab to lock onto a nearby enemy · O for settings',l:6}}modEnter();save()}
 function mkE(i,boss){const lvl=boss?i.hi+20:Math.floor(rnd(i.lo,i.hi+1)),mh=(40+lvl*30+lvl*lvl*.15)*(boss?6:1),a=rnd(0,6.28),d=boss?0:rnd(40,i.r-70);return{isl:i,n:boss?i.boss:i.mob,lvl,x:i.x+Math.cos(a)*d,y:i.y+Math.sin(a)*d,hp:mh,mh,dmg:(6+lvl*1.2)*(boss?1.5:1),sp:boss?90:85,rng:boss?50:34,cd:1,rcd:3,flash:0,aggro:false,dead:false,rt:0,boss,s:boss?1.9:1}}
 /* ---------- COMBAT ---------- */
-function calcDmg(base,tool){const food=(S.foodBuffUntil&&Date.now()<S.foodBuffUntil)?1.1:1;const st=S.stats[tool?tool.stat:'melee']||0,m=tool?S.mast[tool.id]||0:0;const statScale=1+st/500+2.5*Math.pow(st/3000,2);const masteryScale=1+m/650+.45*Math.pow(Math.min(m,600)/400,2);return base*statScale*masteryScale*(P.haki?1.25:1)*(S.race==='Human'?1.1:1)*(P.form>0?FORMS[P.fid].dm:1)*(P.v4>0?1.5:1)*(1+(S.rv-1)*.08)*(1+accSum('dmg')/100)*(tool&&S.awk[tool.id]?1.5:1)*(1+Math.min(.2,(S.bounty+S.honor)/2500000))*food}
+function calcDmg(base,tool){base*=encDmgMult(tool);const food=(S.foodBuffUntil&&Date.now()<S.foodBuffUntil)?1.1:1;const st=S.stats[tool?tool.stat:'melee']||0,m=tool?S.mast[tool.id]||0:0;const statScale=1+st/500+2.5*Math.pow(st/3000,2);const masteryScale=1+m/650+.45*Math.pow(Math.min(m,600)/400,2);return base*statScale*masteryScale*(P.haki?1.25:1)*(S.race==='Human'?1.1:1)*(P.form>0?FORMS[P.fid].dm:1)*(P.v4>0?1.5:1)*(1+(S.rv-1)*.08)*(1+accSum('dmg')/100)*(tool&&S.awk[tool.id]?1.5:1)*(1+Math.min(.2,(S.bounty+S.honor)/2500000))*food}
 function dtxt(x,y,t,c){if(DT.length>60)DT.shift();DT.push({x,y,t,c,l:.9})}
 function addP(x,y,c,n,sp){for(let i=0;i<n&&PT.length<400;i++){const a=rnd(0,6.28),v=rnd(30,sp);PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5,c})}}
-function hit(e,d,tool,col){if(!P||!e||e.dead||safeZoneAt(P.x,P.y)||safeZoneAt(e.x,e.y))return false;const crit=Math.random()<.1;if(crit)d*=1.5;e.hp-=d;e.flash=.12;e.aggro=true;const a=Math.atan2(e.y-P.y,e.x-P.x);if(!e.boss){e.x+=Math.cos(a)*14;e.y+=Math.sin(a)*14}
+function hit(e,d,tool,col){if(!P||!e||e.dead||safeZoneAt(P.x,P.y)||safeZoneAt(e.x,e.y))return false;const crit=Math.random()<.1+encBonus(tool,'crit')/100;if(crit)d*=1.5;if(CHEAT.ohk)d=Math.max(d,(e.mh||1)*2);e.hp-=d;if(tool){const lk=encBonus(tool,'leech');if(lk>0)P.hp=Math.min(maxHP(),P.hp+Math.min(maxHP()*.05,d*lk/100))}e.flash=.12;e.aggro=true;const a=Math.atan2(e.y-P.y,e.x-P.x);if(!e.boss){e.x+=Math.cos(a)*14;e.y+=Math.sin(a)*14}
  dtxt(e.x,e.y-30,Math.floor(d),crit?'#ffd36b':(tool&&S.awk[tool.id]?'#c6f':col||'#fff'));fxHit(e.x,e.y,tool,col||'#fff');if(!NH)hs=.03;shk=Math.min(8,shk+(NH?1:3));combo++;comboT=2;sfx(180+Math.random()*60,.05);
  if(tool){S.mast[tool.id]=(S.mast[tool.id]||0)+(S.passes.mast?2:1);if(tool.id==='dragon')P.fury=Math.min(100,(P.fury||0)+3)}if(S.race==='Ghoul')P.hp=Math.min(maxHP(),P.hp+d*.03);if(e.hp<=0)kill(e);return true}
-function kill(e){if(!P||!e||e.dead||safeZoneAt(P.x,P.y)||safeZoneAt(e.x,e.y)){if(e){e.aggro=false;if(Number.isFinite(e.hp)&&e.hp<=0)e.hp=Math.max(1,e.mh||1)}return false}e.dead=true;e.rt=e.puzzleKey?0:(e.boss?600:180);if(e.puzzleKey==='mobLeader'){S.junglePuzzle.mobLeaderDefeated=true;S.junglePuzzle.saberExpertSpawned=true;spawnPuzzleBoss('jungle','Saber Expert',200,'saberExpert');toast('Mob Leader defeated! Saber Expert has appeared in the Jungle.')}else if(e.puzzleKey==='saberExpert'){S.junglePuzzle.saberExpertDefeated=true;if(!S.sw.includes('saber'))S.sw.push('saber');S.mast.saber=Math.max(125,S.mast.saber||0);toast('SABER UNLOCKED! Check your Sword Inventory.')}const xp=Math.floor((8+e.lvl*2.5)*(e.boss?30:1)*(Date.now()<S.xp2?2:1)),b=Math.floor(e.lvl*4*(e.boss?12:1)*moneyMult());
- S.exp+=xp;S.beli+=b;if(Math.random()<.25)S.frag+=Math.ceil(e.lvl/4);if(e.boss)S.frag+=1500;
- if(Math.random()<(e.boss?.9:.22)){const mat=MATERIALS[Math.floor(Math.random()*MATERIALS.length)];S.materials[mat.id]=(S.materials[mat.id]||0)+(e.boss?3:1);dtxt(e.x,e.y-64,'+'+(e.boss?3:1)+' '+mat.n,'#a8dded')}if(Math.random()<(e.boss?.22:.035)){const berry=BERRIES[Math.floor(Math.random()*BERRIES.length)];S.berries[berry.id]=(S.berries[berry.id]||0)+1;dtxt(e.x,e.y-82,'+1 '+berry.n,'#ffb7db')} S.kills[e.n]=(S.kills[e.n]||0)+1;onProgressKill(e);if(S.faction==='Pirates')S.bounty+=e.lvl*(e.boss?100:1);else S.honor+=e.lvl*(e.boss?100:1);
+function kill(e){if(!P||!e||e.dead||safeZoneAt(P.x,P.y)||safeZoneAt(e.x,e.y)){if(e){e.aggro=false;if(Number.isFinite(e.hp)&&e.hp<=0)e.hp=Math.max(1,e.mh||1)}return false}e.dead=true;e.rt=isTempEnemy(e)?0:(e.boss?600:180);if(e.puzzleKey==='mobLeader'){S.junglePuzzle.mobLeaderDefeated=true;S.junglePuzzle.saberExpertSpawned=true;spawnPuzzleBoss('jungle','Saber Expert',200,'saberExpert');toast('Mob Leader defeated! Saber Expert has appeared in the Jungle.')}else if(e.puzzleKey==='saberExpert'){S.junglePuzzle.saberExpertDefeated=true;if(!S.sw.includes('saber'))S.sw.push('saber');S.mast.saber=Math.max(125,S.mast.saber||0);toast('SABER UNLOCKED! Check your Sword Inventory.')}const xp=Math.floor((8+e.lvl*2.5)*(e.boss?30:1)*(Date.now()<S.xp2?2:1)),b=Math.floor(e.lvl*4*(e.boss?12:1)*moneyMult());
+ S.exp+=xp;S.beli+=b;if(Math.random()<.25)S.frag+=Math.ceil(e.lvl/4);if(e.boss&&!e.wanted)S.frag+=1500;
+ rollKillLoot(e); S.kills[e.n]=(S.kills[e.n]||0)+1;onProgressKill(e);if(S.faction==='Pirates')S.bounty+=e.lvl*(e.boss?100:1);else S.honor+=e.lvl*(e.boss?100:1);
  dtxt(e.x,e.y-50,'+'+fmt(xp)+' EXP',  '#8f8');addP(e.x,e.y,'#f66',14,220);
- if(e.boss){S.boss++;S.beli+=50000;S.bounty+=25000;S.rs+=10;toast(e.n+' defeated! +$50k +25k Bounty +10 R$');awardBossGear(e)}
+ if(e.boss&&!e.wanted){S.boss++;S.beli+=50000;S.bounty+=25000;S.rs+=10;toast(e.n+' defeated! +$50k +25k Bounty +10 R$');awardBossGear(e)}
  if(S.quest&&S.quest.isl===e.isl.id&&!S.quest.done){S.quest.have++;if(S.quest.have>=S.quest.need){S.quest.done=true;toast('Quest complete! Return to the Quest Giver.')}}
  while(S.exp>=needExp()&&S.lvl<3000){S.exp-=needExp();S.lvl++;S.pts+=3;P.hp=maxHP();toast('LEVEL UP! Lv.'+S.lvl+' (+3 stat points — press P)');sfx(660,.3,'sine',.07)}}
-function hurtP(d){if(!P||safeZoneAt(P.x,P.y)||P.inv>0)return;if(S.abil.inst&&P.instc>0){P.instc--;dtxt(P.x,P.y-40,'DODGE!','#4ff');sfx(900,.1,'sine');return}
+function hurtP(d){if(!P||safeZoneAt(P.x,P.y)||P.inv>0||CHEAT.god)return;if(S.abil.inst&&P.instc>0){P.instc--;dtxt(P.x,P.y-40,'DODGE!','#4ff');sfx(900,.1,'sine');return}
  d*=1-clamp(S.stats.def/(S.stats.def+600),0,.7);if(S.race==='Cyborg')d*=.9;if(P.v4>0)d*=.7;if(P.form>0&&FORMS[P.fid].dr)d*=FORMS[P.fid].dr;P.hp-=d;dtxt(P.x,P.y-40,Math.floor(d),'#f55');shk=Math.min(10,shk+4);sfx(120,.1,'sawtooth');if(P.hp<=0)die()}
 function die(){const h=IS[S.home]||IS.starter;S.beli=Math.floor(S.beli*.95);P.x=h.x;P.y=h.y+h.r*.82;P.hp=maxHP();P.en=maxEn();P.z=0;P.inv=3;fade=1;EN.forEach(e=>{e.aggro=false});toast('You died… respawned at '+h.n+' (-5% Beli)')}
 function useSkill(i){if(safeZoneAt(P.x,P.y)){if(!P.safeToast||P.safeToast<T){toast('Safe Zone: skills are disabled here.');P.safeToast=T+1.4}return}const t=curTool();if(!t){if(P.slot===2)toast('No fruit equipped');return}const sk=t.skills.find(q=>q.k===i);if(!sk)return;
  if((S.mast[t.id]||0)<sk.mast){toast(sk.n+' needs '+sk.mast+' Mastery');return}const key=t.id+i;if((P.cd[key]||0)>0||P.en<sk.en)return;
- P.en-=sk.en;P.cd[key]=sk.cd;const dmg=calcDmg(sk.base*t.tier,t),a=P.face,ca=Math.cos(a),sa=Math.sin(a);sfx(420,.15,'sawtooth');toast(sk.n);
+ P.en-=sk.en;P.cd[key]=sk.cd;encSkill(t,sk,key);const dmg=calcDmg(sk.base*t.tier,t),a=P.face,ca=Math.cos(a),sa=Math.sin(a);sfx(420,.15,'sawtooth');toast(sk.n);
  AB.push({t:'skillFX',x:P.x+ca*20,y:P.y+sa*20,a,item:t.id,type:t.type,kind:sk.kind,skill:sk.n,index:i,life:t.type==='sword'?1.05:t.type==='fruit'?1.18:.9,max:t.type==='sword'?1.05:t.type==='fruit'?1.18:.9,col:t.c2||t.c});if(AB.length>55)AB.splice(0,AB.length-55);
  if(NEWK.includes(sk.kind))return cast(sk.kind,sk,t,dmg);
  if(sk.kind==='proj')PR.push({x:P.x+ca*20,y:P.y+sa*20,vx:ca*560,vy:sa*560,r:sk.base>=100?30:20,dmg,life:1.2,col:t.c,tool:t,pierce:i>0,sh:['orb','spear','bolt','star'][hh(sk.n)%4]});
@@ -1661,7 +1383,7 @@ function useSkill(i){if(safeZoneAt(P.x,P.y)){if(!P.safeToast||P.safeToast<T){toa
 function v4(){if(safeZoneAt(P.x,P.y))return toast('Safe Zone: leave the protected area to awaken V4.');if(S.rv<4)return toast('Race V4 not unlocked (see the Alchemist)');if((P.cd.y||0)>0)return toast('V4 on cooldown');P.v4=20;P.cd.y=70;CUT.start('fruit',2,{c:'#ffe84a',t:'RACE V4 AWAKENED: '+S.race.toUpperCase()})}
 function toggleTargetLock(){if(targetLock&&!targetLock.dead){targetLock=null;toast('Target lock released');return}let best=null,bd=850;for(const e of EN){if(e.dead)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;best=e}}targetLock=best;if(best){P.face=Math.atan2(best.y-P.y,best.x-P.x);toast((best.boss?'BOSS LOCKED: ':'TARGET LOCKED: ')+best.n)}else toast('No target nearby');}
 function flash(){if(safeZoneAt(P.x,P.y))return toast('Safe Zone: Flash Step is disabled here.');if(!S.abil.flash||(P.cd.r||0)>0)return;const d=Math.min(240,Math.hypot(mouse.wx-P.x,mouse.wy-P.y));addP(P.x,P.y,'#9ef',12,200);P.x+=Math.cos(P.face)*d;P.y+=Math.sin(P.face)*d;P.cd.r=20;addP(P.x,P.y,'#9ef',12,200);sfx(700,.12,'sine')}
-function geppo(){if(!S.abil.geppo||P.airJ>=10)return;P.vz=360;P.airJ++;addP(P.x,P.y,'#fff',6,90);sfx(500,.06,'sine')}
+function geppo(){if(!CHEAT.jumps&&(!S.abil.geppo||P.airJ>=10))return;P.vz=360;P.airJ++;addP(P.x,P.y,'#fff',6,90);sfx(500,.06,'sine')}
 /* ---------- INTERACTION ---------- */
 function interact(){
  if(FISHING.active){if(FISHING.phase==='bite')reelFishing();else cancelFishing('Fishing cancelled.');return}
@@ -1695,9 +1417,9 @@ function talk(n){portrait=n;const i=IS[n.isl];
  if(n.t==='dealer')return dealer();if(n.t==='zioles')return gacha()}
 
 const GEAR_ROUTE_TEXT={
- sword:{midnight:'Collect 100 Ectoplasm and craft at the Blacksmith.',saishi:'Defeat 10 bosses, then craft with Beli, Fragments and Scrap Metal.',sharksaw:'Defeat The Saw in Pirate Village. Boss drops use a pity counter.',gravblade:'Defeat Fajita in Green Zone.',rengoku:'Defeat Ice Admiral in Ice Castle for a chance at Rengoku.',canvander:'Defeat Beautiful Pirate at Usoap’s Island.',acidum:'Clear the Factory Raid for a chance at Acidum Rifle.',bisento:'Greybeard — Marine Fortress boss drop.',saber:'Complete the Jungle Saber puzzle and defeat Saber Expert.',dtrident:'Defeat Tide Keeper.',gravblade:'Defeat Fajita at Green Zone.',midnight:'Collect 100 Ectoplasm and craft through the relevant source.',rengoku:'Find the Hidden Key in the Ice Castle route.',koko:'Defeat Order in the Hot and Cold laboratory.',saishi:'Find the Legendary Sword Dealer; this is not a normal shop item.',ttk:'Collect Saishi, Oroshi and Shisui, then complete the Triple Katana trial.',buddy:'Cake Queen boss drop.',canvander:'Defeat Beautiful Pirate.',spikey:'Dough King boss drop.',cdk:'Complete the Yama and Tushita trials, then craft at the Blacksmith.',foxlamp:'Collect 25 Azure Embers and craft at the Blacksmith.',sanchor:'Defeat Terrorshark and collect its rare materials.',dheart:'Complete the Dragon Dojo Red Belt trial, then craft.',dogblade:'Redeem the DOG_BLADE promo code.'},
- gun:{bizarre:'Collect 250 Ectoplasm, then craft at the Blacksmith.',acidum:'Factory Raid reward.',bizarre:'Collect 250 Ectoplasm and claim through the specialist route.',kabucha:'Exchange 1,500 Fragments with the proper dealer.',serpent:'Defeat Island Empress.',dstorm:'Complete the Dragon Dojo Red Belt trial, then craft.',sguitar:'Complete the Haunted Castle Soul Guitar puzzle and craft.'},
- style:{superhuman:'Master Combat, Dark Step, Electric and Water Kung Fu to 300, then craft.',deathstep:'Master Dark Step to 400 and bring Ectoplasm and Demonic Wisps.',sharkman:'Master Water Kung Fu to 400 and bring Fish Tails and Mystic Droplets.',eclaw:'Master Electric to 400 and bring Angel Wings and Scrap Metal.',dtalon:'Master Dragon Breath to 400 and bring Demonic Wisps and Magma Ore.',dbreath:'Exchange 1,500 Fragments with the style teacher.',superhuman:'Master Combat, Dark Step, Electric and Water Kung Fu, then claim the advanced style.',deathstep:'Complete the Death Step trial and material recipe.',sharkman:'Complete the Sharkman trial and material recipe.',eclaw:'Complete the Electric Claw trial and material recipe.',dtalon:'Complete the Dragon Talon trial and material recipe.',godhuman:'Master the advanced styles and complete the Godhuman material recipe.',sanguine:'Obtain the Leviathan Heart and complete the Sanguine Art recipe.'}
+ sword:{midnight:'Collect 100 Ectoplasm and craft at the Blacksmith.',saishi:'Defeat 10 bosses, then craft with Beli, Fragments and Scrap Metal.',sharksaw:'Defeat The Saw in Pirate Village. Boss drops use a pity counter.',gravblade:'Defeat Fajita in Green Zone.',rengoku:'Defeat Ice Admiral in Ice Castle for a chance at Rengoku.',canvander:'Defeat Beautiful Pirate at Usoap’s Island.',acidum:'Clear the Factory Raid for a chance at Acidum Rifle.',bisento:'Greybeard — Marine Fortress boss drop.',saber:'Complete the Jungle Saber puzzle and defeat Saber Expert.',dtrident:'Defeat Tide Keeper.',koko:'Defeat Order in the Hot and Cold laboratory.',ttk:'Collect Saishi, Oroshi and Shisui, then complete the Triple Katana trial.',buddy:'Cake Queen boss drop.',spikey:'Dough King boss drop.',cdk:'Complete the Yama and Tushita trials, then craft at the Blacksmith.',foxlamp:'Collect 25 Azure Embers and craft at the Blacksmith.',sanchor:'Defeat Terrorshark and collect its rare materials.',dheart:'Complete the Dragon Dojo Red Belt trial, then craft.',dogblade:'Redeem the DOG_BLADE promo code.'},
+ gun:{bizarre:'Collect 250 Ectoplasm, then craft at the Blacksmith.',acidum:'Factory Raid reward.',kabucha:'Exchange 1,500 Fragments with the proper dealer.',serpent:'Defeat Island Empress.',dstorm:'Complete the Dragon Dojo Red Belt trial, then craft.',sguitar:'Complete the Haunted Castle Soul Guitar puzzle and craft.'},
+ style:{superhuman:'Master Combat, Dark Step, Electric and Water Kung Fu to 300, then craft.',deathstep:'Master Dark Step to 400 and bring Ectoplasm and Demonic Wisps.',sharkman:'Master Water Kung Fu to 400 and bring Fish Tails and Mystic Droplets.',eclaw:'Master Electric to 400 and bring Angel Wings and Scrap Metal.',dtalon:'Master Dragon Breath to 400 and bring Demonic Wisps and Magma Ore.',dbreath:'Exchange 1,500 Fragments with the style teacher.',godhuman:'Master the advanced styles and complete the Godhuman material recipe.',sanguine:'Obtain the Leviathan Heart and complete the Sanguine Art recipe.'}
 };
 function gearRoute(type,q){
  if(DIRECT_SHOP_GEAR[type]?.has(q.id))return{kind:'shop',label:'Dealer purchase'};
@@ -1809,9 +1531,9 @@ function gacha(){const cost=Math.floor(25000+150*(S.lvl-1)),ready=Date.now()>=S.
 function statsPanel(){panel('Stats — '+S.pts+' points',b=>{['melee','def','sword','gun','fruit'].forEach(k=>{const r=el('div',null,'row');r.append(el('span',k.toUpperCase()+': '+S.stats[k]+' / 3000'));const d=el('span');[1,10,100].forEach(n=>d.append(B('+'+n,()=>{const a=Math.min(n,S.pts,3000-S.stats[k]);S.stats[k]+=a;S.pts-=a;P.hp=Math.min(P.hp,maxHP());statsPanel()},S.pts<1||S.stats[k]>=3000)));r.append(d);b.append(r)});b.append(el('p','Max HP '+Math.floor(maxHP())+' · Max Energy '+maxEn()+' · Race '+S.race+' ('+RACES[S.race]+')','p'))})}
 let INV_TAB='fruits',INV_QUERY='';
 function invPanel(tab=INV_TAB){INV_TAB=tab;panel('Inventory & Storage',b=>{
- const total=(S.fr.length)+(S.sw.length)+(S.gn.length)+(S.st.length)+(S.accs||[]).length+Object.values(S.scrolls||{}).reduce((a,n)=>a+n,0);
+ const total=(S.fr.length)+(S.sw.length)+(S.gn.length)+(S.st.length)+(S.accs||[]).length;
  const summary=el('div',null,'row');summary.style.cssText='display:flex;flex-wrap:wrap;gap:10px;justify-content:space-around';summary.append(el('span','ITEM COLLECTION  '+total),el('span','STORED FRUITS  '+Object.values(S.fruitStorage||{}).reduce((a,n)=>a+n,0)),el('span','MATERIAL TYPES  '+Object.keys(S.materials||{}).filter(k=>S.materials[k]>0).length));b.append(summary);
- const tabs=[['fruits','Fruits'],['swords','Swords'],['guns','Guns'],['styles','Fighting Styles'],['accessories','Accessories'],['materials','Materials'],['berries','Berries'],['fish','Fish'],['boats','Boats'],['rods','Fishing Rods'],['scrolls','Scrolls & Enchants']];
+ const tabs=[['fruits','Fruits'],['swords','Swords'],['guns','Guns'],['styles','Fighting Styles'],['accessories','Accessories'],['materials','Materials'],['berries','Berries'],['fish','Fish'],['boats','Boats'],['rods','Fishing Rods']];
  const bar=el('div');bar.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 12px';tabs.forEach(([id,label])=>{const bt=B(label,()=>invPanel(id));bt.style.cssText+=(INV_TAB===id?'background:linear-gradient(180deg,#f3d17d,#b47d35);color:#102033;border-color:#ffe5a0;':'')+'padding:7px 10px;font-size:12px';bar.append(bt)});b.append(bar);
  const search=el('input');search.type='search';search.placeholder='Search this inventory…';search.value=INV_QUERY;search.style.cssText='box-sizing:border-box;width:100%;padding:11px;border:1px solid rgba(130,194,218,.4);border-radius:10px;background:#071a2b;color:#fff;margin:0 0 10px';search.addEventListener('input',()=>{INV_QUERY=search.value;const pos=search.selectionStart;invPanel(INV_TAB);const q=ov.querySelector('input[type=search]');if(q){q.focus();q.setSelectionRange(pos,pos)}});b.append(search);
  const match=(name)=>!INV_QUERY||name.toLowerCase().includes(INV_QUERY.toLowerCase());
@@ -1820,8 +1542,6 @@ function invPanel(tab=INV_TAB){INV_TAB=tab;panel('Inventory & Storage',b=>{
   const stored=Object.entries(S.fruitStorage||{}).filter(([id,n])=>n>0&&FRUITS.some(f=>f.id===id)&&match((FRUITS.find(f=>f.id===id)||{}).n||id));
   if(!stored.length)b.append(el('p','Your fruit storage is empty. Buy from the Blox Fruit Dealer or roll Zioles.','p'));
   stored.forEach(([id,n])=>{const f=FRUITS.find(q=>q.id===id),label=el('span');label.append(fruitLabel(f,' · Stored ×'+n+' · Mastery '+Math.floor(S.mast[id]||0)+' · '+(FRUIT_M1[id]?'Special M1':'No fruit M1')));const actions=el('span');actions.style.cssText='display:flex;gap:5px;flex-wrap:wrap';actions.append(B('Eat / Equip',()=>equip(id)),B('Drop 1',()=>dropStoredFruit(id)));row(b,label,actions)});
-  b.append(el('p','FRUIT CODEX · '+FRUITS.length+' CURRENT FRUITS','p'));
-  FRUITS.filter(f=>match(f.n)).forEach(f=>{const count=S.fruitStorage[f.id]||0,active=S.eq.fruit===f.id;row(b,fruitLabel(f,' · $'+fmt(f.p)+' · '+(active?'ACTIVE':count?'Stored ×'+count:'Not owned')))});
  }else if(['swords','guns','styles'].includes(INV_TAB)){
   const conf={swords:{own:'sw',list:SWORDS,key:'sword',type:'sword',name:'sword'},guns:{own:'gn',list:GUNS,key:'gun',type:'gun',name:'gun'},styles:{own:'st',list:STYLES,key:'style',type:'style',name:'style'}}[INV_TAB];
   const owned=conf.list.filter(q=>S[conf.own].includes(q.id)&&match(q.n));if(!owned.length)b.append(el('p','Nothing stored in this category yet. Visit the relevant dealer to buy equipment.','p'));
@@ -1838,26 +1558,9 @@ function invPanel(tab=INV_TAB){INV_TAB=tab;panel('Inventory & Storage',b=>{
  }else if(INV_TAB==='boats'){
   BOATS.filter(q=>(S.boats||[]).includes(q.id)&&match(q.n)).forEach(q=>row(b,q.n+(S.boat===q.id?' · ACTIVE BOAT':''),B(S.boat===q.id?'Active':'Select',()=>{S.boat=q.id;save();invPanel('boats')},S.boat===q.id)));if(!(S.boats||[]).length)b.append(el('p','No boats owned yet. Visit a Boat Dealer.','p'));
  }else if(INV_TAB==='rods'){
-  RODS.filter(q=>(S.rods||[]).includes(q.id)&&match(q.n)).forEach(q=>{const ench=rodEnchantText(q.id),d=rodEnchantState(q.id),color=d.special?(ROD_SPECIALS.find(x=>x.id===d.special.id)?.c||'#9be6ff'):'#86cbdc';const label=el('span',q.n+' · '+ench);label.style.cssText='color:'+color+';font-weight:700';row(b,label,B(S.rod===q.id?'Selected':'Select',()=>{S.rod=q.id;save();invPanel('rods')},S.rod===q.id))});if(!(S.rods||[]).length)b.append(el('p','No fishing rods yet. Visit a Fisherman.','p'));
- }else if(INV_TAB==='scrolls'){
-  b.append(el('p','These scrolls enchant fishing rods only. Each use consumes one scroll, applies up to its listed number of random levels, and saves the result separately for the selected rod.','p'));
-  const selected=RODS.find(r=>r.id===S.rod&&S.rods.includes(r.id)),capacity=selected?rodEnchantCapacity(selected.id):0;
-  row(b,'Selected fishing rod',selected?selected.n:'None owned');
-  if(selected)row(b,'Ordinary enchantment levels remaining',String(capacity)+' levels available');
-  RODS.filter(r=>S.rods.includes(r.id)).forEach(r=>row(b,r.n+' · '+rodEnchantText(r.id),B(S.rod===r.id?'Selected':'Select',()=>{S.rod=r.id;save();invPanel('scrolls')},S.rod===r.id)));
-  b.append(el('p','YOUR SCROLLS','p'));
-  ROD_SCROLLS.forEach(q=>{const count=(S.scrolls[q.id]||0),useCount=Math.min(q.levels,capacity),usable=!!selected&&count>0&&capacity>0;row(b,q.n+' × '+count+' · up to '+q.levels+' levels',B(usable?'Apply up to '+useCount+' Lv.':'Use unavailable',()=>useRodScroll(q.id),!usable))});
-  if(selected&&capacity===0)b.append(el('p','This rod has reached all ordinary enchantment caps. Select another rod to apply more scroll levels.','p'));
-  b.append(el('p','CRAFT SCROLLS · 10 of a tier unlocks the next tier','p'));
-  ROD_SCROLLS.forEach((q,i)=>{const prev=i?ROD_SCROLLS[i-1]:null,locked=!!(prev&&(S.scrollCrafted[prev.id]||0)<10),recipe=Object.entries(q.recipe).map(([id,n])=>n+' '+(MATERIALS.find(m=>m.id===id)?.n||id)).join(' + '),enough=Object.entries(q.recipe).every(([id,n])=>(S.materials[id]||0)>=n);row(b,q.n+' · '+recipe+(locked?' · LOCKED ('+(S.scrollCrafted[prev.id]||0)+'/10 '+prev.n+'s)':''),B('Craft',()=>craftRodScroll(q.id),locked||!enough))});
-  const d=rodEnchantState(S.rod);b.append(el('p','ACTIVE ROD ENCHANTMENTS','p'));
-  const active=ROD_ENCHANTMENTS.filter(e=>(d.normal[e.id]||0)>0);if(!active.length)b.append(el('p','No ordinary fishing-rod enchantments yet. Use a scroll to roll them.','p'));
-  active.forEach(e=>{const label=el('span',e.n+' · Lv.'+d.normal[e.id]+' — '+e.desc);label.style.cssText='color:'+e.c;row(b,label)});
-  if(d.special){const q=ROD_SPECIALS.find(x=>x.id===d.special.id);if(q){const label=el('span',q.n+' — '+q.desc);label.style.cssText='font-weight:700;color:'+q.c;row(b,label)}}
-  row(b,'Bait stock · '+(S.bait||0),B('Craft 5 Bait · 1 Fish Tail',craftFishingBait,(S.materials.fishtail||0)<1));
-  b.append(el('p','Blessing chance follows the published 3% Legendary / 10% Mythical rates. The curse chance is an openly labeled prototype estimate because an exact rate is not established. In solo mode, Experience Sharing becomes extra local fishing EXP.','p'));
+  RODS.filter(q=>(S.rods||[]).includes(q.id)&&match(q.n)).forEach(q=>row(b,q.n+(S.rod===q.id?' · SELECTED':''),B(S.rod===q.id?'Selected':'Select',()=>{S.rod=q.id;save();invPanel('rods')},S.rod===q.id)));if(!(S.rods||[]).length)b.append(el('p','No fishing rods owned yet. Visit a Fisherman.','p'));
  }
- b.append(el('p','Storage is persistent in this save slot. Eating a stored fruit consumes one physical copy and replaces your active fruit power.','p'));
+ b.append(el('p','Storage is persistent in this save slot. Equipping a sword, gun or fighting style does not delete it. Eating a stored fruit consumes one physical copy and replaces your active fruit power.','p'));
 })}
 
 /* ---------- GRAND LINE SYSTEMS: SOLO CAMPAIGN FEATURES ---------- */
@@ -1920,7 +1623,7 @@ function npcAlmanacPanel(){panel('Grand Line Almanac · Island Contacts',b=>{
 })}
 function specialNpcPanel(n){
  const actionMap={'Bartilo':()=>bartiloPanel(n),'Trevor':()=>trevorPanel(n),
-  'Blacksmith':()=>craftingPanel(),'Title Specialist':()=>titlesPanel(),'Event Merchant':()=>eventsPanel(),'Elite Hunter':()=>wantedPanel(),'Player Hunter':()=>wantedPanel(),'Dojo Trainer':()=>dojoPanel(),'Dragon Talon Sage':()=>dojoPanel(),'Ancient Monk':()=>raceTrialsPanel(),'Shark Hunter':()=>fishingPanel(n),'Fossil Expert':()=>craftingPanel(),'Kitsune Shrine':()=>eventsPanel(),'Gravestone':()=>craftingPanel(),'Mysterious Scientist':()=>awkPanel(n),'Tiki Elder':()=>eventsPanel(),'Master Chef':()=>fishingPanel(n),'Navigator':()=>mapPanel(),'Luxury Boat Dealer':()=>talk({...n,t:'ship'}),'Bartilo':()=>talk({...n,t:'quest'}),'Trevor':()=>craftingPanel(),'King Red Head':()=>talk({...n,t:'captain'}),'Barista Cousin':()=>{
+  'Blacksmith':()=>craftingPanel(),'Title Specialist':()=>titlesPanel(),'Event Merchant':()=>eventsPanel(),'Elite Hunter':()=>wantedPanel(),'Player Hunter':()=>wantedPanel(),'Dojo Trainer':()=>dojoPanel(),'Dragon Talon Sage':()=>sagePanel(),'Ancient Monk':()=>raceTrialsPanel(),'Shark Hunter':()=>fishingPanel(n),'Fossil Expert':()=>craftingPanel(),'Kitsune Shrine':()=>eventsPanel(),'Gravestone':()=>craftingPanel(),'Mysterious Scientist':()=>awkPanel(n),'Tiki Elder':()=>eventsPanel(),'Master Chef':()=>fishingPanel(n),'Navigator':()=>mapPanel(),'Luxury Boat Dealer':()=>talk({...n,t:'ship'}),'King Red Head':()=>talk({...n,t:'captain'}),'Barista Cousin':()=>{
     panel('Barista Cousin · Sea Coffee',b=>{b.append(el('p','A strong cup before a long voyage. The blend restores your focus and steadies your energy.','p'));row(b,'Sea Coffee · $12,000');b.append(B('Order Coffee',()=>{if(S.beli<12000)return toast('Need $12,000.');S.beli-=12000;P.en=maxEn();S.foodBuffUntil=Date.now()+300000;S.foodBuff={n:'Sea Coffee',en:1.12};save();toast('Sea Coffee buff active for five minutes.');closeUI()},S.beli<12000))})
   },
   'Plokster':()=>panel('Plokster · Material Exchange',b=>{b.append(el('p','I exchange spare fragments for crafting materials.','p'));row(b,'500 Fragments → 5 Scrap Metal',B('Exchange',()=>{if(S.frag<500)return toast('Need 500 fragments.');S.frag-=500;S.materials.scrap=(S.materials.scrap||0)+5;save();toast('Received 5 Scrap Metal.');closeUI()},S.frag<500))}),
@@ -1986,7 +1689,7 @@ function dailyPanel(){panel('Daily Login Rewards',b=>{
  b.append(el('p','Return each day to build a seven-day reward streak. Rewards belong to this save slot.','p'));
  const rewards=[['Beli',2500],['Fragments',100],['Materials',2],['Beli',12000],['Fragments',500],['Berry',1],['Zioles Spin',1]];
  rewards.forEach((r,i)=>row(b,'DAY '+(i+1)+' · '+r[0]+' · '+r[1],el('span',i<streak?'✓ CLAIMED':i===streak?'TODAY':'LOCKED')));
- b.append(B(claimed?'Already Claimed Today':'Claim Day '+(streak+1),()=>{if(S.dailyClaimDate===today)return toast('Daily reward already claimed.');S.dailyStreak=streak%7+1;S.dailyClaimDate=today;const day=S.dailyStreak; if(day===1)S.beli+=2500;else if(day===2)S.frag+=100;else if(day===3){const m=MATERIALS[Math.floor(Math.random()*MATERIALS.length)];S.materials[m.id]=(S.materials[m.id]||0)+2;}else if(day===4)S.beli+=12000;else if(day===5)S.frag+=500;else if(day===6){const q=BERRIES[Math.floor(Math.random()*BERRIES.length)];S.berries[q.id]=(S.berries[q.id]||0)+1;}else S.gacha=0;save();toast('Day '+day+' daily reward claimed!');dailyPanel()},claimed));
+ b.append(B(claimed?'Already Claimed Today':'Claim Day '+(streak+1),()=>{if(S.dailyClaimDate===today)return toast('Daily reward already claimed.');S.dailyStreak=streak%7+1;S.dailyClaimDate=today;const day=S.dailyStreak; if(day===1)S.beli+=2500;else if(day===2)S.frag+=100;else if(day===3){S.materials.foolsgold=(S.materials.foolsgold||0)+2;}else if(day===4)S.beli+=12000;else if(day===5)S.frag+=500;else if(day===6){const q=BERRIES[Math.floor(Math.random()*BERRIES.length)];S.berries[q.id]=(S.berries[q.id]||0)+1;}else S.gacha=0;save();toast('Day '+day+' daily reward claimed!');dailyPanel()},claimed));
 })}
 function dojoPanel(){panel('Hydra Dragon Dojo · Belt Trials',b=>{
  const d=S.dojo||{belt:0,kills:0},next=DOJO_BELTS[Math.min(7,d.belt)],complete=d.belt>=8;
@@ -2063,22 +1766,22 @@ function redeemMaxLoadCode(raw){
  S.boss=Math.max(S.boss||0,999);S.streak=7;S.gacha=0;
  const names=new Set();ISLANDS.forEach(i=>{names.add(i.mob);if(i.boss)names.add(i.boss)});S.kills=S.kills||{};names.forEach(n=>S.kills[n]=Math.max(S.kills[n]||0,999));
  S.codex=S.codex||{};[...FRUITS,...SWORDS,...GUNS,...STYLES].forEach(w=>S.codex[w.id]=1);
- S.codes=S.codes||[];S.codes.push(code);
+ S.codes=S.codes||[];S.codes.push(code);S.mod=normMod(S.mod);S.mod.maxed=true;
  if(P){P.x=IS.town.x;P.y=IS.town.y+45;P.z=0;P.vz=0;P.hp=maxHP();P.en=maxEn();P.form=0;P.v4=0;P.fury=100;P.inv=2;P.slot=1;P.cd={};P.m1cd=0}
  save();toast('MAX SAVE LOADED — Lv.3000, all gear, 600 mastery and every stat maxed.');return true;
 }
 function controlPanel(){panel('Controls & Combat Guide',b=>{
- const lines=[['W A S D / Arrows','Move'],['Shift','Sprint (uses energy)'],['Mouse / Target Lock','Aim / Tab locks nearest enemy · click Jungle switches'],['Left Click','Basic attack (M1)'],['Z X C V F','Equipped weapon skills'],['Space','Geppo / air jump'],['R','Flash Step'],['B / K / Y','Aura / Instinct / Race V4'],['E','Talk / interact · reel fishing · dock boat'],['M / N / I / P / J','Map / Codex / Inventory / Stats / Grand Line Systems'],['Esc','Open menu']];
+ const lines=[['W A S D / Arrows','Move'],['Shift','Sprint (uses energy)'],['Mouse / Target Lock','Aim / Tab locks nearest enemy · click Jungle switches'],['Left Click','Basic attack (M1)'],['Z X C V F','Equipped weapon skills'],['Space','Geppo / air jump'],['R','Flash Step'],['B / K / Y','Aura / Instinct / Race V4'],['E','Talk / interact · reel fishing · dock boat'],['M / N / I / P / J','Map / Codex / Inventory / Stats / Grand Line Systems'],['` / F2','Cheat Console (tags the save as cheated)'],['Esc','Open menu']];
  lines.forEach(([k,v])=>row(b,k+' — '+v));b.append(el('p','Tip: only certain fruits have a basic M1. If a fruit does not, use its skill set or switch to a sword, gun, or fighting style. Lock-on is optional and can be released with Tab.','p'))
 })}
 function settingsPanel(){panel('Voyage Settings',b=>{
  const toggle=(label,key,storage)=>row(b,label,B(OPT[key]?'ON':'OFF',()=>{OPT[key]=!OPT[key];store.set(storage,OPT[key]?'1':'0');settingsPanel()}));
  toggle('Screen Shake','shake','bs_opt_shake');toggle('Damage Numbers','damageNumbers','bs_opt_numbers');toggle('Day / Night Lighting','dayNight','bs_opt_daynight');toggle('Combat Hints','combatHints','bs_opt_hints');
- row(b,'Performance Mode',B(fast?'ON':'OFF',()=>{fast=!fast;settingsPanel()}));row(b,'Background Music',B(MUS.on?'ON':'OFF',()=>{musToggle();settingsPanel()}));
+ row(b,'Performance Mode',B(fast?'ON':'OFF',()=>{fast=!fast;settingsPanel()}));row(b,'Background Music',B(MUS.on?'ON':'OFF',()=>{musToggle();settingsPanel()}));modSettingsRow(b);
  b.append(el('p','Screen shake and damage numbers can be disabled independently. Day/night is cosmetic and does not change enemy strength or shop stock.','p'),B('Controls & Combat Guide',controlPanel),B('Grand Line Systems',featureHub));
 })}
 function menu(){panel('Voyage Menu',b=>{
- b.append(B('Account & Cloud Save',pfAccountPanel),B('Save Now',()=>{save();toast('Saved to slot '+slot)}),B('Grand Line Systems',featureHub),B('Settings',settingsPanel),B('Controls & Combat Guide',controlPanel),B('Fast Mode: '+(fast?'ON':'OFF'),()=>{fast=!fast;menu()}),B('Read Lore',()=>story(0,()=>story(1,()=>story(2,closeUI)))),B('Export Save',()=>{save();panel('Export Save',x=>{const t=el('textarea');t.value=enc(S);x.append(t)})}),B('Import Save',()=>panel('Import Save',x=>{const t=el('textarea');x.append(t,B('Load',()=>{try{S=normalizeSave((dec(t.value.trim())||bad()));store.set('bs_slot_'+slot,enc(S));enterWorld(false)}catch(e){toast('Invalid save')}}))})),B('Quit to Title',()=>{save();boot()}));
+ b.append(B('Save Now',()=>{save();toast('Saved to slot '+slot)}),B('Grand Line Systems',featureHub),B('Settings',settingsPanel),B('Cheat Console (F2)',openCheats),B('Admin Panel',()=>adminGate()),B('Controls & Combat Guide',controlPanel),B('Fast Mode: '+(fast?'ON':'OFF'),()=>{fast=!fast;menu()}),B('Read Lore',()=>story(0,()=>story(1,()=>story(2,closeUI)))),B('Export Save',()=>{save();panel('Export Save',x=>{const t=el('textarea');t.value=enc(S);x.append(t)})}),B('Import Save',()=>panel('Import Save',x=>{const t=el('textarea');x.append(t,B('Load',()=>importSave(t.value)))})),B('Quit to Title',()=>{save();boot()}));
  const codeWrap=el('div',null,'row');codeWrap.style.cssText='display:block;padding:12px;margin-top:12px;border:1px solid rgba(255,210,120,.32)';
  codeWrap.append(el('strong','MAX SAVE LOAD CODE'));
  codeWrap.append(el('p','Max load code: GRANDLINE-3000-MAX. One redemption per save slot. Unlocks level 3000, all five stats at 3000, all fruits and equipment, 600 mastery, race V4, awakenings, accessories and large amounts of in-game currency. R$ is fictional prototype currency.','p'));
@@ -2090,10 +1793,10 @@ function menu(){panel('Voyage Menu',b=>{
 /* ---------- INPUT ---------- */
 function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d}
 addEventListener('resize',resize);addEventListener('blur',()=>{for(const k in keys)keys[k]=false;mouse.down=false;save()});document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright','tab'].includes(k)&&!(e.target&&e.target.tagName==='TEXTAREA'))e.preventDefault();if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;keys[k]=true;if(e.repeat||mode!=='play')return;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright','tab'].includes(k)&&!(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)))e.preventDefault();if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;keys[k]=true;if(e.repeat||mode!=='play')return;
  if(CUT.active){if(k==='escape')CUT.skip();return}
  if(uiOpen){if(k==='escape'&&canClose)closeUI();return}
- const m={z:()=>useSkill(0),x:()=>useSkill(1),c:()=>useSkill(2),' ':geppo,r:flash,e:interact,n:codex,m:mapPanel,i:invPanel,p:statsPanel,tab:toggleTargetLock,o:settingsPanel,j:featureHub,escape:menu,'1':()=>P.slot=1,'2':()=>P.slot=2,'3':()=>P.slot=3,'4':()=>P.slot=4,v:()=>useSkill(3),f:()=>useSkill(4),y:v4,
+ const m={z:()=>useSkill(0),x:()=>useSkill(1),c:()=>useSkill(2),' ':geppo,r:flash,e:interact,n:codex,m:mapPanel,i:invPanel,p:statsPanel,tab:toggleTargetLock,o:settingsPanel,j:featureHub,'`':openCheats,'~':openCheats,f2:openCheats,escape:menu,'1':()=>P.slot=1,'2':()=>P.slot=2,'3':()=>P.slot=3,'4':()=>P.slot=4,v:()=>useSkill(3),f:()=>useSkill(4),y:v4,
   b:()=>{if(S.abil.aura)P.haki=!P.haki},g:()=>{if(BOAT_STATE.active&&BOAT_STATE.hp<BOAT_STATE.maxHp&&S.beli>=1000){S.beli-=1000;BOAT_STATE.hp=Math.min(BOAT_STATE.maxHp,BOAT_STATE.hp+60);toast('Boat repaired +60 hull.');save()}},k:()=>{if(S.abil.inst&&(P.cd.k||0)<=0){P.instc=8;P.cd.k=20;toast('Instinct active: 8 dodges')}}};if(m[k])m[k]()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 cv.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});cv.addEventListener('mousedown',e=>{mouse.x=e.clientX;mouse.y=e.clientY;if(mode==='play'&&!uiOpen&&!CUT.active){if(FISHING.active){if(FISHING.phase==='bite')reelFishing();return}for(const h of HB)if(e.clientX>=h.x&&e.clientX<=h.x+h.w&&e.clientY>=h.y&&e.clientY<=h.y+h.h){h.fn();return}const wx=e.clientX-W/2+cam.x,wy=e.clientY-H/2+cam.y;if(clickJungleButton(wx,wy))return;for(const n of NPCS)if(Math.hypot(n.x-wx,n.y-wy)<36&&Math.hypot(n.x-P.x,n.y-P.y)<160){talk(n);return}}mouse.down=true});addEventListener('mouseup',()=>{mouse.down=false});
@@ -2101,11 +1804,11 @@ cv.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});cv.add
 function update(dt){T+=dt;if(S.droppedFruits&&S.droppedFruits.length){const before=S.droppedFruits.length;S.droppedFruits=S.droppedFruits.filter(q=>q.expires>Date.now());if(S.droppedFruits.length!==before)save()}if(targetLock&&(targetLock.dead||!EN.includes(targetLock)))targetLock=null;const tp=$('touchpad');if(tp)tp.style.visibility=mode==='play'&&!uiOpen&&!CUT.active?'visible':'hidden';const side=$('hb');if(side)side.style.display=mode==='play'&&!CUT.active?'flex':'none';musSet(mode!=='play'?'title':CUT.active&&CUT.type==='intro'?'intro':EN.some(e=>!e.dead&&e.aggro)?'battle':P.y>WH2?'sea3':P.y>WH1?'sea2':'sea1');if(mode!=='play'){cam.x=IS.starter.x+Math.sin(T*.1)*520;cam.y=IS.starter.y-120;return}
  shk*=Math.pow(.01,dt);fade=Math.max(0,fade-dt);TOAST.l-=dt;
  if(CUT.active){CUT.update(dt);if(CUT.type==='dragon')shk=6;return}if(uiOpen)return;if(hs>0){hs-=dt;return}
- S.t+=dt;updateTerritoryCapture(dt);S.rsAcc+=dt;if(S.rsAcc>=60){S.rsAcc-=60;S.rs++}
+ S.t+=dt;modTick(dt);cheatTick(dt);worldTick(dt);updateTerritoryCapture(dt);S.rsAcc+=dt;if(S.rsAcc>=60){S.rsAcc-=60;S.rs++}
  const zm=1;mouse.wx=(mouse.x-W/2)/zm+cam.x;mouse.wy=(mouse.y-H/2)/zm+cam.y;if(targetLock&&!targetLock.dead&&Math.hypot(targetLock.x-P.x,targetLock.y-P.y)<900)P.face=Math.atan2(targetLock.y-P.y,targetLock.x-P.x);else{if(targetLock)targetLock=null;P.face=Math.atan2(mouse.wy-P.y,mouse.wx-P.x)}
  for(const k in P.cd)P.cd[k]=Math.max(0,P.cd[k]-dt);P.m1cd-=dt;P.swing=Math.max(0,P.swing-dt);P.m1ComboT=Math.max(0,(P.m1ComboT||0)-dt);if(P.m1ComboT<=0)P.m1Combo=0;P.inv=Math.max(0,P.inv-dt);P.form=Math.max(0,(P.form||0)-dt);if(P.form>0){const F=FORMS[P.fid];if(F.regen)P.hp=Math.min(maxHP(),P.hp+F.regen*dt);if(F.fly){P.z=Math.max(P.z,60);P.vz=0}}P.v4=Math.max(0,(P.v4||0)-dt);comboT-=dt;if(comboT<=0)combo=0;
  let ax=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),ay=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);const l=Math.hypot(ax,ay);if(l>0){ax/=l;ay/=l}
- const land=isl(P.x,P.y),sprintNow=!BOAT_STATE.active&&!!keys.shift&&l>0&&P.en>4,sp=270*(S.race==='Rabbit'?1.1:1)*(1+accSum('spd')/100)*(P.form>0?FORMS[P.fid].sp:1)*(P.v4>0?1.4:1)*(land?1:.65)*(sprintNow?1.52:1);if(sprintNow){P.en=Math.max(0,P.en-22*dt);P.sprintFx=(P.sprintFx||0)-dt;if(P.sprintFx<=0){P.sprintFx=.075;const bx=P.x-Math.cos(P.face)*15,by=P.y-Math.sin(P.face)*15;PT.push({x:bx,y:by,vx:rnd(-24,24),vy:rnd(-24,24),l:.24,c:'#b8e9f5',sz:3})}}
+ const land=isl(P.x,P.y),sprintNow=!BOAT_STATE.active&&!!keys.shift&&l>0&&P.en>4,sp=270*CHEAT.speed*(S.race==='Rabbit'?1.1:1)*(1+accSum('spd')/100)*(P.form>0?FORMS[P.fid].sp:1)*(P.v4>0?1.4:1)*(land?1:.65)*(sprintNow?1.52:1);if(sprintNow){P.en=Math.max(0,P.en-22*dt);P.sprintFx=(P.sprintFx||0)-dt;if(P.sprintFx<=0){P.sprintFx=.075;const bx=P.x-Math.cos(P.face)*15,by=P.y-Math.sin(P.face)*15;PT.push({x:bx,y:by,vx:rnd(-24,24),vy:rnd(-24,24),l:.24,c:'#b8e9f5',sz:3})}}
  if(BOAT_STATE.active){updateBoatMovement(dt);P.dash=0;P.swing=Math.max(0,P.swing-dt)}else if(P.dash>0){P.dash-=dt;P.x+=P.dvx*dt;P.y+=P.dvy*dt;if(P.trail){P.tz=(P.tz||0)-dt;if(P.tz<=0){P.tz=.05;AB.push({t:'zone',x:P.x,y:P.y,life:2.5,tk:0,r:42,dmg:P.trailD,col:P.trail.c,tool:P.trail})}if(P.dash<=0)P.trail=null}for(const e of EN)if(!e.dead&&!P.dhit.has(e)&&Math.hypot(e.x-P.x,e.y-P.y)<50){P.dhit.add(e);hit(e,P.dmg,P.dtool,P.dtool.c)}if(PT.length<400)PT.push({x:P.x,y:P.y,vx:0,vy:0,l:.3,c:P.dtool.c})}else{P.x+=ax*sp*dt;P.y+=ay*sp*dt}
  const trailDef=WALK_TRAILS?.find(q=>q.id===(S.trail||'none'));if(!BOAT_STATE.active&&l>0&&trailDef&&trailDef.c){P.cosmeticTrailCd=(P.cosmeticTrailCd||0)-dt;if(P.cosmeticTrailCd<=0&&PT.length<380){P.cosmeticTrailCd=.085;PT.push({x:P.x-Math.cos(P.face)*10,y:P.y-Math.sin(P.face)*10,vx:rnd(-12,12),vy:rnd(-12,12),l:.42,c:trailDef.c,sz:3.4})}}
  if(!fin(P.x)||!fin(P.y)){const h=IS[S.home];P.x=h.x;P.y=h.y}P.x=clamp(P.x,0,WW);P.y=clamp(P.y,0,WH);
@@ -2113,8 +1816,8 @@ function update(dt){T+=dt;if(S.droppedFruits&&S.droppedFruits.length){const befo
  if(!BOAT_STATE.active&&!land&&P.z<=1&&S.eq.fruit&&S.eq.fruit!=='ice'){P.hp-=maxHP()*.06*(S.race==='Shark'?(S.rv>=2?0:.5):1)*dt;if(P.hp<=0)die();TOAST={t:'Fruit users drown! Reach land (Geppo/Flash) or equip Ice.',l:.3}}
  if(BOAT_STATE.active)P.en=Math.min(maxEn(),P.en+7*dt);else P.en=Math.min(maxEn(),P.en+(sprintNow?1.5:6)*dt);updateFishing(dt);if(S.foodBuffUntil&&Date.now()>S.foodBuffUntil)S.foodBuffUntil=0;P.hp=Math.min(maxHP(),P.hp+1.5*dt);if(P.haki){P.en-=3*dt;if(P.en<=0){P.en=0;P.haki=false}}
  if(mouse.down&&!uiOpen)m1();
- for(let i=0;i<CH.length;i++){const c=CH[i];if(c.got){c.rt-=dt;if(c.rt<=0)CH[i]=mkC(c.isl);continue}if(Math.hypot(c.x-P.x,c.y-P.y)<40){c.got=true;c.rt=300;const t=CHT[c.t],b=Math.floor(rnd(t[1],t[2])*moneyMult());S.beli+=b;if(c.t===3)S.frag+=Math.floor(rnd(50,150));const mat=MATERIALS[Math.floor(Math.random()*MATERIALS.length)];S.materials[mat.id]=(S.materials[mat.id]||0)+1;dtxt(c.x,c.y-20,'+$'+fmt(b)+' '+t[0]+' Chest',t[3]);dtxt(c.x,c.y-38,'+1 '+mat.n,'#a8dded');sfx(900,.15,'sine')}}
- for(let i=0;i<EN.length;i++){const e=EN[i];if(e.dead){e.rt-=dt;if(e.rt<=0){if(e.puzzleKey)EN.splice(i,1);else EN[i]=mkE(e.isl,e.boss)}continue}if(safeZoneAt(P.x,P.y)||safeZoneAt(e.x,e.y)){e.aggro=false;e.intent=null;e.flash=Math.max(0,e.flash-dt);e.cd=Math.max(e.cd,.35);continue}e.flash=Math.max(0,e.flash-dt);e.cd-=dt;const d=Math.hypot(P.x-e.x,P.y-e.y);
+ for(let i=0;i<CH.length;i++){const c=CH[i];if(c.got){c.rt-=dt;if(c.rt<=0)CH[i]=mkC(c.isl);continue}if(Math.hypot(c.x-P.x,c.y-P.y)<40){c.got=true;c.rt=300;const t=CHT[c.t],b=Math.floor(rnd(t[1],t[2])*moneyMult());S.beli+=b;if(c.t===3)S.frag+=Math.floor(rnd(50,150));dtxt(c.x,c.y-20,'+$'+fmt(b)+' '+t[0]+' Chest',t[3]);chestLoot(c);sfx(900,.15,'sine')}}
+ for(let i=0;i<EN.length;i++){const e=EN[i];if(e.dead){e.rt-=dt;if(e.rt<=0){if(isTempEnemy(e)){if(targetLock===e)targetLock=null;EN.splice(i,1);i--}else EN[i]=mkE(e.isl,e.boss)}continue}if(safeZoneAt(P.x,P.y)||safeZoneAt(e.x,e.y)){e.aggro=false;e.intent=null;e.flash=Math.max(0,e.flash-dt);e.cd=Math.max(e.cd,.35);continue}e.flash=Math.max(0,e.flash-dt);e.cd-=dt;const d=Math.hypot(P.x-e.x,P.y-e.y);
   if(e.boss&&!e.intro&&d<700){e.intro=1;CUT.start('fruit',2,{c:'#f33',t:'BOSS: '+e.n.toUpperCase()})}if(d<(e.boss?700:280)||e.aggro){if(d>e.rng){e.x+=(P.x-e.x)/d*e.sp*dt;e.y+=(P.y-e.y)/d*e.sp*dt}else if(e.cd<=0&&P.z<40){e.cd=1.1;hurtP(e.dmg)}if(d>900)e.aggro=false}
   if(e.boss&&e.aggro){e.rcd-=dt;if(e.rcd<=0){RG.push({x:e.x,y:e.y,r:20,max:380,hit:false,dmg:e.dmg*1.5});e.rcd=3.5}}
   const dx=e.x-e.isl.x,dy=e.y-e.isl.y,dd=Math.hypot(dx,dy),mx=e.isl.r-30;if(dd>mx){e.x=e.isl.x+dx/dd*mx;e.y=e.isl.y+dy/dd*mx}}
@@ -2478,8 +2181,8 @@ function render(){const dpr=Math.min(devicePixelRatio||1,2);ctx.setTransform(dpr
   drawSafeZoneRings();const playerSafe=safeZoneAt(P.x,P.y);if(playerSafe){ctx.save();ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(4,25,20,.85)';ctx.fillRect(cam.x-W*.17,cam.y-H*.44,W*.34,38);ctx.fillStyle='#aaffdc';ctx.fillText('SAFE ZONE · '+playerSafe.name,cam.x,cam.y-H*.44+26);ctx.restore()}
   for(const g of RG){ctx.strokeStyle='rgba(255,80,60,.8)';ctx.lineWidth=8;ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,7);ctx.stroke()}
   for(const f of FX){ctx.strokeStyle=f.c;ctx.lineWidth=6;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.stroke();C(f.x,f.y,f.r,'rgba(255,255,255,.1)')}
-  const D=[];if(BOAT_STATE.active)D.push({y:BOAT_STATE.y-1,f:drawBoatSprite});if(FISHING.active)D.push({y:P.y+.1,f:()=>{const rodFx=ROD_SPECIALS.find(q=>q.id===rodSpecial(S.rod)?.id)?.c||null;ctx.strokeStyle=rodFx||'rgba(238,248,255,.78)';ctx.lineWidth=rodFx?2.2:1.6;ctx.beginPath();ctx.moveTo(P.x+Math.cos(P.face)*10,P.y+Math.sin(P.face)*10);ctx.quadraticCurveTo((P.x+FISHING.castX)/2+Math.sin(T*3)*10,(P.y+FISHING.castY)/2,(FISHING.castX),(FISHING.castY));ctx.stroke();C(FISHING.castX,FISHING.castY,5,FISHING.phase==='bite'?'#ffcb70':(rodFx||'#e6f6ff'));if(FISHING.phase==='bite'||rodFx)glow(FISHING.castX,FISHING.castY,rodFx?23:20,rodFx||'rgba(255,170,80,.45)')}});for(const n of NPCS)if(Math.abs(n.x-cam.x)<hw&&Math.abs(n.y-cam.y)<hh)D.push({y:n.y,f:()=>{person(n.x,n.y,0,Math.PI/2,{col:'#397b73',npcType:n.t,skin:n.t==='dealer'?'#e7b98f':'#f1c9a0',hair:n.t==='teacher'?'#d9d3c5':'#30251f'});ctx.fillStyle='#ffd36b';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(n.n,n.x,n.y-26);if(Math.hypot(n.x-P.x,n.y-P.y)<85)ctx.fillText('[E]',n.x,n.y-40);ctx.textAlign='left'}});
-  for(const e of EN)if(!e.dead&&Math.abs(e.x-cam.x)<hw&&Math.abs(e.y-cam.y)<hh)D.push({y:e.y,f:()=>{if(e===targetLock){ctx.save();ctx.strokeStyle=e.boss?'#ff6f77':'#ffe08a';ctx.lineWidth=e.boss?4:2.5;ctx.setLineDash([7,5]);ctx.beginPath();ctx.ellipse(e.x,e.y+8,31*e.s+Math.sin(T*7)*3,15*e.s,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore()}person(e.x,e.y+Math.sin(T*3+e.x)*1.5,0,Math.atan2(P.y-e.y,P.x-e.x),{col:e.flash>0?'#fff':e.boss?'#252435':'#873e3b',s:e.s,enemy:true,boss:e.boss,mobStyle:e.isl.id,skin:e.isl.id==='frozen'?'#d9eaf3':'#c78d6b',hair:e.isl.id==='jungle'?'#1e4b2c':'#33221f',aura:e.boss?'rgba(255,70,80,.32)':null});bar(e.x-22*e.s,e.y-34*e.s,44*e.s,5,e.hp/e.mh,'#e33','');ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('Lv.'+e.lvl+' '+e.n,e.x,e.y-38*e.s);ctx.textAlign='left'}});
+  const D=[];if(BOAT_STATE.active)D.push({y:BOAT_STATE.y-1,f:drawBoatSprite});if(FISHING.active)D.push({y:P.y+.1,f:()=>{ctx.strokeStyle='rgba(238,248,255,.78)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(P.x+Math.cos(P.face)*10,P.y+Math.sin(P.face)*10);ctx.quadraticCurveTo((P.x+FISHING.castX)/2+Math.sin(T*3)*10,(P.y+FISHING.castY)/2,(FISHING.castX),(FISHING.castY));ctx.stroke();C(FISHING.castX,FISHING.castY,5,FISHING.phase==='bite'?'#ffcb70':'#e6f6ff');if(FISHING.phase==='bite')glow(FISHING.castX,FISHING.castY,20,'rgba(255,170,80,.45)')}});for(const n of NPCS)if(Math.abs(n.x-cam.x)<hw&&Math.abs(n.y-cam.y)<hh)D.push({y:n.y,f:()=>{person(n.x,n.y,0,Math.PI/2,{col:'#397b73',npcType:n.t,skin:n.t==='dealer'?'#e7b98f':'#f1c9a0',hair:n.t==='teacher'?'#d9d3c5':'#30251f'});ctx.fillStyle='#ffd36b';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(n.n,n.x,n.y-26);if(Math.hypot(n.x-P.x,n.y-P.y)<85)ctx.fillText('[E]',n.x,n.y-40);ctx.textAlign='left'}});
+  for(const e of EN)if(!e.dead&&Math.abs(e.x-cam.x)<hw&&Math.abs(e.y-cam.y)<hh)D.push({y:e.y,f:()=>{if(e===targetLock){ctx.save();ctx.strokeStyle=e.boss?'#ff6f77':'#ffe08a';ctx.lineWidth=e.boss?4:2.5;ctx.setLineDash([7,5]);ctx.beginPath();ctx.ellipse(e.x,e.y+8,31*e.s+Math.sin(T*7)*3,15*e.s,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore()}if(e.sea)drawSeaBeast(e);else person(e.x,e.y+Math.sin(T*3+e.x)*1.5,0,Math.atan2(P.y-e.y,P.x-e.x),{col:e.flash>0?'#fff':e.boss?'#252435':'#873e3b',s:e.s,enemy:true,boss:e.boss,mobStyle:e.isl.id,skin:e.isl.id==='frozen'?'#d9eaf3':'#c78d6b',hair:e.isl.id==='jungle'?'#1e4b2c':'#33221f',aura:e.boss?'rgba(255,70,80,.32)':null});bar(e.x-22*e.s,e.y-34*e.s,44*e.s,5,e.hp/e.mh,'#e33','');ctx.fillStyle='#fff';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('Lv.'+e.lvl+' '+e.n,e.x,e.y-38*e.s);ctx.textAlign='left'}});
   for(const e of EN)if(e.dead&&Math.abs(e.x-cam.x)<hw&&Math.abs(e.y-cam.y)<hh)D.push({y:e.y,f:()=>{ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='13px Fredoka,system-ui';ctx.textAlign='center';ctx.fillText('☠ respawn '+Math.floor(e.rt/60)+':'+String(Math.floor(e.rt%60)).padStart(2,'0'),e.x,e.y);ctx.textAlign='left'}});
   for(const c of CH)if(!c.got&&Math.abs(c.x-cam.x)<hw&&Math.abs(c.y-cam.y)<hh)D.push({y:c.y,f:()=>{ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(c.x-16,c.y+6,32,6);ctx.fillStyle=CHT[c.t][3];ctx.fillRect(c.x-14,c.y-14,28,20);ctx.fillStyle='#5a3a18';ctx.fillRect(c.x-14,c.y-14,28,6);ctx.fillRect(c.x-3,c.y-8,6,8);glow(c.x,c.y-8,26+Math.sin(T*4+c.x)*4,'rgba(255,230,120,.35)')}});
   for(const d of S.droppedFruits||[]){const f=FRUITS.find(q=>q.id===d.id);if(!f||Math.abs(d.x-cam.x)>hw||Math.abs(d.y-cam.y)>hh)continue;D.push({y:d.y-.2,f:()=>sv(()=>{ctx.globalAlpha=.92;ctx.fillStyle='rgba(0,0,0,.24)';ctx.beginPath();ctx.ellipse(d.x,d.y+7,18,6,0,0,7);ctx.fill();ctx.translate(d.x,d.y-4-Math.sin(T*3+d.x)*2);ctx.scale(.58,.58);drawFruitGlyph(ctx,f.id,f.c,1)})})}
@@ -2529,7 +2232,7 @@ function hud(here){sv(()=>{HB=[];const t=curTool(),ev=evNow();const panelFill='r
  ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(mx,my,R,0,7);ctx.stroke();
  const ms=StockScheduler.getMsUntilNextReset(),f=n=>String(Math.floor(n)).padStart(2,'0');rr(W-262,H-40,250,28,14,'rgba(15,15,20,.85)','#bdf',2);tx('🍎 Stock: '+f(ms/3600000)+':'+f(ms%3600000/60000)+':'+f(ms%60000/1000)+' (GMT-5)',W-137,H-21,13,'#bdf','center');
  if(targetLock&&!targetLock.dead){const bw=Math.min(330,W*.42),bx=W/2-bw/2,by=76;rr(bx,by,bw,39,12,'rgba(5,16,29,.9)',targetLock.boss?'#ff727c':'rgba(255,224,140,.7)',2);tx((targetLock.boss?'BOSS · ':'TARGET · ')+targetLock.n+'  Lv.'+targetLock.lvl,W/2,by+14,12,'#fff','center');pbar(bx+9,by+20,bw-18,12,targetLock.hp/targetLock.mh,targetLock.boss?'#ff6673':'#9bdc78',targetLock.boss?'#8b1d2d':'#397b48',Math.max(0,Math.ceil(targetLock.hp)).toLocaleString()+' / '+Math.ceil(targetLock.mh).toLocaleString())}
- if(combo>1){tx(combo+' HIT COMBO',W-14,H-60,24,'#ffd36b','right');rr(W-184,H-47,170,5,3,'rgba(0,0,0,.5)',null,0);rr(W-184,H-47,170*clamp(comboT/2,0,1),5,3,'#ffd36b',null,0)}if(keys.shift&&P.en>0){rr(12,91,74,23,11,'rgba(5,23,40,.9)','#79d7f0',1.5);tx('SPRINT',49,107,11,'#a8edff','center')}})}
+ if(combo>1){tx(combo+' HIT COMBO',W-14,H-60,24,'#ffd36b','right');rr(W-184,H-47,170,5,3,'rgba(0,0,0,.5)',null,0);rr(W-184,H-47,170*clamp(comboT/2,0,1),5,3,'#ffd36b',null,0)}if(keys.shift&&P.en>0){rr(12,91,74,23,11,'rgba(5,23,40,.9)','#79d7f0',1.5);tx('SPRINT',49,107,11,'#a8edff','center')}modHud()})}
 
 function buildTouchControls(){
  if(!window.matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)>760)return;
@@ -2557,9 +2260,372 @@ function buildTouchControls(){
  root.append(left,right);document.body.append(root);
 }
 
+/* ---------- MODERATION: ANTI-CHEAT · BANS · ADMIN · CHEAT CONSOLE ----------
+   How it fits together
+   • Cheat Console  – press ` (backtick) or F2, or Voyage Menu → Cheat Console. Using it tags the save 🧪 CHEATED.
+   • Anti-cheat     – every 2s a scan looks for impossible save values (stat points beyond the level budget, NaN, huge Beli…).
+                      Crude tampering is rolled back and earns a strike. Importing a save whose signature fails also earns a strike.
+   • Strike ladder  – strike 1 = warning · strike 2 = 1 hour ban · strike 3 = 24 hour ban · strike 4+ = permanent ban.
+   • STRICT mode    – per-slot hardcore flag (Settings). On a STRICT save, opening the cheat console is itself an offense.
+   • Bans           – stored per save SLOT in a separate localStorage record, so replacing the save does not clear them.
+   • Admin Panel    – unlocked with ADMIN_KEY. Admins can ban / unban / clear strikes / toggle STRICT and are never punished.
+   NOTE: this is a client-side, offline game – anti-cheat deters casual tampering but cannot stop a determined editor. */
+const ADMIN_KEY='GRANDLINE-ADMIN';   // ← CHANGE THIS before sharing the game
+const ADMIN={on:false,reason:''};
+const CHEAT={god:false,ohk:false,inf:false,nocd:false,jumps:false,speed:1,struck:false,ok:false,log:[]};
+const MODC={};let modT=0,modSeen=0,modGood=null,modCool=0,modView=null;
+
+function newMod(){return{id:'BS-'+Math.random().toString(36).slice(2,8).toUpperCase(),cheated:false,maxed:false,cheatCount:0,cheatLog:[]}}
+function normMod(m){const d=newMod();if(m&&typeof m==='object'){if(typeof m.id==='string'&&/^BS-[A-Z0-9]{4,10}$/.test(m.id))d.id=m.id;d.cheated=!!m.cheated;d.maxed=!!m.maxed;d.cheatCount=Number.isFinite(m.cheatCount)?Math.max(0,m.cheatCount|0):0;d.cheatLog=Array.isArray(m.cheatLog)?m.cheatLog.filter(x=>typeof x==='string').slice(0,20):[]}return d}
+
+/* ----- per-slot moderation record (device level: survives replacing the save) ----- */
+function modRec(i){if(MODC[i])return MODC[i];let r=null;try{r=JSON.parse(store.get('bs_mod_'+i)||'null')}catch(e){}
+ r=Object.assign({strikes:0,ban:null,strict:false,log:[],lastSeen:0},r&&typeof r==='object'?r:{});
+ r.strikes=Math.max(0,r.strikes|0);r.log=Array.isArray(r.log)?r.log.slice(0,40):[];r.strict=!!r.strict;r.lastSeen=Number.isFinite(r.lastSeen)?r.lastSeen:0;
+ if(r.ban&&(typeof r.ban!=='object'||!r.ban.type||!r.ban.id))r.ban=null;
+ return MODC[i]=r}
+function modSave(i,r){MODC[i]=r;store.set('bs_mod_'+i,JSON.stringify(r))}
+function modNow(i){const r=modRec(i),n=Date.now();return Math.max(n,Math.min(r.lastSeen||0,n+7*864e5))}   // latest time seen (resists clock roll-back)
+function modLog(r,k,text){r.log.unshift({t:Date.now(),k,text});if(r.log.length>40)r.log.length=40}
+function fmtDur(ms){ms=Math.max(0,Math.ceil(ms/1000));const d=Math.floor(ms/86400),h=Math.floor(ms%86400/3600),m=Math.floor(ms%3600/60),s=ms%60;return d?d+'d '+h+'h':h?h+'h '+m+'m':m?m+'m '+s+'s':s+'s'}
+function banActive(i){const r=modRec(i);if(!r.ban)return false;if(r.ban.type==='perm')return true;if(modNow(i)<r.ban.until)return true;modLog(r,'unban','Ban '+r.ban.id+' expired.');r.ban=null;modSave(i,r);return false}
+function modGate(i){if(banActive(i)){showBan(i);return true}return false}
+function mpanel(title,fill,closable){portrait=null;panel(title,fill,closable)}
+
+/* ----- strikes, bans ----- */
+function offense(reason,after){
+ if(ADMIN.on||mode!=='play')return false;
+ const i=slot,r=modRec(i);r.strikes++;const n=r.strikes;modLog(r,'strike','Strike '+n+': '+reason);modCool=20;
+ if(n===1){modSave(i,r);save();mpanel('⚠ Anti-Cheat Warning · Strike 1',b=>{b.append(el('p',reason,'p'),el('p','This is your one free warning. The next offense on this save is a 1-hour ban, then 24 hours, then permanent.','p'),B('I understand',()=>{closeUI();if(after)after()}))},false);return false}
+ applyBan(i,{reason,ms:n===2?36e5:n===3?864e5:null,by:'Anti-Cheat',show:true});return true}
+function applyBan(i,o){
+ const r=modRec(i),ms=o.ms||0;
+ r.ban={id:'BAN-'+Math.random().toString(36).slice(2,8).toUpperCase(),type:ms?'temp':'perm',reason:o.reason||'Violation of the Voyage Code',at:Date.now(),until:ms?modNow(i)+ms:null,by:o.by||'Admin'};
+ modLog(r,'ban',(ms?'Temporary ban ('+fmtDur(ms)+')':'Permanent ban')+' by '+r.ban.by+': '+r.ban.reason);modSave(i,r);
+ if(mode==='play'&&i===slot)save();
+ if(o.show)showBan(i)}
+function liftBan(i,clearStrikes){const r=modRec(i);if(r.ban)modLog(r,'unban','Ban '+r.ban.id+' lifted by admin.');r.ban=null;if(clearStrikes)r.strikes=0;modSave(i,r)}
+function showBan(i){
+ mode='banned';modView=i;closeUI();const r=modRec(i),ban=r.ban;
+ if(!ban){mode='boot';return slots()}
+ mpanel('🚫 Account Suspended',b=>{
+  b.append(el('p','This save slot has been suspended by Voyage Moderation. Progress is kept and will be available again when the suspension ends.','p'));
+  row(b,'Case ID: '+ban.id);row(b,'Reason: '+ban.reason);row(b,'Issued by '+ban.by+' · '+new Date(ban.at).toLocaleString());
+  const cd=el('span'),left=()=>ban.type==='perm'?'Duration: PERMANENT':(ban.until-modNow(i)>0?'Time remaining: '+fmtDur(ban.until-modNow(i)):'The suspension has ended — return to the save slots to continue.');
+  cd.textContent=left();row(b,cd);
+  const iv=setInterval(()=>{if(!cd.isConnected){clearInterval(iv);return}cd.textContent=left();if(ban.type!=='perm'&&ban.until-modNow(i)<=0)clearInterval(iv)},1000);
+  b.append(B('Back to Save Slots',()=>{mode='boot';slots()}));
+  if(ADMIN.on)b.append(B('🛡 Lift Ban (Admin)',()=>{liftBan(i,false);mode='boot';slots()}));
+  else b.append(B('Appeal with Admin Key',()=>adminGate(()=>showBan(i))));
+ },false)}
+
+/* ----- admin ----- */
+function modBack(){if(mode==='play')closeUI();else if(mode==='banned'&&modView!=null&&modRec(modView).ban)showBan(modView);else{mode='boot';slots()}}
+function adminGate(onOk){
+ if(ADMIN.on)return onOk?onOk():adminPanel();
+ mpanel('🛡 Admin Access',b=>{
+  b.append(el('p','Enter the admin key to manage bans, strict mode and strikes. The key is the ADMIN_KEY constant in the moderation block of this file.','p'));
+  const inp=el('input');inp.type='password';inp.placeholder='Admin key';inp.className='input-line';inp.autocomplete='off';
+  const go=()=>{if(inp.value.trim()===ADMIN_KEY){ADMIN.on=true;toast('Admin mode unlocked for this session.');(onOk||adminPanel)()}else{toast('Incorrect admin key.');inp.value=''}};
+  inp.onkeydown=e=>{if(e.key==='Enter')go()};
+  b.append(inp,el('br'),B('Unlock',go),B('Cancel',modBack))
+ },false)}
+function adminPanel(){
+ if(!ADMIN.on)return adminGate();
+ const inGame=mode==='play';
+ mpanel('🛡 Admin Panel',b=>{
+  b.append(el('p','Bans belong to a save slot and survive replacing the save. Admins are never punished by anti-cheat.','p'));
+  const reason=el('input');reason.className='input-line';reason.placeholder='Ban reason (optional)';reason.value=ADMIN.reason||'';reason.oninput=()=>{ADMIN.reason=reason.value};b.append(reason);
+  for(let i=1;i<=3;i++){
+   const r=modRec(i),d=loadSlot(i),banned=banActive(i),card=el('div',null,'row');card.style.cssText='display:block';
+   card.append(el('strong','Slot '+i+(d?' — Lv.'+d.lvl+' '+d.faction+' '+d.race:' — Empty')+(i===slot&&inGame?'  (playing now)':'')));
+   card.append(el('div','Status: '+(banned?(r.ban.type==='perm'?'🚫 PERMANENT BAN':'🚫 Banned · '+fmtDur(r.ban.until-modNow(i))+' left'):'✅ In good standing')+' · Strikes '+r.strikes+' · '+(r.strict?'🛡 Strict':'Standard')+(d&&d.mod&&d.mod.cheated?' · 🧪 Cheated':'')+(d&&d.mod&&d.mod.maxed?' · Max-code':''),'p'));
+   const act=()=>{if(i===slot&&inGame&&banActive(i))showBan(i);else adminPanel()},ban=(ms)=>()=>{applyBan(i,{reason:ADMIN.reason||'Admin action',ms,by:'Admin'});act()};
+   card.append(B('Ban 1h',ban(36e5)),B('Ban 24h',ban(864e5)),B('Ban 7d',ban(7*864e5)),B('Perm Ban',ban(null)),B('Unban',()=>{liftBan(i,false);adminPanel()},!banned),B('Clear strikes',()=>{r.strikes=0;modLog(r,'info','Strikes cleared by admin.');modSave(i,r);adminPanel()},!r.strikes),B(r.strict?'Strict: OFF':'Strict: ON',()=>{r.strict=!r.strict;modLog(r,'info','Strict mode '+(r.strict?'enabled':'disabled')+' by admin.');modSave(i,r);adminPanel()}),B('Log',()=>mpanel('Moderation Log · Slot '+i,x=>{if(!r.log.length)x.append(el('p','No moderation events yet.','p'));r.log.slice(0,15).forEach(e=>row(x,new Date(e.t).toLocaleString()+' · '+e.text));x.append(B('Back',adminPanel))},false)));
+   b.append(card)}
+  if(inGame)b.append(B('Grant Blessed Scroll',()=>{S.scrolls.blessed=(S.scrolls.blessed||0)+1;save();toast('Blessed Scroll granted.')}),B('Open Cheat Console',openCheats));
+  b.append(B('Lock Admin Mode',()=>{ADMIN.on=false;toast('Admin mode locked.');modBack()}),B('Back',modBack));
+ },false)}
+
+/* ----- settings row + HUD badges ----- */
+function modSettingsRow(b){const r=modRec(slot);
+ row(b,'Anti-Cheat: '+(r.strict?'STRICT (locked)':'Standard'),r.strict?(ADMIN.on?B('Disable (Admin)',()=>{r.strict=false;modLog(r,'info','Strict mode disabled by admin.');modSave(slot,r);settingsPanel()}):el('span','🛡')):B('Enable Strict',()=>mpanel('Enable Strict Anti-Cheat?',x=>{x.append(el('p','Strict mode is permanent for this save slot — only an admin can turn it off. Opening the cheat console on a Strict save counts as an offense: warning → 1-hour ban → 24-hour ban → permanent ban.','p'),B('Enable Strict',()=>{r.strict=true;modLog(r,'info','Strict mode enabled by player.');modSave(slot,r);settingsPanel()}),B('Cancel',settingsPanel))},false)))}
+function modHud(){const t=[];if(S.mod&&S.mod.cheated)t.push('🧪 CHEATED');if(modRec(slot).strict)t.push('🛡 STRICT');const f=[];if(CHEAT.god)f.push('GOD');if(CHEAT.ohk)f.push('1-HIT');if(CHEAT.inf)f.push('∞EN');if(CHEAT.nocd)f.push('NO-CD');if(CHEAT.jumps)f.push('∞JUMP');if(CHEAT.speed>1)f.push('×'+CHEAT.speed);if(f.length)t.push('CHEATS: '+f.join(' '));if(ADMIN.on)t.push('ADMIN');t.forEach((s,i)=>tx(s,W-14,208+i*15,11,'#ffd36b','right'))}
+
+/* ----- anti-cheat scan ----- */
+function modEnter(){modT=0;modSeen=0;modCool=0;CHEAT.god=CHEAT.ohk=CHEAT.inf=CHEAT.nocd=CHEAT.jumps=false;CHEAT.speed=1;CHEAT.struck=false;CHEAT.ok=false;
+ const r=modRec(slot);if(r.lastSeen&&Date.now()<r.lastSeen-6e5){modLog(r,'flag','System clock moved back by '+fmtDur(r.lastSeen-Date.now())+' — bans use the latest time seen.');modSave(slot,r)}
+ modGood=modSnap();worldEnter()}
+function modSnap(){return JSON.parse(JSON.stringify({lvl:S.lvl,exp:S.exp,pts:S.pts,stats:S.stats,beli:S.beli,rs:S.rs,frag:S.frag,bounty:S.bounty,honor:S.honor}))}
+function modClamp(){const c=(v,lo,hi)=>Number.isFinite(+v)?Math.min(hi,Math.max(lo,+v)):lo;S.lvl=Math.floor(c(S.lvl,1,3000));S.exp=c(S.exp,0,1e12);S.pts=c(S.pts,0,1e6);for(const k in S.stats)S.stats[k]=Math.floor(c(S.stats[k],0,3000));S.beli=c(S.beli,0,9e11);S.rs=c(S.rs,0,9.9e6);S.frag=c(S.frag,0,9.9e8);S.bounty=c(S.bounty,0,1e11);S.honor=c(S.honor,0,1e11)}
+function modViolations(o){
+ o=o||S;const v=[],nums={beli:o.beli,rs:o.rs,frag:o.frag,pts:o.pts,lvl:o.lvl,exp:o.exp,bounty:o.bounty,honor:o.honor};
+ for(const k in nums)if(!Number.isFinite(nums[k])||nums[k]<0)v.push(k+' is invalid');
+ if(!(o.lvl>=1&&o.lvl<=3000))v.push('level out of range');
+ let sum=0;for(const k in o.stats){const x=o.stats[k];if(!Number.isFinite(x)||x<0||x>3000)v.push('stat '+k+' out of range');else sum+=x}
+ if(o.beli>=1e12)v.push('Beli over cap');if(o.rs>=1e7)v.push('R$ over cap');if(o.frag>=1e9)v.push('Fragments over cap');
+ if(!(o.mod&&(o.mod.cheated||o.mod.maxed))&&sum+(o.pts||0)>3*(o.lvl-1))v.push('stat points exceed the level budget');
+ return v}
+function modScan(){
+ if(ADMIN.on||mode!=='play'||!S||!S.mod)return;
+ const v=modViolations();if(!v.length){modGood=modSnap();return}
+ if(modGood)Object.assign(S,JSON.parse(JSON.stringify(modGood)));else modClamp();
+ if(modViolations().length){S.stats={melee:0,def:0,sword:0,gun:0,fruit:0};S.pts=3*(S.lvl-1)}
+ P.hp=Math.min(P.hp,maxHP());P.en=Math.min(P.en,maxEn());modGood=modSnap();
+ if(S.mod.cheated||S.mod.maxed){toast('A value was out of range and has been restored.');return}
+ if(modCool>0)return;
+ offense('Impossible save state detected ('+v[0]+'). Your values were rolled back.')}
+function modTick(dt){modCool=Math.max(0,modCool-dt);modT+=dt;if(modT<2)return;modT=0;modScan();modSeen+=2;if(modSeen>=10){modSeen=0;const r=modRec(slot);r.lastSeen=Math.max(r.lastSeen||0,Date.now());modSave(slot,r)}}
+
+/* ----- save import with tamper detection ----- */
+function importSave(raw){
+ const txt=String(raw||'').trim();let o=null;try{o=dec(txt)}catch(e){}
+ if(!o){if(/^BF3_/.test(txt)){if(ADMIN.on)toast('Signature check failed (admin: no penalty).');else offense('Save import failed the signature check — the save was edited or corrupted.');return}toast('Invalid save');return}
+ const unsigned=txt[0]==='{';
+ if(unsigned&&!ADMIN.on&&modRec(slot).strict){offense('Hand-written (unsigned) save imported on a Strict slot.');return}
+ S=normalizeSave(o);if(unsigned&&!S.mod.cheated){S.mod.cheated=true;S.mod.cheatLog.unshift(new Date().toLocaleString()+' · unsigned save imported')}
+ store.set('bs_slot_'+slot,enc(S));enterWorld(false)}
+
+/* ----- cheat console ----- */
+const capN=(v,lo,hi)=>Math.max(lo,Math.min(hi,v)),numA=(a,d)=>{const v=Number(String(a==null?'':a).replace(/[,_]/g,''));return Number.isFinite(v)?v:d};
+const findItem=(list,q)=>{q=String(q||'').toLowerCase().trim();if(!q)return null;return list.find(x=>x.id.toLowerCase()===q)||list.find(x=>String(x.n).toLowerCase()===q)||list.find(x=>String(x.n).toLowerCase().includes(q)||x.id.toLowerCase().includes(q))||null};
+const CHEAT_LISTS=()=>({fruit:FRUITS,sword:SWORDS,gun:GUNS,style:STYLES,acc:ACC,boat:BOATS,rod:RODS});
+function cheatNote(t){if(!S.mod)S.mod=normMod();S.mod.cheatCount++;S.mod.cheatLog.unshift(new Date().toLocaleString()+' · '+t);if(S.mod.cheatLog.length>20)S.mod.cheatLog.length=20}
+function cheatTick(dt){if(CHEAT.god&&P.hp<maxHP())P.hp=maxHP();if(CHEAT.inf&&P.en<maxEn())P.en=maxEn();if(CHEAT.nocd){for(const k in P.cd)P.cd[k]=0;P.m1cd=0}}
+function cheatRun(line){
+ const parts=String(line||'').trim().replace(/^\//,'').split(/\s+/).filter(Boolean);if(!parts.length)return '';
+ const cmd=parts[0].toLowerCase(),a=parts.slice(1),rest=a.join(' ');
+ const money=(key,hi,label)=>{let v=S[key]||0;if(String(a[0]).toLowerCase()==='set')v=numA(a[1],v);else v+=numA(a[0],0);S[key]=Math.floor(capN(v,0,hi));return label+': '+fmt(S[key])};
+ const toggle=(k,n)=>{CHEAT[k]=!CHEAT[k];return n+(CHEAT[k]?' ON':' OFF')};
+ const CMD={
+  help:()=>'Commands: god · ohk · inf · nocd · jumps · speed N · beli/rs/frag/bounty/honor N|set N · level N · pts N · maxstats · stat <melee|def|sword|gun|fruit> N · maxmastery · heal · clearcd · killall · awaken · v4 · race <name> · xp2 · scroll <tier|all> N · seabeast [Terrorshark|Leviathan] · fruitspawn · unlock <all|fruits|swords|guns|styles|accs|boats|rods|materials> · give <fruit|sword|gun|style|acc|boat|rod> <name> · tp <island> · status',
+  god:()=>toggle('god','God Mode'),ohk:()=>toggle('ohk','One-Hit Kill'),inf:()=>toggle('inf','Infinite Energy'),nocd:()=>toggle('nocd','No Cooldowns'),jumps:()=>toggle('jumps','Infinite Jumps'),
+  speed:()=>{CHEAT.speed=capN(numA(a[0],1),1,10);return 'Speed ×'+CHEAT.speed},
+  beli:()=>money('beli',9e11,'Beli'),rs:()=>money('rs',9.9e6,'R$'),frag:()=>money('frag',9.9e8,'Fragments'),bounty:()=>money('bounty',1e11,'Bounty'),honor:()=>money('honor',1e11,'Honor'),
+  level:()=>{const n=Math.floor(capN(numA(a[0],S.lvl),1,3000));S.lvl=n;S.exp=0;const spent=Object.values(S.stats).reduce((x,y)=>x+y,0);S.pts=Math.max(0,3*(n-1)-spent);P.hp=maxHP();return 'Level set to '+n+' ('+S.pts+' free points)'},
+  pts:()=>{S.pts=Math.floor(capN(S.pts+numA(a[0],0),0,1e6));return 'Stat points: '+S.pts},
+  maxstats:()=>{for(const k in S.stats)S.stats[k]=3000;S.pts=0;return 'All stats set to 3000'},
+  stat:()=>{const k=String(a[0]||'').toLowerCase();if(!(k in S.stats))return 'Usage: stat <melee|def|sword|gun|fruit> <0-3000>';S.stats[k]=Math.floor(capN(numA(a[1],0),0,3000));return k+' = '+S.stats[k]},
+  maxmastery:()=>{Object.keys(TOOLS).forEach(id=>S.mast[id]=600);return 'Every weapon, fruit and style is at 600 mastery'},
+  heal:()=>{P.hp=maxHP();P.en=maxEn();return 'Fully healed'},
+  clearcd:()=>{P.cd={};P.m1cd=0;return 'Cooldowns cleared'},
+  killall:()=>{let n=0;for(const e of EN.slice()){if(!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<1500){e.hp=0;kill(e);if(e.dead)n++}}return n?'Defeated '+n+' nearby enemies':'No enemies defeated (none nearby, or you are in a safe zone)'},
+  awaken:()=>{FRUITS.forEach(f=>{if(AWK[f.id])S.awk[f.id]=1});return 'All fruit awakenings unlocked'},
+  v4:()=>{S.rv=4;return 'Race V4 unlocked (press Y)'},
+  race:()=>{const k=Object.keys(RACES).find(r=>r.toLowerCase()===String(a[0]||'').toLowerCase());if(!k)return 'Races: '+Object.keys(RACES).join(', ');S.race=k;P.hp=Math.min(P.hp,maxHP());return 'Race changed to '+k},
+  xp2:()=>{S.xp2=Date.now()+18e5;return 'Double EXP for 30 minutes'},
+  scroll:()=>{const t=String(a[0]||'').toLowerCase(),n=Math.floor(capN(numA(a[1],1),1,99));if(t==='all'){['common','rare','legendary','mythical','blessed'].forEach(k=>{S.scrolls[k]=Math.min(9999,(S.scrolls[k]||0)+n)});return 'Added '+n+' of every scroll'}if(!SCROLLS[t])return 'Usage: scroll <common|rare|legendary|mythical|blessed|all> [amount]';S.scrolls[t]=Math.min(9999,(S.scrolls[t]||0)+n);return 'Added '+n+' × '+SCROLLS[t].n},
+  seabeast:()=>{const k=Object.keys(BEAST).find(q=>q.toLowerCase().replace(/\s/g,'')===String(rest||'sea beast').toLowerCase().replace(/\s/g,''));if(!k)return 'Beasts: '+Object.keys(BEAST).join(', ');return spawnSeaBeast(k,true)?'A '+k+' surfaces nearby!':'Could not spawn it (one may already be out)'},
+  fruitspawn:()=>fruitSpawnNow(true)?'A fruit spawned somewhere in the world':'Could not spawn a fruit',
+  unlock:()=>{const w=String(a[0]||'').toLowerCase(),all=w==='all',done=[];
+   if(all||w==='fruits'){FRUITS.forEach(f=>{if(!(S.fruitStorage[f.id]>0)&&S.eq.fruit!==f.id)addStoredFruit(f.id,1);else if(!S.fr.includes(f.id))S.fr.push(f.id)});done.push('fruits')}
+   const gear=(key,list,n)=>{list.forEach(x=>{if(!S[key].includes(x.id))S[key].push(x.id)});done.push(n)};
+   if(all||w==='swords')gear('sw',SWORDS,'swords');if(all||w==='guns')gear('gn',GUNS,'guns');if(all||w==='styles')gear('st',STYLES,'styles');
+   if(all||w==='accs'){ACC.forEach(x=>{if(!S.accs.includes(x.id))S.accs.push(x.id)});done.push('accessories')}
+   if(all||w==='boats'){BOATS.forEach(x=>{if(!S.boats.includes(x.id))S.boats.push(x.id)});done.push('boats')}
+   if(all||w==='rods'){RODS.forEach(x=>{if(!S.rods.includes(x.id))S.rods.push(x.id)});done.push('rods')}
+   if(all||w==='materials'){MATERIALS.forEach(m=>S.materials[m.id]=Math.max(S.materials[m.id]||0,999));BERRIES.forEach(q=>S.berries[q.id]=Math.max(S.berries[q.id]||0,99));done.push('materials & berries')}
+   return done.length?'Unlocked: '+done.join(', '):'Usage: unlock <all|fruits|swords|guns|styles|accs|boats|rods|materials>'},
+  give:()=>{const lists=CHEAT_LISTS(),t=String(a[0]||'').toLowerCase(),list=lists[t];if(!list)return 'Usage: give <fruit|sword|gun|style|acc|boat|rod> <name or id>';const it=findItem(list,a.slice(1).join(' '));if(!it)return 'No '+t+' matches "'+a.slice(1).join(' ')+'"';
+   if(t==='fruit')addStoredFruit(it.id,1);else{const key={sword:'sw',gun:'gn',style:'st',acc:'accs',boat:'boats',rod:'rods'}[t];if(!S[key].includes(it.id))S[key].push(it.id)}return 'Added '+t+': '+it.n},
+  tp:()=>{if(!a.length)return 'Islands: '+ISLANDS.map(i=>i.id).join(', ');const i=findItem(ISLANDS,rest);if(!i)return 'No island matches "'+rest+'"';BOAT_STATE.active=false;BOAT_STATE.speed=0;P.x=i.x;P.y=i.y+i.r*.3;P.z=0;P.vz=0;cam.x=P.x;cam.y=P.y;return 'Teleported to '+i.n},
+  status:()=>'Lv.'+S.lvl+' · Beli '+fmt(S.beli)+' · R$ '+S.rs+' · Frag '+fmt(S.frag)+' · Pts '+S.pts+' · Strikes '+modRec(slot).strikes+' · '+(modRec(slot).strict?'STRICT':'Standard')+' · cheats used '+S.mod.cheatCount+'×'
+ };
+ if(!CMD[cmd])return 'Unknown command "'+cmd+'" — type help';
+ try{const msg=CMD[cmd]();if(cmd!=='help'&&cmd!=='status'){cheatNote(cmd+(a.length?' '+a.join(' '):''));if(!['god','ohk','inf','nocd','jumps','speed'].includes(cmd))save()}return msg}catch(e){console.error(e);return 'Error: '+e.message}}
+function openCheats(){
+ if(mode!=='play'||CUT.active||(uiOpen&&!canClose))return;
+ const r=modRec(slot);
+ if(r.strict&&!ADMIN.on&&!CHEAT.struck)return mpanel('🛡 Strict Save · Anti-Cheat Armed',b=>{b.append(el('p','This save is in STRICT mode. Opening the cheat console counts as an offense and is punished: warning → 1-hour ban → 24-hour ban → permanent ban.','p'),B('Cancel',closeUI),B('Use cheats anyway',()=>{CHEAT.struck=true;closeUI();offense('Cheat console opened on a Strict save',cheatEnable)}))},false);
+ if(!S.mod.cheated&&!ADMIN.on&&!CHEAT.ok)return mpanel('🧪 Enable Cheat Mode?',b=>{b.append(el('p','Cheat tools let you give yourself items, levels, money and god-mode. Using them permanently tags this save 🧪 CHEATED. Standard saves are never banned for using the console.','p'),B('Enable Cheat Mode',()=>{CHEAT.ok=true;cheatEnable()}),B('Cancel',closeUI))},false);
+ cheatEnable()}
+function cheatEnable(){if(!S.mod.cheated){S.mod.cheated=true;cheatNote('Cheat mode enabled');save()}cheatPanel()}
+function cheatPanel(){
+ mpanel('🧪 Cheat Console',b=>{
+  b.append(el('p','Open with ` or F2. This save is tagged 🧪 CHEATED. Toggles reset when you re-enter the world. Type "help" for every command.','p'));
+  const tg=el('div');b.append(el('div','Toggles','section-kicker'),tg);
+  const defs=[['god','God Mode'],['ohk','One-Hit Kill'],['inf','Infinite Energy'],['nocd','No Cooldowns'],['jumps','Infinite Jumps']],btns=[];
+  const paint=()=>{btns.forEach(([k,n,bt])=>{bt.textContent=n+': '+(CHEAT[k]?'ON':'OFF');bt.style.borderColor=CHEAT[k]?'#7dffa0':''});sp.forEach(([v,bt])=>{bt.style.borderColor=CHEAT.speed===v?'#7dffa0':''})};
+  const sp=[];
+  defs.forEach(([k,n])=>{const bt=B('',()=>{CHEAT[k]=!CHEAT[k];cheatNote(n+(CHEAT[k]?' ON':' OFF'));paint()});btns.push([k,n,bt]);tg.append(bt)});
+  const sw=el('div');[1,2,3,5].forEach(v=>{const bt=B('Speed ×'+v,()=>{CHEAT.speed=v;cheatNote('Speed ×'+v);paint()});sp.push([v,bt]);sw.append(bt)});b.append(sw);
+  const out=el('div',null,'p');out.style.cssText='min-height:44px;margin:10px 0;padding:8px 10px;background:#021;border:1px solid #468;border-radius:8px;font-size:13px;white-space:pre-wrap';
+  const say=m=>{if(m!==''){CHEAT.log.unshift(m);if(CHEAT.log.length>6)CHEAT.log.length=6}out.textContent=CHEAT.log.join('\n')||'Ready.';paint()},run=c=>say(cheatRun(c));
+  b.append(el('div','Quick actions','section-kicker'));
+  [['Heal','heal'],['+1M Beli','beli 1000000'],['+10k R$','rs 10000'],['+1M Fragments','frag 1000000'],['Level 100','level 100'],['Level 1000','level 1000'],['Level 3000','level 3000'],['Max Stats','maxstats'],['Max Mastery','maxmastery'],['Unlock Everything','unlock all'],['Awaken All','awaken'],['Unlock V4','v4'],['Clear Cooldowns','clearcd'],['Kill Nearby','killall'],['Double EXP','xp2'],['+5 Of Every Scroll','scroll all 5'],['Spawn Sea Beast','seabeast'],['Spawn World Fruit','fruitspawn']].forEach(([l,c])=>b.append(B(l,()=>run(c))));
+  b.append(el('div','Teleport','section-kicker'));
+  const tps=el('select');tps.className='input-line';ISLANDS.forEach(i=>{const o=el('option',i.n+' (Lv.'+i.lo+'+)');o.value=i.id;tps.append(o)});b.append(tps,B('Teleport',()=>{run('tp '+tps.value);closeUI()}));
+  b.append(el('div','Give item','section-kicker'));
+  const lists=CHEAT_LISTS(),ty=el('select'),it=el('select');ty.className=it.className='input-line';ty.style.width='160px';it.style.width='min(300px,60vw)';
+  Object.keys(lists).forEach(k=>{const o=el('option',k);o.value=k;ty.append(o)});
+  const fill=()=>{it.innerHTML='';lists[ty.value].forEach(x=>{const o=el('option',x.n);o.value=x.id;it.append(o)})};ty.onchange=fill;fill();
+  b.append(ty,it,B('Give',()=>run('give '+ty.value+' '+it.value)));
+  b.append(el('div','Command line','section-kicker'));
+  const cl=el('input');cl.className='input-line';cl.placeholder='e.g. beli 5000000   ·   level 500   ·   tp Sky   ·   help';cl.autocomplete='off';cl.spellcheck=false;
+  const go=()=>{run(cl.value);cl.value=''};cl.onkeydown=e=>{if(e.key==='Enter')go()};
+  b.append(cl,B('Run',go),out);say('')
+ })}
+function modSelfTest(){const bad=[],good={lvl:10,stats:{melee:27,def:0,sword:0,gun:0,fruit:0},pts:0,beli:5,rs:0,frag:0,exp:0,bounty:0,honor:0,mod:newMod()};
+ if(modViolations(good).length)bad.push('mod-clean-state');
+ if(!modViolations(Object.assign({},good,{stats:{melee:3000,def:0,sword:0,gun:0,fruit:0}})).length)bad.push('mod-budget');
+ if(modViolations(Object.assign({},good,{stats:{melee:3000,def:0,sword:0,gun:0,fruit:0},mod:Object.assign(newMod(),{cheated:true})})).length)bad.push('mod-cheated-exempt');
+ if(!modViolations(Object.assign({},good,{beli:NaN})).length)bad.push('mod-nan');
+ if(fmtDur(3661e3)!=='1h 1m'||fmtDur(59e3)!=='59s')bad.push('mod-fmtdur');
+ if(okS(Object.assign({},good,{stats:{melee:3000,def:3000,sword:3000,gun:3000,fruit:3000},lvl:3000,mod:Object.assign(newMod(),{maxed:true})}))!==true)bad.push('mod-okS-maxed');
+ return bad}
+
+/* ---------- LOOT TABLES · ENCHANTMENT SCROLLS · SEA BEASTS · FRUIT SPAWNS ----------
+   Loot: every enemy now drops the materials that belong to ITS island (like Blox Fruits), never the whole material list.
+   Scrolls: craft Common/Rare/Legendary/Mythical scrolls and apply them to swords and guns at the Dragon Talon Sage (Hydra Island).
+   Sea Beasts: while sailing, Sea Beasts / Terrorsharks / Leviathans can surface. They are the source of Terror Eyes, Leviathan Scales/Hearts.
+   Fruit spawns: random fruits appear on islands (with a notifier) and stay for 20 minutes. */
+const LOOT_M={   // island id → mob drops [material id, chance]
+ starter:[['scrap',.12],['leather',.12]],jungle:[['leather',.16],['scrap',.06]],pirate:[['scrap',.14],['leather',.08]],desert:[['scrap',.10],['leather',.12]],
+ frozen:[['leather',.12],['scrap',.10]],fortress:[['scrap',.14],['leather',.08]],skylands:[['angelwing',.16],['elecwing',.05]],prison:[['scrap',.14],['leather',.08]],
+ colosseum:[['leather',.12],['scrap',.10]],magma:[['magmaore',.18],['scrap',.06]],underwater:[['fishtail',.16],['sharktooth',.10]],fountain:[['scrap',.14],['leather',.07]],
+ rose:[['leather',.12],['scrap',.10]],usoap:[['scrap',.12],['leather',.10]],greenzone:[['leather',.10],['radioactive',.06]],graveyard:[['vampfang',.16],['bones',.04]],
+ snowmt:[['leather',.10],['mysticdrop',.06]],hotcold:[['magmaore',.12],['radioactive',.12]],cursedship:[['ectoplasm',.20]],icecastle:[['mysticdrop',.10],['scrap',.06]],
+ darkarena:[['darkfrag',.10],['demonicwisp',.05]],forgotten:[['mysticdrop',.14],['sharktooth',.10],['fishtail',.08]],treasure:[['foolsgold',.22]],
+ port:[['foolsgold',.10],['scrap',.10]],hydra:[['dragonscale',.16]],greattree:[['leather',.12],['scrap',.06]],floating:[['scrap',.10],['elecwing',.06],['minitusk',.04]],
+ castle:[['scrap',.10],['foolsgold',.06]],haunted:[['bones',.20],['demonicwisp',.10],['ectoplasm',.06]],treats:[['cocoa',.12]],chocolate:[['cocoa',.20]],
+ tiki:[['elecwing',.10],['scrap',.06]],temple:[['demonicwisp',.06],['foolsgold',.06]],mirage:[['mirror',.12],['minitusk',.06]],prehistoric:[['meteorite',.18],['dragonscale',.06]],
+ northpole:[['leather',.12],['scrap',.08]],town:[['scrap',.1]]};
+const LOOT_B={   // island boss → [material id, chance, min, max]
+ pirate:[['scrap',1,2,3],['leather',.7,1,2]],fortress:[['scrap',1,2,4]],usoap:[['scrap',1,2,3],['leather',.7,1,2]],greenzone:[['radioactive',.8,1,2],['leather',.8,1,2]],
+ hotcold:[['radioactive',1,2,3],['magmaore',.8,1,2]],cursedship:[['ectoplasm',1,3,4]],icecastle:[['mysticdrop',1,2,3]],darkarena:[['darkfrag',1,1,2],['demonicwisp',.5,1,1]],
+ skylands:[['angelwing',1,2,3],['elecwing',.7,1,2]],prison:[['scrap',1,2,3]],colosseum:[['leather',1,2,3],['scrap',.8,1,2]],magma:[['magmaore',1,3,4]],
+ underwater:[['fishtail',1,2,3],['sharktooth',1,2,3]],fountain:[['scrap',1,2,3],['radioactive',.6,1,2]],forgotten:[['mysticdrop',1,2,3],['sharktooth',1,2,3]],
+ port:[['foolsgold',1,1,2],['scrap',1,2,3]],hydra:[['dragonscale',1,2,3]],greattree:[['leather',1,2,3],['muttooth',.45,1,1]],floating:[['minitusk',1,1,2],['elecwing',.7,1,2],['muttooth',.45,1,1]],
+ castle:[['foolsgold',1,1,3],['scrap',1,2,3]],haunted:[['bones',1,3,5],['demonicwisp',1,1,3]],treats:[['cocoa',1,2,4]],chocolate:[['cocoa',1,3,5]],
+ tiki:[['elecwing',1,2,3],['muttooth',.5,1,1]],temple:[['demonicwisp',1,1,3],['foolsgold',1,1,2]],mirage:[['mirror',1,1,2],['minitusk',.8,1,2]],
+ prehistoric:[['meteorite',1,2,4],['muttooth',.8,1,2],['dragonscale',.6,1,2]],treasure:[['foolsgold',1,2,4]],northpole:[['leather',1,2,3]]};
+const LOOT_NAMED={ // special / raid / sea bosses by name
+ 'Factory Overseer':[['radioactive',1,3,5],['scrap',1,2,4]],'Castle Champion':[['foolsgold',1,2,3],['scrap',1,2,3]],
+ 'Darkbeard':[['darkfrag',1,2,3],['demonicwisp',.6,1,2]],
+ 'Leviathan':[['levscale',1,4,7],['levheart',.35,1,1],['muttooth',.6,1,2],['mysticdrop',1,2,3]],
+ 'Terrorshark':[['terrorcore',1,1,1],['sharktooth',1,3,5],['elecwing',.6,1,2]],
+ 'Sea Beast':[['sharktooth',1,2,3],['mysticdrop',.8,1,2],['muttooth',.3,1,1],['fishtail',1,2,3]]};
+function lootFallback(sea){return sea>=3?[['scrap',.10],['foolsgold',.05]]:[['scrap',.10],['leather',.09]]}
+function isTempEnemy(e){return !!(e&&(e.puzzleKey||e.temp||e.raidId||e.wanted||e.eventId||e.sea))}
+function matName(id){const m=MATERIALS.find(q=>q.id===id);return m?m.n:id}
+function giveMat(id,q,x,y){S.materials[id]=(S.materials[id]||0)+q;dtxt(x,y,'+'+q+' '+matName(id),'#a8dded')}
+function berryIds(isl){const h=hh(String(isl&&isl.id||'sea'));return[BERRIES[h%BERRIES.length].id,BERRIES[(h+3)%BERRIES.length].id]}
+function lootTable(e){const isl=e.isl||{},big=!!e.boss&&!e.wanted;
+ if(LOOT_NAMED[e.n]&&(big||e.raidId||e.sea))return LOOT_NAMED[e.n];
+ if(big)return LOOT_B[isl.id]||[['scrap',1,2,3]];
+ return LOOT_M[isl.id]||lootFallback(isl.sea||1)}
+function rollKillLoot(e){
+ const list=lootTable(e),big=!!e.boss&&!e.wanted,rolls=e.wanted?2:1;let dy=64;
+ for(let r=0;r<rolls;r++)for(const t of list)if(Math.random()<t[1]){const mn=t[2]||1,mx=t[3]||mn;giveMat(t[0],mn+Math.floor(Math.random()*(mx-mn+1)),e.x,e.y-dy);dy+=16}
+ if(Math.random()<(big?.22:.035)){const ids=berryIds(e.isl),id=ids[Math.random()<.5?0:1];S.berries[id]=(S.berries[id]||0)+1;dtxt(e.x,e.y-82,'+1 '+BERRIES.find(b=>b.id===id).n,'#ffb7db')}}
+function chestLoot(c){const isl=c.isl||{},tab=LOOT_M[isl.id]||lootFallback(isl.sea||1),pick=tab[Math.floor(Math.random()*tab.length)];
+ giveMat(pick[0],1,c.x,c.y-38);
+ if(Math.random()<[0,.3,.7,1][c.t]){const q=c.t>=3?2+Math.floor(Math.random()*3):1+(c.t===2&&Math.random()<.4?1:0);giveMat('foolsgold',q,c.x,c.y-54)}}
+
+/* ----- Enchantment scrolls ----- */
+const SCROLLS={
+ common:{n:'Common Scroll',lv:3,lines:[1,1],col:'#cfd8e0',bless:0,req:{foolsgold:3,sharktooth:2}},
+ rare:{n:'Rare Scroll',lv:5,lines:[1,2],col:'#6ec1ff',bless:0,req:{foolsgold:5,sharktooth:4,elecwing:2}},
+ legendary:{n:'Legendary Scroll',lv:7,lines:[2,3],col:'#c28bff',bless:.03,req:{foolsgold:7,levscale:5,elecwing:3,muttooth:1}},
+ mythical:{n:'Mythical Scroll',lv:9,lines:[3,3],col:'#ff9ed1',bless:.10,req:{foolsgold:20,levscale:15,levheart:1,terrorcore:1}},
+ blessed:{n:'Blessed Scroll',lv:9,lines:[3,3],col:'#ffd36b',bless:1,req:null}};   // Blessed: admin / cheat console only, like Blox Fruits
+const ENCHANTS=[
+ {id:'sharp',n:'Sharp Edge',d:'+4% damage per level',k:'dmg',per:4},
+ {id:'grip',n:'Strong Grip',d:'+3% damage per level, scaling with your weapon stat',k:'grip',per:3},
+ {id:'swift',n:'Swift Hands',d:'-2% skill cooldown per level (max 40%)',k:'cd',per:2,cap:40},
+ {id:'frugal',n:'Frugal Spirit',d:'-3% skill energy cost per level (max 50%)',k:'en',per:3,cap:50},
+ {id:'vamp',n:'Vampiric',d:'Heal 0.4% of damage dealt per level',k:'leech',per:.4,cap:10},
+ {id:'keen',n:'Keen Eye',d:'+2% critical chance per level (max 40%)',k:'crit',per:2,cap:40}];
+function normScrolls(o){const r={common:0,rare:0,legendary:0,mythical:0,blessed:0};if(o&&typeof o==='object')for(const k in r)r[k]=Number.isFinite(o[k])?Math.max(0,Math.min(9999,Math.floor(o[k]))):0;return r}
+function normEnchants(o){const r={};if(o&&typeof o==='object')for(const id in o){const e=o[id];if(!TOOLS[id]||!['sword','gun'].includes(TOOLS[id].type)||!e||!SCROLLS[e.tier]||!Array.isArray(e.lines))continue;
+ const seen=new Set(),lines=e.lines.filter(l=>l&&ENCHANTS.some(q=>q.id===l.id)&&Number.isFinite(l.lv)&&l.lv>=1&&l.lv<=12&&!seen.has(l.id)&&seen.add(l.id)).map(l=>({id:l.id,lv:Math.floor(l.lv)})).slice(0,3);
+ if(lines.length)r[id]={tier:e.tier,lines,blessed:!!e.blessed}}return r}
+function encBonus(t,k){if(!t||!S.enchants)return 0;const en=S.enchants[t.id];if(!en)return 0;let v=0;for(const l of en.lines){const d=ENCHANTS.find(q=>q.id===l.id);if(d&&d.k===k)v+=l.lv*d.per}if(en.blessed)v*=1.5;const d0=ENCHANTS.find(q=>q.k===k);return d0&&d0.cap?Math.min(d0.cap,v):v}
+function encDmgMult(t){if(!t)return 1;const st=S.stats[t.stat]||0;return(1+encBonus(t,'dmg')/100)*(1+encBonus(t,'grip')/100*(1+st/1500))}
+function encSkill(t,sk,key){const ec=encBonus(t,'en'),cc=encBonus(t,'cd');if(ec)P.en=Math.min(maxEn(),P.en+sk.en*ec/100);if(cc)P.cd[key]=sk.cd*(1-cc/100)}
+function encSummary(id){const en=S.enchants&&S.enchants[id];if(!en)return 'No enchantments';return en.lines.map(l=>{const d=ENCHANTS.find(q=>q.id===l.id);return d.n+' Lv.'+l.lv}).join(', ')+(en.blessed?'  ✦ Blessed':'')}
+function rollEnchant(tier){const sc=SCROLLS[tier],cnt=sc.lines[0]+Math.floor(Math.random()*(sc.lines[1]-sc.lines[0]+1)),pool=ENCHANTS.slice(),pick=[];
+ for(let i=0;i<cnt;i++)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ const lv=pick.map(()=>1);for(let r=sc.lv-pick.length;r>0;r--)lv[Math.floor(Math.random()*lv.length)]++;
+ return{tier,lines:pick.map((d,i)=>({id:d.id,lv:lv[i]})),blessed:Math.random()<sc.bless}}
+function scrollReq(t){const r=SCROLLS[t].req;return Object.entries(r).map(([k,v])=>matName(k)+' '+Math.min(S.materials[k]||0,9999)+'/'+v).join(' · ')}
+function canCraftScroll(t){const r=SCROLLS[t].req;return!!r&&Object.entries(r).every(([k,v])=>(S.materials[k]||0)>=v)}
+function craftScroll(t){const sc=SCROLLS[t];if(!sc||!sc.req)return;if(!canCraftScroll(t))return toast('You are missing materials for the '+sc.n+'.');for(const[k,v]of Object.entries(sc.req))S.materials[k]-=v;S.scrolls[t]=(S.scrolls[t]||0)+1;save();toast(sc.n+' crafted!');enchantPanel()}
+function applyScroll(id,tier){const t=TOOLS[id],sc=SCROLLS[tier];if(!t||!sc||!['sword','gun'].includes(t.type)||!gearOwned(t.type,id))return toast('That weapon cannot be enchanted.');if((S.scrolls[tier]||0)<1)return toast('You have no '+sc.n+'.');
+ S.scrolls[tier]--;S.enchants[id]=rollEnchant(tier);save();sfx(880,.25,'sine',.08);
+ mpanel('✨ Enchanted · '+t.n,b=>{b.append(el('p',sc.n+' used. The previous enchantments were replaced.','p'));const en=S.enchants[id];en.lines.forEach(l=>{const d=ENCHANTS.find(q=>q.id===l.id);row(b,d.n+'  Lv.'+l.lv,el('span',d.d))});if(en.blessed)b.append(el('p','✦ BLESSED! All bonuses on this weapon are increased by 50%.','p'));b.append(B('Enchant Again',()=>pickScroll(id)),B('Back',enchantPanel))},false)}
+function pickScroll(id){const t=TOOLS[id];mpanel('Enchant · '+t.n,b=>{b.append(el('p','Current: '+encSummary(id)+'. Using a scroll REMOVES the old enchantments and rolls new ones at random.','p'));
+ ['common','rare','legendary','mythical','blessed'].forEach(k=>{const sc=SCROLLS[k],n=S.scrolls[k]||0;if(k==='blessed'&&!n)return;row(b,sc.n+' · up to '+sc.lv+' enchant levels · you have '+n,B('Use',()=>applyScroll(id,k),n<1))});b.append(B('Back',enchantPanel))},false)}
+function enchantPanel(){mpanel('Dragon Talon Sage · Enchantments',b=>{
+ b.append(el('p','Craft scrolls from materials, then apply them to a sword or gun. Higher scrolls give more enchant levels and more lines. Legendary and Mythical scrolls have a chance to be BLESSED (+50% to every bonus). Blessed Scrolls can only be given by an admin.','p'));
+ b.append(el('div','SCROLLS','section-kicker'));
+ ['common','rare','legendary','mythical'].forEach(k=>{const sc=SCROLLS[k];row(b,sc.n+' ×'+(S.scrolls[k]||0)+'  —  '+scrollReq(k),B('Craft',()=>craftScroll(k),!canCraftScroll(k)))});
+ if(S.scrolls.blessed)row(b,'Blessed Scroll ×'+S.scrolls.blessed,el('span','✦'));
+ b.append(el('div','YOUR WEAPONS','section-kicker'));
+ const own=[...S.sw.map(id=>TOOLS[id]),...S.gn.map(id=>TOOLS[id])].filter(Boolean);
+ if(!own.length)b.append(el('p','You do not own any swords or guns yet.','p'));
+ own.forEach(t=>row(b,t.n+'  —  '+encSummary(t.id),B('Enchant',()=>pickScroll(t.id))));
+ b.append(el('div','ENCHANTMENTS','section-kicker'));ENCHANTS.forEach(d=>row(b,d.n,el('span',d.d)));
+ b.append(B('Back',sagePanel))},false)}
+function sagePanel(){mpanel('Dragon Talon Sage',b=>{b.append(el('p','Welcome, traveller. I teach the Dragon Dojo belts and I can imbue your weapons with the power of scrolls.','p'),B('Enchantments & Scrolls',enchantPanel),B('Dragon Dojo Belt Trials',dojoPanel))})}
+
+/* ----- Sea Beasts ----- */
+const BEAST={'Sea Beast':{mul:3,s:2.4,sp:150,rng:90,col:['#2c6b52','#aaffd0']},'Terrorshark':{mul:5,s:2.8,sp:160,rng:100,col:['#4a5a73','#e3f3ff']},'Leviathan':{mul:9,s:3.6,sp:170,rng:125,col:['#2c5d73','#9fe6ff']}};
+let seaT=60,fruitT=180;
+function nearestIsland(x,y){let b=null,bd=1e12;for(const i of ISLANDS){const d=Math.hypot(x-i.x,y-i.y)-i.r;if(d<bd){bd=d;b=i}}return b}
+function pickBeast(){const n=nearestIsland(P.x,P.y),sea=n?n.sea:1,r=Math.random();if(sea>=3&&S.lvl>=2000&&r<.25)return'Leviathan';if(sea>=2&&S.lvl>=1100&&r<.55)return'Terrorshark';return'Sea Beast'}
+function spawnSeaBeast(kind,force){
+ if(EN.some(e=>e.sea&&!e.dead))return false;const b=BEAST[kind];if(!b)return false;
+ const lvl=clamp(Math.floor(S.lvl*.9),100,3000),mh=(40+lvl*30+lvl*lvl*.15)*b.mul;let x=0,y=0,ok=false;
+ for(let k=0;k<12&&!ok;k++){const a=rnd(0,6.28),d=rnd(650,900);x=P.x+Math.cos(a)*d;y=P.y+Math.sin(a)*d;ok=!isl(x,y)&&!safeZoneAt(x,y)}
+ if(!ok)return false;
+ const n=nearestIsland(x,y);
+ EN.push({isl:{id:'sea',n:'the open sea',x,y,r:1e9,lo:lvl,hi:lvl,sea:n?n.sea:1},n:kind,kind,lvl,x,y,hp:mh,mh,dmg:(6+lvl*1.2)*1.4,sp:b.sp,rng:b.rng,cd:1.5,rcd:3,flash:0,aggro:true,dead:false,rt:0,boss:true,s:b.s,sea:true,intro:1,life:260,keep:!!force});
+ toast('⚠ A '+kind+' surfaces nearby! Fight it from your boat — or outrun it.');return true}
+function seaTick(dt){
+ const beast=EN.find(e=>e.sea&&!e.dead);
+ if(beast){
+  const d=Math.hypot(P.x-beast.x,P.y-beast.y);beast.life-=dt;beast.lost=BOAT_STATE.active?0:(beast.lost||0)+dt;
+  if(!beast.keep&&(beast.lost>10||d>3200||beast.life<=0)){EN.splice(EN.indexOf(beast),1);if(targetLock===beast)targetLock=null;toast('The '+beast.n+' loses interest and sinks beneath the waves.');return}
+  if(d<3000)beast.aggro=true;return}
+ if(!BOAT_STATE.active||S.lvl<150||safeZoneAt(P.x,P.y))return;
+ seaT-=dt;if(seaT>0)return;seaT=rnd(110,220);spawnSeaBeast(pickBeast(),false)}
+function drawSeaBeast(e){
+ const c=BEAST[e.kind].col,ang=Math.atan2(P.y-e.y,P.x-e.x),s=e.s;
+ ctx.save();ctx.translate(e.x,e.y);
+ ctx.globalAlpha=.35;ctx.strokeStyle='#dff7ff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,10*s,62*s,22*s,0,0,7);ctx.stroke();ctx.globalAlpha=1;
+ for(let k=6;k>=1;k--){const bx=-Math.cos(ang)*k*26*s,by=-Math.sin(ang)*k*26*s+Math.sin(T*3+k)*6*s;ctx.fillStyle=c[0];ctx.beginPath();ctx.ellipse(bx,by,Math.max(6,(27-k*2.6))*s,Math.max(4,(18-k*1.8))*s,ang,0,7);ctx.fill()}
+ ctx.fillStyle=c[0];ctx.beginPath();ctx.ellipse(0,0,34*s,23*s,ang,0,7);ctx.fill();
+ ctx.fillStyle=c[1];ctx.beginPath();ctx.moveTo(-8*s,-18*s);ctx.lineTo(8*s,-48*s);ctx.lineTo(22*s,-14*s);ctx.closePath();ctx.fill();
+ const ex=Math.cos(ang)*16*s,ey=Math.sin(ang)*16*s,px=-Math.sin(ang)*9*s,py=Math.cos(ang)*9*s;
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+px,ey+py,4.5*s,0,7);ctx.arc(ex-px,ey-py,4.5*s,0,7);ctx.fill();ctx.fillStyle='#d11';ctx.beginPath();ctx.arc(ex+px,ey+py,2*s,0,7);ctx.arc(ex-px,ey-py,2*s,0,7);ctx.fill();
+ if(e.flash>0){ctx.globalAlpha=.55;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,0,34*s,23*s,ang,0,7);ctx.fill()}
+ ctx.restore()}
+
+/* ----- fruit spawns + notifier ----- */
+function fruitSpawnNow(force){
+ const live=(S.droppedFruits||[]).filter(q=>q.world&&q.expires>Date.now());if(live.length>=2&&!force)return false;
+ let r=Math.random(),ch='Common';for(const[k,v]of Object.entries(RAR)){if((r-=v)<=0){ch=k;break}}
+ const pool=FRUITS.filter(f=>f.rarity===ch),f=(pool.length?pool:FRUITS)[Math.floor(Math.random()*(pool.length||FRUITS.length))],lands=ISLANDS.filter(i=>i.id!=='town'),i=lands[Math.floor(Math.random()*lands.length)],a=rnd(0,6.28),d=rnd(.15,.55)*i.r;
+ S.droppedFruits.push({id:f.id,x:i.x+Math.cos(a)*d,y:i.y+Math.sin(a)*d,expires:Date.now()+20*60*1000,world:true});
+ toast('🍎 Fruit Notifier: a '+f.n+' Fruit ['+f.rarity+'] spawned on '+i.n+'! It lasts 20 minutes.');return true}
+function fruitSpawnTick(dt){fruitT-=dt;if(fruitT>0)return;fruitT=rnd(900,1500);fruitSpawnNow(false)}
+function worldTick(dt){fruitSpawnTick(dt);seaTick(dt)}
+function worldEnter(){seaT=rnd(45,90);fruitT=rnd(120,300)}
+
+function lootSelfTest(){const bad=[],ids=new Set(MATERIALS.map(m=>m.id));
+ for(const tbl of[LOOT_M,LOOT_B])for(const k in tbl){if(!IS[k])bad.push('loot-island:'+k);tbl[k].forEach(t=>{if(!ids.has(t[0]))bad.push('loot-mat:'+t[0]);if(!(t[1]>0&&t[1]<=1))bad.push('loot-chance:'+k+t[0])})}
+ for(const k in LOOT_NAMED)LOOT_NAMED[k].forEach(t=>{if(!ids.has(t[0]))bad.push('loot-named:'+k)});
+ ISLANDS.forEach(i=>{if(i.hi&&!LOOT_M[i.id])bad.push('no-loot-table:'+i.id);if(i.boss&&!LOOT_B[i.id]&&!LOOT_NAMED[i.boss])bad.push('no-boss-loot:'+i.id)});
+ for(const k in SCROLLS){const r=SCROLLS[k].req;if(r)for(const m in r)if(!ids.has(m))bad.push('scroll-mat:'+k+m)}
+ ['starter','jungle','pirate','desert','frozen'].forEach(k=>LOOT_M[k].forEach(t=>{if(!['scrap','leather'].includes(t[0]))bad.push('early-rare:'+k+t[0])}));
+ if(new Set(ENCHANTS.map(q=>q.id)).size!==ENCHANTS.length)bad.push('enchant-ids');
+ for(const k in SCROLLS)for(let n=0;n<25;n++){const r=rollEnchant(k),sum=r.lines.reduce((a,l)=>a+l.lv,0);if(sum!==SCROLLS[k].lv||r.lines.length<SCROLLS[k].lines[0]||r.lines.length>SCROLLS[k].lines[1]||new Set(r.lines.map(l=>l.id)).size!==r.lines.length){bad.push('roll:'+k);break}}
+ return bad}
+
 /* ---------- SELF TEST + MAIN ---------- */
 const SelfTest={runAll(){const bad=[];
- try{const q={step:0,swan:0,pattern:[],input:[],paid:false};if(bqStart(q,849)==='')bad.push('bq-level-gate');bqStart(q,850);for(let k=0;k<50;k++)bqKill(q,'Swan Pirate');if(q.step!==2)bad.push('bq-swans');bqJeremy(q);if(q.step!==3||q.pattern.length!==8||new Set(q.pattern).size!==8)bad.push('bq-pattern');const w=q.pattern[0]===0?1:0;if(bqSymbol(q,w)!=='wrong'||q.input.length)bad.push('bq-wrong');let r='';for(const k of q.pattern)r=bqSymbol(q,k);if(r!=='solved'||q.step!==4)bad.push('bq-solve');if(bqPay(q,'rocket')||!bqPay(q,'dragon')||q.step!==5)bad.push('bq-pay');if(!bqDon(q)||q.step!==6)bad.push('bq-don');if(!ACC.some(a=>a.n==='Swan Glasses'))bad.push('bq-reward')}catch(e){bad.push('bq-exc')}if(ISLANDS.length!==37)bad.push('islands:'+ISLANDS.length);if(NPCS.length<80)bad.push('npcs:'+NPCS.length);if(FRUITS.length!==42)bad.push('fruits:'+FRUITS.length);if(JSON.stringify(Object.keys(FRUIT_M1).sort())!==JSON.stringify(['ice','light']))bad.push('fruit-m1-roster');if(Object.keys(STYLE_M1).length!==STYLES.length)bad.push('style-m1-roster');if(!S.fruitStorage||typeof S.fruitStorage!=='object'||Array.isArray(S.fruitStorage))bad.push('fruit-storage');if(!S.junglePuzzle||S.junglePuzzle.buttons.length!==5)bad.push('jungle-puzzle-state');if(FISH_SPECIES.length!==15)bad.push('fish-species');if(!BOAT_STATE||typeof updateBoatMovement!=='function')bad.push('boat-system');if(ISLANDS.some(i=>i.r<1200))bad.push('island-scale');if(WORLD_LAYOUT_VERSION!=='ocean3x-islands1.25-coastspawn-v4')bad.push('world-layout-version');ISLANDS.forEach(i=>{if(!i.biome)bad.push('biome:'+i.id)});if(SWORDS.length!==25)bad.push('swords:'+SWORDS.length);if(GUNS.length!==11)bad.push('guns:'+GUNS.length);if(STYLES.length!==12)bad.push('styles:'+STYLES.length);if(MATERIALS.length!==24)bad.push('materials:'+MATERIALS.length);if(ROD_SCROLLS.length!==4||ROD_ENCHANTMENTS.length!==5)bad.push('rod-scroll-system');const rs=rollRodScroll({normal:{},special:null},'common',()=>0);if(rs.levelsApplied!==3||Object.values(rs.applied).reduce((a,n)=>a+n,0)!==3)bad.push('rod-scroll-common-roll');const rb=rollRodScroll({normal:{},special:null},'legendary',()=>0);if(!rb.special||rb.special.kind!=='blessing')bad.push('rod-scroll-blessing-roll');const full={normal:Object.fromEntries(ROD_ENCHANTMENTS.map(e=>[e.id,e.max])),special:null};if(rollRodScroll(full,'common',()=>0).levelsApplied!==0)bad.push('rod-scroll-cap');const activeFruitIds='rocket,spin,blade,spring,bomb,smoke,spike,flame,ice,sand,dark,eagle,diamond,light,rubber,ghost,magma,quake,buddha,love,creation,spider,sound,phoenix,portal,lightning,pain,blizzard,gravity,mammoth,trex,dough,shadow,venom,gas,spirit,tiger,yeti,magnet,kitsune,control,dragon'.split(',');if(FRUITS.length!==42||activeFruitIds.some(id=>!FRUITS.some(f=>f.id===id))||new Set(FRUITS.map(f=>f.id)).size!==42)bad.push('current-fruit-catalog');if(BERRIES.length!==8)bad.push('berries:'+BERRIES.length);if(RODS.length!==5)bad.push('rods:'+RODS.length);if(BOATS.length!==7)bad.push('boats:'+BOATS.length);ISLANDS.forEach(i=>{if(!fin(i.x)||!fin(i.y)||!i.n||i.x<0||i.y<0||i.x>WW||i.y>WH)bad.push(i.id)});for(let a=0;a<ISLANDS.length;a++)for(let b=a+1;b<ISLANDS.length;b++){const x=ISLANDS[a],y=ISLANDS[b];if(x.sea===y.sea&&Math.hypot(x.x-y.x,x.y-y.y)<(x.r+y.r)*1.05)bad.push('island-overlap:'+x.id+':'+y.id)}FRUITS.forEach(f=>{if(!TOOLS[f.id]||TOOLS[f.id].skills.length<3)bad.push(f.id)});for(const k in TOOLS)if(!TOOLS[k].skills.length)bad.push(k);NPCS.forEach(n=>{if(!fin(n.x)||!fin(n.y)||!isl(n.x,n.y))bad.push('npc:'+n.t)});for(const h of['intro','fruit','control','dragon'])if(typeof CUTS[h]!=='function')bad.push(h);if(StockScheduler.getDeterministicStock(FRUITS).length<2)bad.push('stock');if(GRAND_TITLES.length<60)bad.push('titles');if(DOJO_BELTS.length!==8)bad.push('dojo-belts');if(EVENT_CATALOG.length!==5)bad.push('seasonal-events');if(RAID_CATALOG.length<4)bad.push('raid-catalog');if(CRAFT_RECIPES.length<8)bad.push('craft-recipes');if(typeof featureHub!=='function'||typeof craftingPanel!=='function'||typeof npcAlmanacPanel!=='function')bad.push('grand-line-modules');if(WALK_TRAILS.length!==8)bad.push('walking-trails');if(SAFE_ZONE_DEFS.length!==4||SAFE_ZONE_DEFS.some(z=>!IS[z.island]))bad.push('safe-zone-definitions');if(!DIRECT_SHOP_GEAR.sword.has('katana')||DIRECT_SHOP_GEAR.sword.has('cdk')||DIRECT_SHOP_GEAR.gun.has('sguitar')||DIRECT_SHOP_GEAR.style.has('godhuman'))bad.push('gear-shop-allowlist');if(BOSS_GEAR_DROPS.length<12)bad.push('boss-drop-routes');if(ACC.some(a=>!ACCESSORY_ROUTES[a.n]))bad.push('accessory-route:'+ACC.filter(a=>!ACCESSORY_ROUTES[a.n]).map(a=>a.n).join(','));if(typeof itemsHub!=='function'||typeof characterHub!=='function'||typeof worldHub!=='function')bad.push('sidebar-hubs');if(bad.length)console.warn('SelfTest failed:',bad);return!bad.length}};
+ try{const q={step:0,swan:0,pattern:[],input:[],paid:false};if(bqStart(q,849)==='')bad.push('bq-level-gate');bqStart(q,850);for(let k=0;k<50;k++)bqKill(q,'Swan Pirate');if(q.step!==2)bad.push('bq-swans');bqJeremy(q);if(q.step!==3||q.pattern.length!==8||new Set(q.pattern).size!==8)bad.push('bq-pattern');const w=q.pattern[0]===0?1:0;if(bqSymbol(q,w)!=='wrong'||q.input.length)bad.push('bq-wrong');let r='';for(const k of q.pattern)r=bqSymbol(q,k);if(r!=='solved'||q.step!==4)bad.push('bq-solve');if(bqPay(q,'rocket')||!bqPay(q,'dragon')||q.step!==5)bad.push('bq-pay');if(!bqDon(q)||q.step!==6)bad.push('bq-don');if(!ACC.some(a=>a.n==='Swan Glasses'))bad.push('bq-reward')}catch(e){bad.push('bq-exc')}if(ISLANDS.length!==37)bad.push('islands:'+ISLANDS.length);if(NPCS.length<80)bad.push('npcs:'+NPCS.length);if(FRUITS.length!==26)bad.push('fruits:'+FRUITS.length);if(JSON.stringify(Object.keys(FRUIT_M1).sort())!==JSON.stringify(['ice','light']))bad.push('fruit-m1-roster');if(Object.keys(STYLE_M1).length!==STYLES.length)bad.push('style-m1-roster');if(!S.fruitStorage||typeof S.fruitStorage!=='object'||Array.isArray(S.fruitStorage))bad.push('fruit-storage');if(!S.junglePuzzle||S.junglePuzzle.buttons.length!==5)bad.push('jungle-puzzle-state');if(FISH_SPECIES.length!==15)bad.push('fish-species');if(!BOAT_STATE||typeof updateBoatMovement!=='function')bad.push('boat-system');if(ISLANDS.some(i=>i.r<1200))bad.push('island-scale');if(WORLD_LAYOUT_VERSION!=='ocean3x-islands1.25-coastspawn-v4')bad.push('world-layout-version');ISLANDS.forEach(i=>{if(!i.biome)bad.push('biome:'+i.id)});if(SWORDS.length!==25)bad.push('swords:'+SWORDS.length);if(GUNS.length!==11)bad.push('guns:'+GUNS.length);if(STYLES.length!==12)bad.push('styles:'+STYLES.length);if(MATERIALS.length!==24)bad.push('materials:'+MATERIALS.length);if(BERRIES.length!==8)bad.push('berries:'+BERRIES.length);if(RODS.length!==5)bad.push('rods:'+RODS.length);if(BOATS.length!==7)bad.push('boats:'+BOATS.length);ISLANDS.forEach(i=>{if(!fin(i.x)||!fin(i.y)||!i.n||i.x<0||i.y<0||i.x>WW||i.y>WH)bad.push(i.id)});for(let a=0;a<ISLANDS.length;a++)for(let b=a+1;b<ISLANDS.length;b++){const x=ISLANDS[a],y=ISLANDS[b];if(x.sea===y.sea&&Math.hypot(x.x-y.x,x.y-y.y)<(x.r+y.r)*1.05)bad.push('island-overlap:'+x.id+':'+y.id)}FRUITS.forEach(f=>{if(!TOOLS[f.id]||TOOLS[f.id].skills.length<3)bad.push(f.id)});for(const k in TOOLS)if(!TOOLS[k].skills.length)bad.push(k);NPCS.forEach(n=>{if(!fin(n.x)||!fin(n.y)||!isl(n.x,n.y))bad.push('npc:'+n.t)});for(const h of['intro','fruit','control','dragon'])if(typeof CUTS[h]!=='function')bad.push(h);if(StockScheduler.getDeterministicStock(FRUITS).length<2)bad.push('stock');if(GRAND_TITLES.length<60)bad.push('titles');if(DOJO_BELTS.length!==8)bad.push('dojo-belts');if(EVENT_CATALOG.length!==5)bad.push('seasonal-events');if(RAID_CATALOG.length<4)bad.push('raid-catalog');if(CRAFT_RECIPES.length<8)bad.push('craft-recipes');if(typeof featureHub!=='function'||typeof craftingPanel!=='function'||typeof npcAlmanacPanel!=='function')bad.push('grand-line-modules');if(WALK_TRAILS.length!==8)bad.push('walking-trails');if(SAFE_ZONE_DEFS.length!==4||SAFE_ZONE_DEFS.some(z=>!IS[z.island]))bad.push('safe-zone-definitions');if(!DIRECT_SHOP_GEAR.sword.has('katana')||DIRECT_SHOP_GEAR.sword.has('cdk')||DIRECT_SHOP_GEAR.gun.has('sguitar')||DIRECT_SHOP_GEAR.style.has('godhuman'))bad.push('gear-shop-allowlist');if(BOSS_GEAR_DROPS.length<12)bad.push('boss-drop-routes');if(ACC.some(a=>!ACCESSORY_ROUTES[a.n]))bad.push('accessory-route:'+ACC.filter(a=>!ACCESSORY_ROUTES[a.n]).map(a=>a.n).join(','));if(typeof itemsHub!=='function'||typeof characterHub!=='function'||typeof worldHub!=='function')bad.push('sidebar-hubs');bad.push(...modSelfTest(),...lootSelfTest());if(bad.length)console.warn('SelfTest failed:',bad);return!bad.length}};
 function navPanel(title,items,description='Choose a section.'){panel(title,b=>{b.append(el('p',description,'p'));items.forEach(q=>row(b,q[0],B('Open',q[1])))});}
 function itemsHub(){navPanel('Items & Collection',[
  ['Inventory & Fruit Storage',()=>invPanel('fruits')],['Swords',()=>invPanel('swords')],['Guns',()=>invPanel('guns')],['Fighting Styles',()=>invPanel('styles')],['Accessories',()=>invPanel('accessories')],['Materials & Berries',()=>invPanel('materials')],['Codex & Mastery',codex],['Blacksmith & Crafting',craftingPanel]
